@@ -631,9 +631,80 @@
       transform: scale(1.02);
     }
     .drop-zone-dim { opacity: 0.42; }
+
+    /* v2.5: Luxury Splash Loading Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: radial-gradient(circle at 50% 40%, #0d4a3a 0%, #05261e 58%, #02120e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+    #splash-screen.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes splashBarFill {
+      0% { width: 8%; }
+      55% { width: 72%; }
+      100% { width: 100%; }
+    }
+    .splash-bar-fill {
+      animation: splashBarFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* v2.5: Drawn Cards Showcase Overlay */
+    @keyframes drawnOverlayIn {
+      0% { opacity: 0; transform: translate(-50%, -44%) scale(0.84); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes drawnCardPop {
+      0% { opacity: 0; transform: translateY(24px) scale(0.7) rotate(-8deg); }
+      70% { opacity: 1; transform: translateY(-4px) scale(1.05) rotate(1deg); }
+      100% { opacity: 1; transform: none; }
+    }
+    .drawn-showcase {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      z-index: 105;
+      background: rgba(2, 24, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(250, 204, 21, 0.85);
+      border-radius: 24px;
+      padding: 14px 18px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.3);
+      max-width: 94vw;
+      animation: drawnOverlayIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.25s ease;
+      cursor: pointer;
+    }
+    .drawn-showcase-card {
+      animation: drawnCardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
   </style>
 </head>
 <body class="w-full flex flex-col overflow-hidden deco-bg">
+
+  <!-- ==================== SPLASH LOADING SCREEN ==================== -->
+  <div id="splash-screen" class="deco-bg">
+    <div id="splash-logo-slot" class="animate-pop"></div>
+    <div class="w-56 space-y-2 text-center">
+      <div class="h-2.5 rounded-full bg-slate-950/90 border border-yellow-400/50 overflow-hidden p-0.5 shadow-inner">
+        <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 splash-bar-fill"></div>
+      </div>
+      <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200/90">Shuffling 106 Cards...</div>
+      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.5</div>
+    </div>
+  </div>
 
   <!-- ==================== MAIN APP SHELL ==================== -->
   <div id="app" class="z-10 w-full flex flex-col overflow-hidden">
@@ -656,6 +727,10 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5">
+            <button onclick="openWhatsNewModal()" class="relative px-2.5 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 border border-yellow-400/50 text-[11px] font-bold text-yellow-200 transition" title="What's New">
+              🔔
+              <span id="whats-new-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"></span>
+            </button>
             <button onclick="openAboutModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/40 text-[11px] font-bold text-emerald-100 transition">
               ❤️ About
             </button>
@@ -833,7 +908,7 @@
 
         <!-- Footer -->
         <div class="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between text-[11px] text-emerald-200/80">
-          <span>106 Authentic Cards • v2.3</span>
+          <span>106 Authentic Cards • v2.5</span>
           <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-extrabold underline underline-offset-4">🎓 Tutorial</button>
           <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-extrabold underline underline-offset-4">
             Rules &amp; Guide
@@ -4112,12 +4187,48 @@
       container.innerHTML = me.hand.map(card =>
         renderVisualCardHTML(card, 'hand-card', (card.uid === selectedHandUid ? 'selected' : '') + (dealing ? ' deal-in' : '') + (live(card.uid) ? ' draw-in' : ''), `onclick="selectHandCard('${card.uid}')"`)
       ).join('');
+      const drawnFromDeck = fresh.filter(c => !String(c.uid).startsWith('ch_'));
+      if (drawnFromDeck.length > 0 && G.phase === 'playing') {
+        showDrawnCardsOverlay(drawnFromDeck);
+        setTimeout(() => { container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' }); }, 120);
+      }
       if (dealing) container.querySelectorAll('.deal-in').forEach((el, i) => { el.style.animationDelay = (i * 0.28) + 's'; });
       container.querySelectorAll('.draw-in').forEach(el => {
         const m = (el.getAttribute('onclick') || '').match(/'([^']+)'/);
         const a = m && drawAnim[m[1]];
         if (a) el.style.animationDelay = ((a.d - (nowT - a.t0)) / 1000) + 's';
       });
+    }
+
+    let drawnOverlayTimer = null;
+    function showDrawnCardsOverlay(cards) {
+      const prev = document.getElementById('drawn-cards-showcase');
+      if (prev) prev.remove();
+      clearTimeout(drawnOverlayTimer);
+
+      const box = document.createElement('div');
+      box.id = 'drawn-cards-showcase';
+      box.className = 'drawn-showcase';
+      box.onclick = () => box.remove();
+      box.innerHTML = `
+        <div class="text-center mb-2.5">
+          <span class="px-3 py-1 rounded-full bg-yellow-400 text-slate-950 font-display font-black text-xs tracking-wider shadow">
+            ✨ YOU DREW ${cards.length} CARD${cards.length > 1 ? 'S' : ''}!
+          </span>
+        </div>
+        <div class="flex items-center justify-center gap-2.5 flex-wrap">
+          ${cards.map((c, i) => `
+            <div class="drawn-showcase-card" style="animation-delay:${i * 0.14}s">
+              ${renderVisualCardHTML(c, 'w-[94px] h-[136px] sm:w-[106px] h-[152px]', 'ring-2 ring-yellow-300/90')}
+            </div>`).join('')}
+        </div>
+        <div class="text-[10px] text-emerald-200/80 text-center mt-2 font-semibold">Tap to dismiss</div>`;
+
+      document.body.appendChild(box);
+      drawnOverlayTimer = setTimeout(() => {
+        box.style.opacity = '0';
+        setTimeout(() => box.remove(), 260);
+      }, 2200);
     }
 
     // =========================================================================
@@ -4561,24 +4672,27 @@
 
       const t = getCurrentPendingTarget();
       if (t && t.awaitingResponseFrom === window.localPlayerId) {
-        if (t.status === 'veto_check') {
-          const key = `veto_${G.pendingAction.id}_${t.playerId}_${t.vetoChain.length}`;
-          if (activeModalKey !== key) {
-            activeModalKey = key;
-            renderAffectedActionModal(t);
+        const wantKey = t.status === 'veto_check'
+          ? `veto_${G.pendingAction.id}_${t.playerId}_${t.vetoChain.length}`
+          : (t.status === 'payment' ? `pay_${G.pendingAction.id}_${t.playerId}` : null);
+
+        if (wantKey && activeModalKey !== wantKey) {
+          const waitMs = modalDelayUntil - Date.now();
+          if (waitMs > 40) {
+            clearTimeout(modalDelayTimer);
+            modalDelayTimer = setTimeout(() => { if (G && G.phase === 'playing') checkPromptModals(); }, waitMs + 30);
+            return;
           }
-          return;
-        }
-        if (t.status === 'payment') {
-          const key = `pay_${G.pendingAction.id}_${t.playerId}`;
-          if (activeModalKey !== key) {
-            activeModalKey = key;
+          activeModalKey = wantKey;
+          if (t.status === 'veto_check') {
+            renderAffectedActionModal(t);
+          } else if (t.status === 'payment') {
             const me = getPlayer(window.localPlayerId);
             paymentSelection = settings.autoPay ? computeSilentAutoSelection(me, t.amount) : [];
             renderPaymentModal(t);
           }
-          return;
         }
+        return;
       }
 
       if (G.mustDiscard && isMyTurn()) {
@@ -4706,8 +4820,37 @@
           </div>` : ''}
         ${propItems.length ? `
           <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200 mb-1.5">Your Properties</div>
-            <div class="flex flex-wrap gap-2.5">${propItems.map(renderCardTile).join('')}</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200 mb-1.5">Your Properties (Grouped by Set)</div>
+            <div class="space-y-2.5">
+              ${ALL_COLORS.filter(c => me.properties[c].cards.some(card => (card.value || 0) > 0)).flatMap(c => {
+                const meta = COLOR_META[c];
+                return splitColorSets(me, c).filter(setObj => setObj.cards.some(card => (card.value || 0) > 0)).map(setObj => {
+                  const comp = setObj.complete;
+                  const rentVal = setObj.isOverflow ? meta.rent[Math.min(setObj.cards.length, meta.size) - 1] : calculateRent(me, c);
+                  return `
+                    <div class="p-2.5 rounded-2xl bg-slate-950/85 border-2 ${comp ? 'border-yellow-400/80' : 'border-emerald-800'}">
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-black" style="background:${meta.hex}; color:${meta.text}">
+                          ${meta.name} (${setObj.cards.length}/${meta.size}) ${comp ? '★ FULL SET' : (setObj.isOverflow ? '• 2nd Set' : '')}
+                        </span>
+                        <span class="text-[10px] font-extrabold text-yellow-300">Rent ${mCurrHTML(rentVal)} ${setObj.hasHouse ? '🏡' : ''}${setObj.hasHotel ? '🏨' : ''}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-2.5 pt-1">
+                        ${setObj.cards.map(card => {
+                          if ((card.value || 0) <= 0) {
+                            return `
+                              <div class="relative opacity-40 shrink-0" title="0M Rainbow Wild cannot pay debts">
+                                ${renderVisualCardHTML(card, 'w-[86px] h-[124px]')}
+                                <div class="absolute bottom-1 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-slate-950/90 text-[8px] font-black text-slate-300 whitespace-nowrap">0M • Locked</div>
+                              </div>`;
+                          }
+                          return renderCardTile({ source: 'property', color: c, card });
+                        }).join('')}
+                      </div>
+                    </div>`;
+                });
+              }).join('')}
+            </div>
           </div>` : ''}`;
 
       openModal(`Pay ${mCurrHTML(t.amount)}`, bodyHtml, `
@@ -4934,7 +5077,17 @@
       setTimeout(() => [dim, sh, c].forEach(e => e.remove()), 2700);
     }
 
+    let modalDelayUntil = 0;
+    let modalDelayTimer = null;
+
     function triggerLocalVFX(vfx) {
+      if (vfx) {
+        if (vfx.type === 'dealbreaker' || vfx.type === 'nope') {
+          modalDelayUntil = Math.max(modalDelayUntil, Date.now() + 1450);
+        } else if (['rent', 'birthday', 'debt', 'sly', 'forced', 'slash', 'boom'].includes(vfx.type)) {
+          modalDelayUntil = Math.max(modalDelayUntil, Date.now() + 1050);
+        }
+      }
       playExtraFx(vfx);
       if (!vfx) return;
       if (vfx.type === 'card') playSFX('card');
@@ -5313,6 +5466,57 @@
       }, 120);
     };
 
+    const WHATS_NEW_VERSION = '2.5';
+    const WHATS_NEW_KEY = 'deal_a_mudi_seen_whats_new_v';
+
+    function hasSeenWhatsNew() {
+      try { return localStorage.getItem(WHATS_NEW_KEY) === WHATS_NEW_VERSION; } catch { return true; }
+    }
+    function markWhatsNewSeen() {
+      try { localStorage.setItem(WHATS_NEW_KEY, WHATS_NEW_VERSION); } catch {}
+      const dot = document.getElementById('whats-new-dot');
+      if (dot) dot.classList.add('hidden');
+    }
+    function refreshWhatsNewBadge() {
+      const dot = document.getElementById('whats-new-dot');
+      if (dot) dot.classList.toggle('hidden', hasSeenWhatsNew());
+    }
+
+    window.openWhatsNewModal = function () {
+      markWhatsNewSeen();
+      openModal('🔔 What\'s New in v2.5', `
+        <div class="space-y-2.5 text-xs text-emerald-50">
+          <div class="p-2.5 rounded-2xl bg-yellow-400/15 border border-yellow-400/45 text-center">
+            <span class="font-display font-bold text-sm text-yellow-300">Latest Gameplay &amp; UI Upgrades</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">🃏 Drawn Cards Preview</div>
+            <p class="text-[11px] text-emerald-100/85">Newly drawn cards now pop up clearly in the center of the screen so you immediately see what you drew before they join your hand.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">🏘️ Grouped Property Sets in Rent Payments</div>
+            <p class="text-[11px] text-emerald-100/85">When paying rent or debts, your properties are now organized by color set so you can easily protect complete sets.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">⏱️ Smooth Action Animation Pacing</div>
+            <p class="text-[11px] text-emerald-100/85">Added a brief pause after action animations so you can see the card played before the payment or Just Say No prompt opens.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">✋ Drag &amp; Drop Wildcard Organizer</div>
+            <p class="text-[11px] text-emerald-100/85">Open <strong>🔍 View</strong> on your turn to drag and drop wildcards between color sets (or into empty colors) effortlessly.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">⭐ Device Level-Up &amp; 2-Min Online Reconnect</div>
+            <p class="text-[11px] text-emerald-100/85">Earn XP and level up after every match, and reconnect to ongoing online matches within 2 minutes if your connection drops.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">⚖️ Rule Refinements</div>
+            <p class="text-[11px] text-emerald-100/85">Forced Deal now requires confirming both cards, Double the Rent is capped at 2× (one card), and extra same-color cards form a separate set.</p>
+          </div>
+        </div>
+      `, `<button onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-gold font-display font-bold text-sm">AWESOME!</button>`);
+    };
+
     window.submitFirstTimeName = function () {
       const inp = document.getElementById('first-name-input');
       const val = (inp ? inp.value.trim() : '');
@@ -5320,7 +5524,7 @@
       savedPlayerName = val;
       saveProfile();
       closeModal();
-      try { if (!localStorage.getItem('dam_tut_seen')) setTimeout(() => openTutorial(0), 400); } catch {}
+      setTimeout(() => openWhatsNewModal(), 280);
     };
 
     window.openSettingsModal = function () {
@@ -5360,7 +5564,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v2.3 →</span>
+            <span class="text-xs text-emerald-200">v2.5 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -5424,7 +5628,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 2.3 • 2026
+            Version 2.5 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -5681,12 +5885,15 @@
     // Boot App & Auto-Detect ?room=CODE Invite Link
     window.onload = () => {
       syncAppHeight();
+      const splashLogo = document.getElementById('splash-logo-slot');
+      if (splashLogo) splashLogo.innerHTML = getDealAMudiLogoSVG('w-72');
       document.getElementById('title-logo-slot').innerHTML = getDealAMudiLogoSVG('w-64');
       const prof = loadProfile();
       savedPlayerName = (prof.name || '').trim();
       if (prof.avatar && AVATARS.some(a => a.id === prof.avatar)) selectedAvatarId = prof.avatar;
       renderAvatarPicker();
       renderProfileCard();
+      refreshWhatsNewBadge();
       if ([1, 2, 3].includes(Number(prof.bots))) selectBotCount(Number(prof.bots));
       if (['easy', 'normal', 'hard'].includes(prof.diff)) selectedDifficulty = prof.diff;
       refreshDiffButtons();
@@ -5695,12 +5902,26 @@
       startOnlinePresence();
       startCloudLeaderboardSync();
 
-      if (!savedPlayerName) {
-        setTimeout(() => openFirstTimeNameModal(), 300);
-      } else {
-        checkReconnectBanner(true);
-        try { if (!localStorage.getItem('dam_tut_seen')) setTimeout(() => openTutorial(0), 700); } catch {}
-      }
+      // Dismiss splash loading screen smoothly, then run first-time or returning flow
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('splash-hide');
+          setTimeout(() => splash.remove(), 460);
+        }
+        if (!savedPlayerName) {
+          setTimeout(() => openFirstTimeNameModal(), 240);
+        } else {
+          checkReconnectBanner(true);
+          if (!hasSeenWhatsNew()) {
+            setTimeout(() => {
+              if (!G && document.getElementById('modal-overlay').classList.contains('hidden')) {
+                openWhatsNewModal();
+              }
+            }, 420);
+          }
+        }
+      }, 1300);
 
       try {
         const params = new URLSearchParams(window.location.search);
