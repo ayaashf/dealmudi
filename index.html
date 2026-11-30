@@ -600,6 +600,37 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
     }
     .toggle-pill.on .toggle-knob { transform: translateX(20px); }
+
+    /* v2.3: Touch + Mouse Drag & Drop Organizer inside View Modal */
+    .wild-draggable {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .wild-draggable:active { cursor: grabbing; }
+    .wild-dragging-origin { opacity: 0.35; transform: scale(0.94); }
+    .wild-drag-ghost {
+      position: fixed;
+      z-index: 220;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.08) rotate(3deg);
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.85));
+      transition: transform 0.08s ease;
+    }
+    .drop-zone-valid {
+      border-color: #facc15 !important;
+      border-style: dashed !important;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45), inset 0 0 18px rgba(250, 204, 21, 0.14);
+    }
+    .drop-zone-hover {
+      border-color: #34d399 !important;
+      border-style: solid !important;
+      background-color: rgba(16, 185, 129, 0.25) !important;
+      box-shadow: 0 0 0 3px #34d399, 0 0 22px rgba(52, 211, 153, 0.65) !important;
+      transform: scale(1.02);
+    }
+    .drop-zone-dim { opacity: 0.42; }
   </style>
 </head>
 <body class="w-full flex flex-col overflow-hidden deco-bg">
@@ -775,7 +806,7 @@
 
         <!-- Footer -->
         <div class="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between text-[11px] text-emerald-200/80">
-          <span>106 Authentic Cards • v2.0</span>
+          <span>106 Authentic Cards • v2.3</span>
           <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-extrabold underline underline-offset-4">🎓 Tutorial</button>
           <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-extrabold underline underline-offset-4">
             Rules &amp; Guide
@@ -1530,7 +1561,35 @@
     function getPlayer(id) { return G?.players.find(p => p.id === id) || null; }
     function getActivePlayer() { return G ? G.players[G.turnIndex] : null; }
     function isMyTurn() { return G && G.phase === 'playing' && getActivePlayer()?.id === window.localPlayerId; }
-    function isSetComplete(player, color) { const cards = player.properties[color]?.cards || []; return cards.length >= COLOR_META[color].size && cards.some(c => c.type === 'property'); }
+    function isSetComplete(player, color) {
+      const cards = player.properties[color]?.cards || [];
+      return cards.length >= COLOR_META[color].size && cards.some(c => c.type === 'property' || c.type === 'wildcard');
+    }
+
+    function splitColorSets(player, color) {
+      const grp = player.properties[color];
+      if (!grp || grp.cards.length === 0) return [];
+      const meta = COLOR_META[color];
+      const complete = isSetComplete(player, color);
+      if (!complete || grp.cards.length <= meta.size) {
+        return [{ cards: grp.cards, complete, hasHouse: grp.hasHouse, hasHotel: grp.hasHotel, isOverflow: false }];
+      }
+      // Prioritize real properties & dual wildcards into the complete set; overflow becomes a separate partial set
+      const ordered = [
+        ...grp.cards.filter(c => c.type === 'property'),
+        ...grp.cards.filter(c => c.type === 'wildcard'),
+        ...grp.cards.filter(c => c.type !== 'property' && c.type !== 'wildcard')
+      ];
+      return [
+        { cards: ordered.slice(0, meta.size), complete: true, hasHouse: grp.hasHouse, hasHotel: grp.hasHotel, isOverflow: false },
+        { cards: ordered.slice(meta.size), complete: false, hasHouse: false, hasHotel: false, isOverflow: true }
+      ];
+    }
+
+    function getStealableCards(player, color) {
+      const sets = splitColorSets(player, color);
+      return sets.filter(s => !s.complete).flatMap(s => s.cards);
+    }
     function getCompletedColors(player) { return ALL_COLORS.filter(c => isSetComplete(player, c)); }
     function getBankTotal(player) { return player.bank.reduce((s, c) => s + (c.value || 0), 0); }
 
@@ -2584,17 +2643,17 @@
       } else if (intent.kind === 'rent') {
         const rentCard = player.hand.find(c => c.uid === intent.uid);
         if (!rentCard || rentCard.type !== 'rent' || !rentCard.colors.includes(intent.color) || !(player.properties[intent.color]?.cards.length > 0)) return;
-        const dblCount = Number(intent.doubleCount ?? (intent.useDouble ? 1 : 0));
-        const dblCards = player.hand.filter(c => c.action === 'double_rent').slice(0, dblCount);
-        if (dblCount > 0 && (dblCards.length < dblCount || G.playsRemaining < 1 + dblCount)) return;
-        const mult = dblCount === 2 ? 4 : (dblCount === 1 ? 2 : 1);
+        const useDouble = Boolean(intent.useDouble || Number(intent.doubleCount) >= 1);
+        const dblCard = useDouble ? player.hand.find(c => c.action === 'double_rent') : null;
+        if (useDouble && (!dblCard || G.playsRemaining < 2)) return;
+        const mult = dblCard ? 2 : 1;
         const amt = calculateRent(player, intent.color, mult);
         const targets = intent.targetOppId
           ? [{ playerId: intent.targetOppId, amount: amt }]
           : G.players.filter(p => p.id !== player.id).map(o => ({ playerId: o.id, amount: amt }));
-        const discards = [intent.uid, ...dblCards.map(c => c.uid)];
-        const multLabel = mult === 4 ? '4× QUADRUPLE ' : (mult === 2 ? '2× DOUBLE ' : '');
-        startPendingAction(player, discards, 1 + dblCards.length, {
+        const discards = dblCard ? [intent.uid, dblCard.uid] : [intent.uid];
+        const multLabel = dblCard ? '2× DOUBLE ' : '';
+        startPendingAction(player, discards, dblCard ? 2 : 1, {
           type: 'rent',
           summary: `${player.name} charged ${intent.targetOppId ? getPlayer(intent.targetOppId).name : 'EVERYONE'} ${amt}M ${multLabel}Rent (${COLOR_META[intent.color].name})!`,
           targets
@@ -2616,7 +2675,7 @@
       } else if (intent.kind === 'deal_breaker') {
         const opp = getPlayer(intent.targetOppId);
         if (!opp || !isSetComplete(opp, intent.targetColor)) return;
-        const setCards = opp.properties[intent.targetColor].cards.map(c => ({ ...c }));
+        const setCards = (splitColorSets(opp, intent.targetColor)[0]?.cards || []).map(c => ({ ...c }));
         startPendingAction(player, [intent.uid], 1, {
           type: 'deal_breaker',
           summary: `${player.name} played DEAL BREAKER on ${opp.name}'s ${COLOR_META[intent.targetColor].name} set!`,
@@ -2630,8 +2689,8 @@
         }, { type: 'boom' });
       } else if (intent.kind === 'sly_deal') {
         const opp = getPlayer(intent.targetOppId);
-        const card = opp?.properties[intent.targetColor]?.cards.find(c => c.uid === intent.targetCardUid);
-        if (!opp || !card || isSetComplete(opp, intent.targetColor)) return;
+        const card = opp ? getStealableCards(opp, intent.targetColor).find(c => c.uid === intent.targetCardUid) : null;
+        if (!opp || !card) return;
         startPendingAction(player, [intent.uid], 1, {
           type: 'sly_deal',
           summary: `${player.name} played SLY DEAL to steal a ${COLOR_META[intent.targetColor].name} property from ${opp.name}!`,
@@ -2644,9 +2703,9 @@
         }, { type: 'slash' });
       } else if (intent.kind === 'forced_deal') {
         const opp = getPlayer(intent.targetOppId);
-        const myCard = player.properties[intent.sourceColor]?.cards.find(c => c.uid === intent.sourceCardUid);
-        const oppCard = opp?.properties[intent.targetColor]?.cards.find(c => c.uid === intent.targetCardUid);
-        if (!opp || !myCard || !oppCard || isSetComplete(player, intent.sourceColor) || isSetComplete(opp, intent.targetColor)) return;
+        const myCard = getStealableCards(player, intent.sourceColor).find(c => c.uid === intent.sourceCardUid);
+        const oppCard = opp ? getStealableCards(opp, intent.targetColor).find(c => c.uid === intent.targetCardUid) : null;
+        if (!opp || !myCard || !oppCard) return;
         startPendingAction(player, [intent.uid], 1, {
           type: 'forced_deal',
           summary: `${player.name} played FORCED DEAL to swap a ${COLOR_META[intent.sourceColor].name} property with ${opp.name}'s ${COLOR_META[intent.targetColor].name} property!`,
@@ -2835,7 +2894,8 @@
       if (act.type === 'sly_deal') {
         const grp = dst.properties[t.targetColor];
         const idx = grp.cards.findIndex(c => c.uid === t.targetCardUid);
-        if (idx !== -1 && !isSetComplete(dst, t.targetColor)) {
+        const canSteal = getStealableCards(dst, t.targetColor).some(c => c.uid === t.targetCardUid);
+        if (idx !== -1 && canSteal) {
           const [card] = grp.cards.splice(idx, 1);
           src.properties[t.targetColor].cards.push(card);
           addLog('🕵️', `${src.name} stole a ${COLOR_META[t.targetColor].name} property from ${dst.name}!`);
@@ -2852,7 +2912,9 @@
         const dstGrp = dst.properties[t.targetColor];
         const sIdx = srcGrp.cards.findIndex(c => c.uid === t.sourceCardUid);
         const dIdx = dstGrp.cards.findIndex(c => c.uid === t.targetCardUid);
-        if (sIdx !== -1 && dIdx !== -1 && !isSetComplete(src, t.sourceColor) && !isSetComplete(dst, t.targetColor)) {
+        const canSrc = getStealableCards(src, t.sourceColor).some(c => c.uid === t.sourceCardUid);
+        const canDst = getStealableCards(dst, t.targetColor).some(c => c.uid === t.targetCardUid);
+        if (sIdx !== -1 && dIdx !== -1 && canSrc && canDst) {
           const [sCard] = srcGrp.cards.splice(sIdx, 1);
           const [dCard] = dstGrp.cards.splice(dIdx, 1);
           src.properties[t.targetColor].cards.push(dCard);
@@ -3561,6 +3623,14 @@
       else document.getElementById('card-helper-panel').classList.add('hidden');
 
       checkPromptModals();
+
+      if (activeModalKey === 'inspector_' + window.localPlayerId && G.phase === 'playing') {
+        const bodyEl = document.getElementById('modal-body');
+        const prevScroll = bodyEl ? bodyEl.scrollTop : 0;
+        openPlayerInspector(window.localPlayerId);
+        const bodyAfter = document.getElementById('modal-body');
+        if (bodyAfter) bodyAfter.scrollTop = prevScroll;
+      }
     }
 
     function showYourTurnBanner() {
@@ -3582,41 +3652,48 @@
         return `<div class="w-full text-center text-[10px] text-emerald-200/50 italic py-3">No properties placed</div>`;
       }
 
-      return owned.map(color => {
-        const grp = player.properties[color];
+      return owned.flatMap(color => {
         const meta = COLOR_META[color];
-        const complete = isSetComplete(player, color);
-        const topCard = grp.cards[grp.cards.length - 1];
-        const wildCard = grp.cards.find(c => c.type === 'wildcard' || c.type === 'rainbow');
-        const clickAttr = (isMine && wildCard)
-          ? `onclick="handlePlacedWildcardClick(event, '${color}', '${wildCard.uid}')"`
-          : '';
+        const sets = splitColorSets(player, color);
+        return sets.map(setObj => {
+          const cards = setObj.cards;
+          const complete = setObj.complete;
+          const topCard = cards[cards.length - 1];
+          const wildCard = cards.find(c => c.type === 'wildcard' || c.type === 'rainbow');
+          const clickAttr = (isMine && wildCard)
+            ? `onclick="handlePlacedWildcardClick(event, '${color}', '${wildCard.uid}')"`
+            : '';
 
-        const headerBg = topCard.type === 'rainbow'
-          ? 'background:linear-gradient(90deg,#8B5A2B,#7DD3FC,#EC4899,#F97316,#EF4444,#FACC15,#16A34A,#1D4ED8); color:#fff;'
-          : `background:${meta.hex}; color:${meta.text};`;
+          const headerBg = topCard.type === 'rainbow'
+            ? 'background:linear-gradient(90deg,#8B5A2B,#7DD3FC,#EC4899,#F97316,#EF4444,#FACC15,#16A34A,#1D4ED8); color:#fff;'
+            : `background:${meta.hex}; color:${meta.text};`;
 
-        return `
-          <div ${clickAttr} class="board-prop-stack ${(isMine && wildCard) ? 'cursor-pointer' : ''}" title="${meta.name} (${grp.cards.length}/${meta.size}) — Rent ${calculateRent(player, color)}M">
-            ${grp.cards.length > 1 ? `<div class="absolute inset-0 translate-x-1 -translate-y-1 rounded-md bg-white/85 border border-slate-500 pointer-events-none"></div>` : ''}
-            <div class="card-stock board-prop-card ${complete ? 'ring-2 ring-yellow-300' : ''}">
-              <div class="px-1 py-1 text-[7.5px] font-black uppercase truncate text-center leading-none border-b border-slate-900/25" style="${headerBg}">
-                ${meta.name}
+          const stackRent = setObj.isOverflow
+            ? meta.rent[Math.min(cards.length, meta.size) - 1]
+            : calculateRent(player, color);
+
+          return `
+            <div ${clickAttr} class="board-prop-stack ${(isMine && wildCard) ? 'cursor-pointer' : ''}" title="${meta.name} (${cards.length}/${meta.size}) — Rent ${stackRent}M">
+              ${cards.length > 1 ? `<div class="absolute inset-0 translate-x-1 -translate-y-1 rounded-md bg-white/85 border border-slate-500 pointer-events-none"></div>` : ''}
+              <div class="card-stock board-prop-card ${complete ? 'ring-2 ring-yellow-300' : ''}">
+                <div class="px-1 py-1 text-[7.5px] font-black uppercase truncate text-center leading-none border-b border-slate-900/25" style="${headerBg}">
+                  ${meta.name}
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-center px-1 text-center leading-tight text-slate-900">
+                  <div class="text-[8px] font-extrabold line-clamp-2">${escapeHtml(topCard.name)}</div>
+                  ${wildCard ? `<span class="text-[7px] font-black text-amber-700 mt-0.5">⇄ WILD ${mCardHTML(wildCard.value)}</span>` : ''}
+                </div>
+                <div class="px-1 py-0.5 bg-slate-100 border-t border-slate-300 flex items-center justify-between text-[7.5px] font-black text-slate-800 leading-none">
+                  <span>${mCardHTML(stackRent)}</span>
+                  <span>${setObj.hasHouse ? '🏡' : ''}${setObj.hasHotel ? '🏨' : ''}</span>
+                </div>
               </div>
-              <div class="flex-1 flex flex-col items-center justify-center px-1 text-center leading-tight text-slate-900">
-                <div class="text-[8px] font-extrabold line-clamp-2">${escapeHtml(topCard.name)}</div>
-                ${wildCard ? `<span class="text-[7px] font-black text-amber-700 mt-0.5">⇄ WILD ${mCardHTML(wildCard.value)}</span>` : ''}
+              <!-- ALWAYS-VISIBLE HIGH Z-INDEX STACK PROGRESS BADGE -->
+              <div class="absolute -top-1.5 -right-1.5 z-30 px-1.5 py-0.5 rounded-full text-[9px] font-black leading-none shadow-md border ${complete ? 'bg-yellow-300 text-slate-950 border-white' : 'bg-slate-950 text-yellow-200 border-yellow-400/80'}">
+                ${complete ? '★ ' : ''}${cards.length}/${meta.size}
               </div>
-              <div class="px-1 py-0.5 bg-slate-100 border-t border-slate-300 flex items-center justify-between text-[7.5px] font-black text-slate-800 leading-none">
-                <span>${mCardHTML(calculateRent(player, color))}</span>
-                <span>${grp.hasHouse ? '🏡' : ''}${grp.hasHotel ? '🏨' : ''}</span>
-              </div>
-            </div>
-            <!-- ALWAYS-VISIBLE HIGH Z-INDEX STACK PROGRESS BADGE (FIXES WILDCARD 2/3 BUG) -->
-            <div class="absolute -top-1.5 -right-1.5 z-30 px-1.5 py-0.5 rounded-full text-[9px] font-black leading-none shadow-md border ${complete ? 'bg-yellow-300 text-slate-950 border-white' : 'bg-slate-950 text-yellow-200 border-yellow-400/80'}">
-              ${complete ? '★ ' : ''}${grp.cards.length}/${meta.size}
-            </div>
-          </div>`;
+            </div>`;
+        });
       }).join('');
     }
 
@@ -3833,10 +3910,9 @@
       } else if (card.type === 'rainbow') {
         btns.push(`<button onclick="openRainbowPlaceModal('${card.uid}')" class="flex-1 px-3 py-2 rounded-xl btn-gold font-extrabold text-xs">CHOOSE COLOR &amp; PLAY</button>`);
       } else if (card.type === 'rent') {
-        const dblCount = me.hand.filter(c => c.action === 'double_rent').length;
+        const hasDbl = me.hand.some(c => c.action === 'double_rent') && G.playsRemaining >= 2;
         btns.push(`<button onclick="openRentModal('${card.uid}', 0)" class="flex-1 px-3 py-2 rounded-xl btn-gold font-extrabold text-xs">CHARGE RENT</button>`);
-        if (dblCount >= 1 && G.playsRemaining >= 2) btns.push(`<button onclick="openRentModal('${card.uid}', 1)" class="px-2.5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 border-2 border-fuchsia-200 text-white font-extrabold text-xs">2× DOUBLE</button>`);
-        if (dblCount >= 2 && G.playsRemaining >= 3) btns.push(`<button onclick="openRentModal('${card.uid}', 2)" class="px-2.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 border-2 border-yellow-300 text-yellow-200 font-extrabold text-xs">4× DOUBLE×2</button>`);
+        if (hasDbl) btns.push(`<button onclick="openRentModal('${card.uid}', 1)" class="px-2.5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 border-2 border-fuchsia-200 text-white font-extrabold text-xs">2× DOUBLE</button>`);
         btns.push(`<button onclick="humanBank('${card.uid}')" class="px-3 py-2 rounded-xl btn-emerald font-extrabold text-xs">BANK ${mCurrHTML(card.value)}</button>`);
       } else if (card.type === 'action') {
         if (card.action === 'just_say_no') {
@@ -3900,9 +3976,9 @@
     };
 
     window.openRentModal = function (rentUid, doubleCount = 0) {
-      const dc = doubleCount === true ? 1 : (doubleCount === false ? 0 : (Number(doubleCount) || 0));
-      const mult = dc === 2 ? 4 : (dc === 1 ? 2 : 1);
-      const multTag = mult === 4 ? ' (4× QUADRUPLED!)' : (mult === 2 ? ' (2× DOUBLED!)' : '');
+      const dc = (doubleCount === true || Number(doubleCount) >= 1) ? 1 : 0;
+      const mult = dc === 1 ? 2 : 1;
+      const multTag = mult === 2 ? ' (2× DOUBLED!)' : '';
       const me = getPlayer(window.localPlayerId);
       const card = me.hand.find(c => c.uid === rentUid);
       if (!card) return;
@@ -3924,7 +4000,7 @@
     window.confirmRentUI = (uid, color, targetOppId, doubleCount) => {
       closeModal();
       clearSelectedCard();
-      sendIntentToHost({ kind: 'rent', uid, color, targetOppId: targetOppId || null, doubleCount: Number(doubleCount) || 0 });
+      sendIntentToHost({ kind: 'rent', uid, color, targetOppId: targetOppId || null, doubleCount: Number(doubleCount) >= 1 ? 1 : 0 });
     };
 
     // Visual Card Pickers for Sly Deal, Deal Breaker, Forced Deal
@@ -3978,7 +4054,7 @@
 
       if (card.action === 'sly_deal') {
         const items = [];
-        for (const o of opponents) for (const c of ALL_COLORS) if (!isSetComplete(o, c)) for (const prop of o.properties[c].cards) items.push({ opp: o, color: c, prop });
+        for (const o of opponents) for (const c of ALL_COLORS) for (const prop of getStealableCards(o, c)) items.push({ opp: o, color: c, prop });
         if (items.length === 0) { showToast('No stealable (non-complete) properties!'); return; }
         const html = `<p class="text-xs text-emerald-100 mb-2">Tap the exact card you want to STEAL:</p><div class="flex flex-wrap justify-center gap-3">` +
           items.map(it => `
@@ -3992,8 +4068,8 @@
 
       if (card.action === 'forced_deal') {
         const myProps = [], oppProps = [];
-        for (const c of ALL_COLORS) if (!isSetComplete(me, c)) for (const p of me.properties[c].cards) myProps.push({ color: c, prop: p });
-        for (const o of opponents) for (const c of ALL_COLORS) if (!isSetComplete(o, c)) for (const p of o.properties[c].cards) oppProps.push({ opp: o, color: c, prop: p });
+        for (const c of ALL_COLORS) for (const p of getStealableCards(me, c)) myProps.push({ color: c, prop: p });
+        for (const o of opponents) for (const c of ALL_COLORS) for (const p of getStealableCards(o, c)) oppProps.push({ opp: o, color: c, prop: p });
         if (myProps.length === 0 || oppProps.length === 0) { showToast('Both you and an opponent need a non-complete property to swap!'); return; }
         forcedDealMyPick = null;
         forcedDealOppPick = null;
@@ -4005,8 +4081,8 @@
       const me = getPlayer(window.localPlayerId);
       const opponents = G.players.filter(p => p.id !== me.id);
       const myProps = [], oppProps = [];
-      for (const c of ALL_COLORS) if (!isSetComplete(me, c)) for (const p of me.properties[c].cards) myProps.push({ color: c, prop: p });
-      for (const o of opponents) for (const c of ALL_COLORS) if (!isSetComplete(o, c)) for (const p of o.properties[c].cards) oppProps.push({ opp: o, color: c, prop: p });
+      for (const c of ALL_COLORS) for (const p of getStealableCards(me, c)) myProps.push({ color: c, prop: p });
+      for (const o of opponents) for (const c of ALL_COLORS) for (const p of getStealableCards(o, c)) oppProps.push({ opp: o, color: c, prop: p });
       return { myProps, oppProps };
     }
 
@@ -4645,28 +4721,91 @@
     // =========================================================================
     // 16. INSPECTOR, SETTINGS, ABOUT, LEADERBOARD, RULES & LOG MODALS
     // =========================================================================
+    let inspectorPickedWild = null; // { fromColor, uid, colors } for tap-to-move fallback
+    let dragWildState = null;
+
     window.openPlayerInspector = function (playerId) {
       const p = getPlayer(playerId);
       if (!p) return;
       const isMe = p.id === window.localPlayerId;
-      const owned = ALL_COLORS.filter(c => p.properties[c].cards.length > 0);
+      const canArrange = isMe && isMyTurn() && !G.pendingAction && !G.mustDiscard;
+      if (!canArrange) inspectorPickedWild = null;
+      // Validate picked wildcard still exists
+      if (inspectorPickedWild) {
+        const stillThere = p.properties[inspectorPickedWild.fromColor]?.cards.some(c => c.uid === inspectorPickedWild.uid);
+        if (!stillThere) inspectorPickedWild = null;
+      }
 
-      const propsHtml = owned.length ? owned.map(c => {
-        const grp = p.properties[c];
-        const comp = isSetComplete(p, c);
-        return `
-          <div class="p-2.5 rounded-2xl bg-slate-950/85 border-2 ${comp ? 'border-yellow-400' : 'border-emerald-800'}">
-            <div class="flex justify-between items-center mb-2">
-              <span class="px-2 py-0.5 rounded-lg text-xs font-black" style="background:${COLOR_META[c].hex}; color:${COLOR_META[c].text}">
-                ${COLOR_META[c].name} (${grp.cards.length}/${COLOR_META[c].size}) ${comp ? '★ FULL' : ''}
-              </span>
-              <span class="text-xs font-extrabold text-yellow-300">Rent ${mCurrHTML(calculateRent(p, c))} ${grp.hasHouse ? '🏡' : ''}${grp.hasHotel ? '🏨' : ''}</span>
-            </div>
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-              ${grp.cards.map(card => renderVisualCardHTML(card, 'w-[84px] h-[122px] shrink-0')).join('')}
-            </div>
-          </div>`;
+      const owned = ALL_COLORS.filter(c => p.properties[c].cards.length > 0);
+      const hasAnyWild = owned.some(c => p.properties[c].cards.some(card => card.type === 'wildcard' || card.type === 'rainbow'));
+
+      const propsHtml = owned.length ? owned.flatMap(c => {
+        const meta = COLOR_META[c];
+        const canDropHere = Boolean(inspectorPickedWild && inspectorPickedWild.fromColor !== c && inspectorPickedWild.colors.includes(c));
+        const tapDropAttr = canDropHere ? `onclick="inspectorDropPickedOnColor('${c}')"` : '';
+        return splitColorSets(p, c).map(setObj => {
+          const comp = setObj.complete;
+          const rentVal = setObj.isOverflow ? meta.rent[Math.min(setObj.cards.length, meta.size) - 1] : calculateRent(p, c);
+          return `
+            <div data-drop-color="${c}" ${tapDropAttr} class="p-2.5 rounded-2xl bg-slate-950/85 border-2 transition ${canDropHere ? 'drop-zone-valid cursor-pointer' : (comp ? 'border-yellow-400' : 'border-emerald-800')}">
+              <div class="flex justify-between items-center mb-2">
+                <span class="px-2 py-0.5 rounded-lg text-xs font-black" style="background:${meta.hex}; color:${meta.text}">
+                  ${meta.name} (${setObj.cards.length}/${meta.size}) ${comp ? '★ FULL' : (setObj.isOverflow ? '• 2nd Set' : '')}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  ${canDropHere ? '<span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[9px] font-black">TAP TO DROP</span>' : ''}
+                  <span class="text-xs font-extrabold text-yellow-300">Rent ${mCurrHTML(rentVal)} ${setObj.hasHouse ? '🏡' : ''}${setObj.hasHotel ? '🏨' : ''}</span>
+                </div>
+              </div>
+              <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 pt-1">
+                ${setObj.cards.map(card => {
+                  const isWild = card.type === 'wildcard' || card.type === 'rainbow';
+                  const isPicked = inspectorPickedWild && inspectorPickedWild.uid === card.uid;
+                  if (canArrange && isWild) {
+                    return `
+                      <div class="relative shrink-0 wild-draggable ${isPicked ? 'scale-105' : ''}"
+                        data-wild-uid="${card.uid}" data-wild-color="${c}"
+                        onpointerdown="startInspectorWildDrag(event, '${c}', '${card.uid}')">
+                        ${renderVisualCardHTML(card, 'w-[84px] h-[122px]', isPicked ? 'ring-4 ring-yellow-300' : 'ring-2 ring-amber-300/80')}
+                        <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 z-30 px-1.5 py-0.5 rounded-full bg-yellow-300 text-slate-950 text-[8px] font-black shadow border border-white whitespace-nowrap pointer-events-none">
+                          ✋ DRAG
+                        </div>
+                      </div>`;
+                  }
+                  return renderVisualCardHTML(card, 'w-[84px] h-[122px] shrink-0');
+                }).join('')}
+              </div>
+            </div>`;
+        });
       }).join('') : `<p class="text-xs text-emerald-200/60 italic">No properties placed yet.</p>`;
+
+      // Extra drop zones for colors not yet owned so players can drag/drop wildcards into a fresh color
+      const emptyColors = ALL_COLORS.filter(c => p.properties[c].cards.length === 0);
+      const emptyDropGrid = (canArrange && hasAnyWild && emptyColors.length) ? `
+        <div class="p-2.5 rounded-2xl bg-slate-950/75 border border-yellow-400/35">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200/90 mb-2">
+            Drop Wildcard into a New Color
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
+            ${emptyColors.map(c => {
+              const meta = COLOR_META[c];
+              const canDropHere = Boolean(inspectorPickedWild && inspectorPickedWild.colors.includes(c));
+              const tapAttr = canDropHere ? `onclick="inspectorDropPickedOnColor('${c}')"` : '';
+              return `
+                <div data-drop-color="${c}" ${tapAttr}
+                  class="px-2 py-2 rounded-xl border-2 text-center text-[10px] font-black transition ${canDropHere ? 'drop-zone-valid cursor-pointer' : 'border-white/20 opacity-85'}"
+                  style="background:${meta.hex}; color:${meta.text}">
+                  ${meta.name}
+                </div>`;
+            }).join('')}
+          </div>
+        </div>` : '';
+
+      const arrangeBanner = (canArrange && hasAnyWild) ? `
+        <div class="px-3 py-2 rounded-xl bg-yellow-400/15 border border-yellow-400/50 text-[11px] font-bold text-yellow-100 flex items-center justify-between gap-2">
+          <span>✋ <strong>Drag &amp; drop</strong> wildcards to any color (or tap to flip) — Free!</span>
+          ${inspectorPickedWild ? `<button onclick="cancelInspectorPick()" class="px-2 py-0.5 rounded-lg bg-slate-900 text-yellow-200 text-[10px] font-extrabold border border-yellow-400/40 shrink-0">Cancel</button>` : ''}
+        </div>` : '';
 
       const bankSection = isMe
         ? `<div>
@@ -4678,6 +4817,7 @@
             <span class="text-xs font-extrabold text-emerald-200">${p.bank.length} face-down card${p.bank.length === 1 ? '' : 's'}</span>
            </div>`;
 
+      activeModalKey = 'inspector_' + playerId;
       openModal(`${p.name}'s Table`, `
         <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-950/80 border border-emerald-800">
           <div class="w-12 h-12 rounded-full border-2 border-yellow-300 overflow-hidden shrink-0">${getAvatarSvg(p.avatar)}</div>
@@ -4687,13 +4827,165 @@
             <div><div class="text-[10px] text-emerald-300/70 font-bold">SETS</div><div class="text-sm font-black text-yellow-300">${getCompletedColors(p).length}/3</div></div>
           </div>
         </div>
+        ${arrangeBanner}
         <div>
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-yellow-200 mb-1.5">Properties on Table</h3>
           <div class="space-y-2">${propsHtml}</div>
         </div>
+        ${emptyDropGrid}
         ${bankSection}
-      `, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">Close</button>`);
+      `, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">Done</button>`);
     };
+
+    window.cancelInspectorPick = function () {
+      inspectorPickedWild = null;
+      openPlayerInspector(window.localPlayerId);
+    };
+
+    window.inspectorDropPickedOnColor = function (toColor) {
+      if (!inspectorPickedWild) return;
+      const { fromColor, uid, colors } = inspectorPickedWild;
+      inspectorPickedWild = null;
+      if (toColor !== fromColor && colors.includes(toColor)) {
+        sendIntentToHost({ kind: 'flip_wildcard', fromColor, uid, toColor });
+      } else {
+        openPlayerInspector(window.localPlayerId);
+      }
+    };
+
+    window.startInspectorWildDrag = function (e, fromColor, uid) {
+      if (!isMyTurn() || G.pendingAction || G.mustDiscard) return;
+      const me = getPlayer(window.localPlayerId);
+      const card = me?.properties[fromColor]?.cards.find(c => c.uid === uid);
+      if (!card || (card.type !== 'wildcard' && card.type !== 'rainbow')) return;
+
+      e.stopPropagation();
+      if (e.cancelable) e.preventDefault();
+
+      const originEl = e.currentTarget;
+      const allowedColors = card.type === 'rainbow' ? ALL_COLORS : card.colors;
+
+      dragWildState = {
+        pointerId: e.pointerId,
+        fromColor,
+        uid,
+        card,
+        allowedColors,
+        originEl,
+        startX: e.clientX,
+        startY: e.clientY,
+        dragging: false,
+        ghost: null,
+        hoveredColor: null
+      };
+
+      window.addEventListener('pointermove', onInspectorWildMove, { passive: false });
+      window.addEventListener('pointerup', onInspectorWildEnd);
+      window.addEventListener('pointercancel', onInspectorWildEnd);
+    };
+
+    function onInspectorWildMove(e) {
+      if (!dragWildState || e.pointerId !== dragWildState.pointerId) return;
+      const dx = e.clientX - dragWildState.startX;
+      const dy = e.clientY - dragWildState.startY;
+
+      if (!dragWildState.dragging && Math.hypot(dx, dy) > 8) {
+        dragWildState.dragging = true;
+        dragWildState.originEl.classList.add('wild-dragging-origin');
+        playSFX('card');
+
+        const ghost = document.createElement('div');
+        ghost.className = 'wild-drag-ghost';
+        ghost.innerHTML = renderVisualCardHTML(dragWildState.card, 'w-[84px] h-[122px]', 'ring-4 ring-yellow-300');
+        document.body.appendChild(ghost);
+        dragWildState.ghost = ghost;
+
+        // Highlight valid target color zones
+        document.querySelectorAll('#modal-body [data-drop-color]').forEach(z => {
+          const col = z.dataset.dropColor;
+          if (col !== dragWildState.fromColor && dragWildState.allowedColors.includes(col)) {
+            z.classList.add('drop-zone-valid');
+          } else if (col !== dragWildState.fromColor) {
+            z.classList.add('drop-zone-dim');
+          }
+        });
+      }
+
+      if (!dragWildState.dragging) return;
+      if (e.cancelable) e.preventDefault();
+
+      dragWildState.ghost.style.left = e.clientX + 'px';
+      dragWildState.ghost.style.top = e.clientY + 'px';
+
+      // Auto-scroll modal body when dragging near top/bottom edges
+      const bodyEl = document.getElementById('modal-body');
+      if (bodyEl) {
+        const rect = bodyEl.getBoundingClientRect();
+        if (e.clientY < rect.top + 48) bodyEl.scrollTop -= 10;
+        else if (e.clientY > rect.bottom - 48) bodyEl.scrollTop += 10;
+      }
+
+      // Detect hovered drop zone
+      let foundColor = null;
+      const under = document.elementsFromPoint(e.clientX, e.clientY);
+      for (const el of under) {
+        const dz = el.closest && el.closest('#modal-body [data-drop-color]');
+        if (dz) {
+          const col = dz.dataset.dropColor;
+          if (col !== dragWildState.fromColor && dragWildState.allowedColors.includes(col)) {
+            foundColor = col;
+          }
+          break;
+        }
+      }
+
+      if (dragWildState.hoveredColor !== foundColor) {
+        dragWildState.hoveredColor = foundColor;
+        document.querySelectorAll('#modal-body [data-drop-color]').forEach(z => {
+          z.classList.toggle('drop-zone-hover', z.dataset.dropColor === foundColor);
+        });
+      }
+    }
+
+    function onInspectorWildEnd(e) {
+      if (!dragWildState || e.pointerId !== dragWildState.pointerId) return;
+      window.removeEventListener('pointermove', onInspectorWildMove);
+      window.removeEventListener('pointerup', onInspectorWildEnd);
+      window.removeEventListener('pointercancel', onInspectorWildEnd);
+
+      const st = dragWildState;
+      dragWildState = null;
+
+      if (st.ghost) st.ghost.remove();
+      if (st.originEl) st.originEl.classList.remove('wild-dragging-origin');
+      document.querySelectorAll('#modal-body [data-drop-color]').forEach(z => {
+        z.classList.remove('drop-zone-valid', 'drop-zone-hover', 'drop-zone-dim');
+      });
+
+      if (st.dragging) {
+        if (st.hoveredColor && st.hoveredColor !== st.fromColor) {
+          inspectorPickedWild = null;
+          sendIntentToHost({ kind: 'flip_wildcard', fromColor: st.fromColor, uid: st.uid, toColor: st.hoveredColor });
+        }
+      } else {
+        // Short tap fallback!
+        if (st.card.type === 'wildcard') {
+          const otherColor = st.card.colors.find(c => c !== st.fromColor);
+          if (otherColor) {
+            inspectorPickedWild = null;
+            sendIntentToHost({ kind: 'flip_wildcard', fromColor: st.fromColor, uid: st.uid, toColor: otherColor });
+          }
+        } else if (st.card.type === 'rainbow') {
+          if (inspectorPickedWild && inspectorPickedWild.uid === st.uid) {
+            inspectorPickedWild = null;
+          } else {
+            inspectorPickedWild = { fromColor: st.fromColor, uid: st.uid, colors: st.allowedColors };
+            playSFX('card');
+          }
+          openPlayerInspector(window.localPlayerId);
+        }
+      }
+    }
 
     window.openSettingsModal = function () {
       const renderBody = () => `
@@ -4720,7 +5012,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v2.0 →</span>
+            <span class="text-xs text-emerald-200">v2.3 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -4784,7 +5076,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 2.0 • 2026
+            Version 2.3 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -5009,6 +5301,7 @@
 
     window.closeModal = function () {
       activeModalKey = null;
+      inspectorPickedWild = null;
       document.getElementById('modal-overlay').classList.add('hidden');
     };
 
