@@ -1,0 +1,25 @@
+{
+  "name": "Deal a Mudi",
+  "short_name": "Deal a Mudi",
+  "description": "Luxury tabletop card game \u2014 play vs AI or online with friends.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#041f18",
+  "theme_color": "#041f18",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
