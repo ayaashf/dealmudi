@@ -43,23 +43,21 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      min-height: 100vh;
-      min-height: -webkit-fill-available;
+      height: 100dvh;
+      height: var(--app-h, 100dvh);
       background-color: #02120e;
       overflow: hidden;
     }
 
     body {
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
+      inset: 0;
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100vh;
-      min-height: -webkit-fill-available;
+      height: 100%;
+      height: 100dvh;
+      height: var(--app-h, 100dvh);
       overflow: hidden;
       font-family: 'Inter', sans-serif;
       background-color: #02120e;
@@ -155,12 +153,11 @@
 
     body { touch-action: manipulation; }
     #app {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100%;
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh;
+      height: var(--app-h, 100dvh) !important;
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
     }
@@ -174,7 +171,7 @@
       padding-bottom: 8px !important;
     }
     #game-screen > footer {
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px) !important;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
     }
     /* iPhone PWA standalone mode: guarantee clearance below battery, clock & Dynamic Island */
     @media (display-mode: standalone) {
@@ -185,17 +182,26 @@
         padding-top: calc(max(env(safe-area-inset-top, 0px), 48px) + 12px) !important;
       }
     }
-    /* Phone portrait: edge-to-edge fit with zero wasted side margins */
+    /* Phone portrait: 100% stretched edge-to-edge horizontally and vertically */
     @media (max-width: 640px) and (orientation: portrait) {
-      #tabletop-main { padding: 2px 0px !important; }
+      #menu-screen { padding-left: 8px !important; padding-right: 8px !important; }
+      #tabletop-main { padding: 0 !important; width: 100% !important; }
       .luxury-arena {
-        border-radius: 16px !important;
-        border-width: 3px !important;
-        padding: 6px 5px !important;
-        box-shadow: 0 0 0 1.5px #facc15, inset 0 0 36px rgba(0, 0, 0, 0.65) !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top-width: 2px !important;
+        border-bottom-width: 2px !important;
+        border-color: rgba(250, 204, 21, 0.55) !important;
+        padding: 6px 6px !important;
+        box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.65) !important;
       }
-      #hand-section { padding-left: 2px !important; padding-right: 2px !important; }
-      #my-hand-container { padding-left: 4px !important; padding-right: 4px !important; }
+      #opponents-zones-row { max-height: none !important; flex: 0 1 auto !important; }
+      #my-zone-container { max-height: none !important; flex: 1 1 0% !important; }
+      #hand-section { padding-left: 0 !important; padding-right: 0 !important; }
+      #my-hand-container { padding-left: 6px !important; padding-right: 6px !important; }
       #game-screen > header, #game-screen > footer { padding-left: 10px !important; padding-right: 10px !important; }
     }
 
@@ -599,7 +605,7 @@
 <body class="w-full flex flex-col overflow-hidden deco-bg">
 
   <!-- ==================== MAIN APP SHELL ==================== -->
-  <div id="app" class="relative z-10 w-full h-full flex flex-col overflow-hidden">
+  <div id="app" class="z-10 w-full flex flex-col overflow-hidden">
 
     <!-- ==================== TITLE / LOBBY SCREEN ==================== -->
     <div id="menu-screen" class="flex-1 min-h-0 flex flex-col items-center p-3 sm:p-5 overflow-y-auto">
@@ -769,7 +775,7 @@
 
         <!-- Footer -->
         <div class="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between text-[11px] text-emerald-200/80">
-          <span>106 Authentic Cards • v1.9</span>
+          <span>106 Authentic Cards • v2.0</span>
           <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-extrabold underline underline-offset-4">🎓 Tutorial</button>
           <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-extrabold underline underline-offset-4">
             Rules &amp; Guide
@@ -3923,6 +3929,7 @@
 
     // Visual Card Pickers for Sly Deal, Deal Breaker, Forced Deal
     let forcedDealMyPick = null;
+    let forcedDealOppPick = null;
 
     window.humanPlayAction = function (uid) {
       const me = getPlayer(window.localPlayerId);
@@ -3988,38 +3995,80 @@
         for (const c of ALL_COLORS) if (!isSetComplete(me, c)) for (const p of me.properties[c].cards) myProps.push({ color: c, prop: p });
         for (const o of opponents) for (const c of ALL_COLORS) if (!isSetComplete(o, c)) for (const p of o.properties[c].cards) oppProps.push({ opp: o, color: c, prop: p });
         if (myProps.length === 0 || oppProps.length === 0) { showToast('Both you and an opponent need a non-complete property to swap!'); return; }
-        forcedDealMyPick = { color: myProps[0].color, uid: myProps[0].prop.uid };
+        forcedDealMyPick = null;
+        forcedDealOppPick = null;
         renderForcedDealPickerModal(uid, myProps, oppProps);
       }
     };
 
-    function renderForcedDealPickerModal(actionUid, myProps, oppProps) {
-      const html = `
-        <p class="text-xs font-extrabold text-yellow-200 mb-1.5">1. Tap YOUR card to give:</p>
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3">
-          ${myProps.map(m => {
-            const sel = forcedDealMyPick && forcedDealMyPick.uid === m.prop.uid;
-            return `<div onclick="pickForcedMyCard('${actionUid}', '${m.color}', '${m.prop.uid}')" class="cursor-pointer shrink-0 ${sel ? 'ring-4 ring-yellow-300 rounded-xl scale-105' : 'opacity-75 hover:opacity-100'} transition">${renderVisualCardHTML(m.prop, 'w-[84px] h-[122px]')}</div>`;
-          }).join('')}
-        </div>
-        <p class="text-xs font-extrabold text-emerald-200 mb-1.5">2. Tap OPPONENT'S card to take:</p>
-        <div class="flex flex-wrap justify-center gap-2.5">
-          ${oppProps.map(op => `
-            <div onclick="confirmForcedDealUI('${actionUid}', '${op.opp.id}', '${op.color}', '${op.prop.uid}')" class="flex flex-col items-center gap-1 cursor-pointer hover:scale-105 transition">
-              <span class="text-[10px] font-bold text-yellow-200">${escapeHtml(op.opp.name)}</span>
-              ${renderVisualCardHTML(op.prop, 'w-[88px] h-[126px]')}
-            </div>`).join('')}
-        </div>`;
-      openModal('🤝 FORCED DEAL', html, '');
-    }
-
-    window.pickForcedMyCard = (actionUid, color, propUid) => {
-      forcedDealMyPick = { color, uid: propUid };
+    function getForcedDealLists() {
       const me = getPlayer(window.localPlayerId);
       const opponents = G.players.filter(p => p.id !== me.id);
       const myProps = [], oppProps = [];
       for (const c of ALL_COLORS) if (!isSetComplete(me, c)) for (const p of me.properties[c].cards) myProps.push({ color: c, prop: p });
       for (const o of opponents) for (const c of ALL_COLORS) if (!isSetComplete(o, c)) for (const p of o.properties[c].cards) oppProps.push({ opp: o, color: c, prop: p });
+      return { myProps, oppProps };
+    }
+
+    function renderForcedDealPickerModal(actionUid, myProps, oppProps) {
+      const myCardObj = forcedDealMyPick ? myProps.find(m => m.prop.uid === forcedDealMyPick.uid) : null;
+      const oppCardObj = forcedDealOppPick ? oppProps.find(op => op.prop.uid === forcedDealOppPick.uid) : null;
+      const canSwap = Boolean(myCardObj && oppCardObj);
+
+      const previewStrip = canSwap ? `
+        <div class="p-2.5 rounded-2xl bg-slate-950/90 border-2 border-yellow-400/70 flex items-center justify-between gap-2 text-xs mb-2">
+          <div class="truncate text-rose-300 font-bold">Give: <span class="text-white">${escapeHtml(myCardObj.prop.name)}</span></div>
+          <span class="text-yellow-300 font-black shrink-0">⇄</span>
+          <div class="truncate text-emerald-300 font-bold text-right">Take: <span class="text-white">${escapeHtml(oppCardObj.prop.name)}</span></div>
+        </div>` : '';
+
+      const html = `
+        ${previewStrip}
+        <p class="text-xs font-extrabold text-yellow-200 mb-1.5">1. Tap YOUR card to give:</p>
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pt-2 pb-2 px-1 mb-3">
+          ${myProps.map(m => {
+            const sel = forcedDealMyPick && forcedDealMyPick.uid === m.prop.uid;
+            return `
+              <div onclick="pickForcedMyCard('${actionUid}', '${m.color}', '${m.prop.uid}')" class="relative cursor-pointer shrink-0 transition ${sel ? 'scale-105' : 'opacity-75 hover:opacity-100'}">
+                ${renderVisualCardHTML(m.prop, 'w-[84px] h-[122px]', sel ? 'ring-4 ring-yellow-300' : '')}
+                ${sel ? '<div class="absolute -top-2 -right-2 z-30 w-6 h-6 rounded-full bg-yellow-300 text-slate-950 font-black text-xs flex items-center justify-center border-2 border-white shadow">✓</div>' : ''}
+              </div>`;
+          }).join('')}
+        </div>
+        <p class="text-xs font-extrabold text-emerald-200 mb-1.5">2. Tap OPPONENT'S card to take:</p>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+          ${oppProps.map(op => {
+            const sel = forcedDealOppPick && forcedDealOppPick.uid === op.prop.uid;
+            return `
+              <div onclick="pickForcedOppCard('${actionUid}', '${op.opp.id}', '${op.color}', '${op.prop.uid}')" class="relative flex flex-col items-center gap-1 cursor-pointer transition ${sel ? 'scale-105' : 'opacity-75 hover:opacity-100'}">
+                <span class="text-[10px] font-bold text-yellow-200">${escapeHtml(op.opp.name)}</span>
+                <div class="relative">
+                  ${renderVisualCardHTML(op.prop, 'w-[88px] h-[126px]', sel ? 'ring-4 ring-emerald-400' : '')}
+                  ${sel ? '<div class="absolute -top-2 -right-2 z-30 w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center border-2 border-white shadow">✓</div>' : ''}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`;
+
+      const footer = `
+        <button onclick="confirmForcedDealUI('${actionUid}')" ${canSwap ? '' : 'disabled'} class="w-full py-3 rounded-xl btn-gold font-display font-bold text-sm">
+          ${canSwap ? '🤝 CONFIRM SWAP' : 'SELECT BOTH CARDS TO SWAP'}
+        </button>`;
+
+      openModal('🤝 FORCED DEAL', html, footer);
+    }
+
+    window.pickForcedMyCard = (actionUid, color, propUid) => {
+      forcedDealMyPick = { color, uid: propUid };
+      playSFX('card');
+      const { myProps, oppProps } = getForcedDealLists();
+      renderForcedDealPickerModal(actionUid, myProps, oppProps);
+    };
+
+    window.pickForcedOppCard = (actionUid, oppId, color, propUid) => {
+      forcedDealOppPick = { oppId, color, uid: propUid };
+      playSFX('card');
+      const { myProps, oppProps } = getForcedDealLists();
       renderForcedDealPickerModal(actionUid, myProps, oppProps);
     };
 
@@ -4027,11 +4076,15 @@
     window.confirmBuildingUI = (uid, color) => { closeModal(); clearSelectedCard(); sendIntentToHost({ kind: 'building', uid, color }); };
     window.confirmDealBreakerUI = (uid, oppId, color) => { closeModal(); clearSelectedCard(); sendIntentToHost({ kind: 'deal_breaker', uid, targetOppId: oppId, targetColor: color }); };
     window.confirmSlyDealUI = (uid, oppId, color, propUid) => { closeModal(); clearSelectedCard(); sendIntentToHost({ kind: 'sly_deal', uid, targetOppId: oppId, targetColor: color, targetCardUid: propUid }); };
-    window.confirmForcedDealUI = (uid, oppId, oppColor, oppPropUid) => {
-      if (!forcedDealMyPick) return;
+    window.confirmForcedDealUI = (uid) => {
+      if (!forcedDealMyPick || !forcedDealOppPick) return;
+      const myPick = forcedDealMyPick;
+      const oppPick = forcedDealOppPick;
+      forcedDealMyPick = null;
+      forcedDealOppPick = null;
       closeModal();
       clearSelectedCard();
-      sendIntentToHost({ kind: 'forced_deal', uid, sourceColor: forcedDealMyPick.color, sourceCardUid: forcedDealMyPick.uid, targetOppId: oppId, targetColor: oppColor, targetCardUid: oppPropUid });
+      sendIntentToHost({ kind: 'forced_deal', uid, sourceColor: myPick.color, sourceCardUid: myPick.uid, targetOppId: oppPick.oppId, targetColor: oppPick.color, targetCardUid: oppPick.uid });
     };
 
     // =========================================================================
@@ -4667,7 +4720,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v1.9 →</span>
+            <span class="text-xs text-emerald-200">v2.0 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -4731,7 +4784,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 1.9 • 2026
+            Version 2.0 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -4972,8 +5025,19 @@
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
+    // Sync exact phone screen height (fixes bottom gap on iOS Safari & Standalone PWA)
+    function syncAppHeight() {
+      const h = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+      if (h > 0) document.documentElement.style.setProperty('--app-h', h + 'px');
+    }
+    syncAppHeight();
+    window.addEventListener('resize', syncAppHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncAppHeight, 120));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncAppHeight);
+
     // Boot App & Auto-Detect ?room=CODE Invite Link
     window.onload = () => {
+      syncAppHeight();
       document.getElementById('title-logo-slot').innerHTML = getDealAMudiLogoSVG('w-64');
       const prof = loadProfile();
       if (prof.name) document.getElementById('player-name-input').value = prof.name;
