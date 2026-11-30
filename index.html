@@ -660,36 +660,7 @@
       animation: splashBarFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* v2.5: Drawn Cards Showcase Overlay */
-    @keyframes drawnOverlayIn {
-      0% { opacity: 0; transform: translate(-50%, -44%) scale(0.84); }
-      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    }
-    @keyframes drawnCardPop {
-      0% { opacity: 0; transform: translateY(24px) scale(0.7) rotate(-8deg); }
-      70% { opacity: 1; transform: translateY(-4px) scale(1.05) rotate(1deg); }
-      100% { opacity: 1; transform: none; }
-    }
-    .drawn-showcase {
-      position: fixed;
-      left: 50%;
-      top: 46%;
-      transform: translate(-50%, -50%);
-      z-index: 105;
-      background: rgba(2, 24, 18, 0.94);
-      backdrop-filter: blur(12px);
-      border: 2px solid rgba(250, 204, 21, 0.85);
-      border-radius: 24px;
-      padding: 14px 18px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.3);
-      max-width: 94vw;
-      animation: drawnOverlayIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: opacity 0.25s ease;
-      cursor: pointer;
-    }
-    .drawn-showcase-card {
-      animation: drawnCardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
+
   </style>
 </head>
 <body class="w-full flex flex-col overflow-hidden deco-bg">
@@ -702,7 +673,7 @@
         <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 splash-bar-fill"></div>
       </div>
       <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200/90">Shuffling 106 Cards...</div>
-      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.5</div>
+      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.7</div>
     </div>
   </div>
 
@@ -711,14 +682,15 @@
 
     <!-- ==================== TITLE / LOBBY SCREEN ==================== -->
     <div id="menu-screen" class="flex-1 min-h-0 flex flex-col items-center p-3 sm:p-5 overflow-y-auto">
-      <div class="w-full max-w-md my-auto shrink-0 bg-emerald-950/90 backdrop-blur-xl border-2 border-yellow-400/55 rounded-3xl p-4 sm:p-6 shadow-[0_24px_65px_rgba(0,0,0,0.8)] animate-pop relative">
-        <!-- Top Corner Quick Actions (Leaderboard, Online Count, Settings, About) -->
-        <div class="flex items-center justify-between mb-2 gap-1.5">
+      <div class="w-full max-w-md my-auto shrink-0 bg-emerald-950/90 backdrop-blur-xl border-2 border-yellow-400/50 rounded-3xl p-4 sm:p-5 shadow-[0_24px_65px_rgba(0,0,0,0.82)] animate-pop relative space-y-3.5">
+
+        <!-- Clean Top Bar -->
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <button onclick="openLeaderboardModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/70 hover:bg-amber-900/80 border border-yellow-400/45 text-[11px] font-bold text-yellow-200 flex items-center gap-1 transition">
+            <button onclick="openLeaderboardModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/75 hover:bg-amber-900/80 border border-yellow-400/40 text-[11px] font-bold text-yellow-200 flex items-center gap-1 transition">
               <span>🏆</span><span>Top</span>
             </button>
-            <div id="online-count-badge" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/85 border border-emerald-400/45 text-[11px] font-extrabold text-emerald-200 flex items-center gap-1.5" title="Players currently online">
+            <div id="online-count-badge" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 flex items-center gap-1.5" title="Players currently online">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -727,24 +699,21 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="openWhatsNewModal()" class="relative px-2.5 py-1.5 rounded-xl bg-amber-950/80 hover:bg-amber-900 border border-yellow-400/50 text-[11px] font-bold text-yellow-200 transition" title="What's New">
+            <button onclick="openWhatsNewModal()" class="relative px-2.5 py-1.5 rounded-xl bg-amber-950/75 hover:bg-amber-900 border border-yellow-400/45 text-xs font-bold text-yellow-200 transition" title="What's New">
               🔔
               <span id="whats-new-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"></span>
             </button>
-            <button onclick="openAboutModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-900/75 hover:bg-emerald-800 border border-emerald-400/40 text-[11px] font-bold text-emerald-100 transition">
-              ❤️ About
-            </button>
-            <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-yellow-400/40 text-[11px] font-bold text-yellow-200 transition" title="Settings">
+            <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-yellow-400/40 text-xs font-bold text-yellow-200 transition" title="Settings &amp; Profile">
               ⚙️
             </button>
           </div>
         </div>
 
         <!-- Bespoke SVG Logo -->
-        <div id="title-logo-slot" class="flex justify-center mb-3"></div>
+        <div id="title-logo-slot" class="flex justify-center pt-0.5"></div>
 
         <!-- Reconnect Banner (shown if disconnected from an ongoing online match within 2 mins) -->
-        <div id="reconnect-banner" class="hidden mb-3 p-3 rounded-2xl bg-amber-500/15 border-2 border-yellow-400/80 space-y-2 animate-pop">
+        <div id="reconnect-banner" class="hidden p-3 rounded-2xl bg-amber-500/15 border-2 border-yellow-400/80 space-y-2 animate-pop">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-extrabold text-yellow-200">⚡ Ongoing Match Found!</span>
             <span id="reconnect-countdown" class="px-2 py-0.5 rounded-full bg-rose-950 text-yellow-200 border border-yellow-400/60 text-[10px] font-black">2:00</span>
@@ -757,124 +726,115 @@
           </div>
         </div>
 
-        <!-- Player Profile Card (Name + Device Level + XP Bar) & Avatar Picker -->
-        <div class="mb-3.5 space-y-2.5">
-          <div class="p-3 rounded-2xl bg-slate-950/85 border border-yellow-400/40 flex items-center gap-3">
-            <div id="profile-card-avatar" class="w-11 h-11 rounded-full border-2 border-yellow-300 overflow-hidden shrink-0 bg-slate-900"></div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-1.5">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span id="profile-name-display" class="text-sm font-extrabold text-white truncate">Tycoon</span>
-                  <span id="profile-level-badge" class="px-1.5 py-0.5 rounded-md bg-yellow-400 text-slate-950 text-[10px] font-black shrink-0">Lv. 1</span>
-                </div>
-                <button onclick="openSettingsModal()" class="text-[10px] font-bold text-emerald-200/80 hover:text-yellow-300 shrink-0" title="Change name in Settings">✏️ Settings</button>
+        <!-- Compact Profile Card (Tap Avatar or Settings to Customize) -->
+        <div class="p-3 rounded-2xl bg-slate-950/75 border border-yellow-400/35 flex items-center gap-3">
+          <button onclick="openAvatarPickerModal()" id="profile-card-avatar" class="w-11 h-11 rounded-full border-2 border-yellow-300 overflow-hidden shrink-0 bg-slate-900 hover:scale-105 transition" title="Tap to change avatar"></button>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="profile-name-display" class="text-sm font-extrabold text-white truncate">Tycoon</span>
+                <span id="profile-level-badge" class="px-1.5 py-0.5 rounded-md bg-yellow-400 text-slate-950 text-[10px] font-black shrink-0">Lv. 1</span>
               </div>
-              <div class="mt-1.5 flex items-center gap-2">
-                <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden border border-emerald-800/70">
-                  <div id="profile-xp-bar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-400 transition-all duration-300" style="width:0%"></div>
-                </div>
-                <span id="profile-xp-text" class="text-[9px] font-bold text-emerald-200/80 shrink-0">0/100 XP</span>
+              <span id="title-timer-badge" class="hidden px-1.5 py-0.5 rounded-md bg-rose-950/90 border border-yellow-400/40 text-[9px] font-black text-yellow-200 shrink-0">⏱️ 15s</span>
+            </div>
+            <div class="mt-1.5 flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden border border-emerald-800/70">
+                <div id="profile-xp-bar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-400 transition-all duration-300" style="width:0%"></div>
               </div>
+              <span id="profile-xp-text" class="text-[9px] font-bold text-emerald-200/80 shrink-0">0/250 XP</span>
             </div>
-          </div>
-          <div>
-            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-yellow-300/90 mb-1">Choose Avatar</label>
-            <div id="avatar-picker" class="grid grid-cols-4 gap-2"></div>
-          </div>
-        </div>
-
-        <!-- 15-Second Turn Timer Toggle directly on Title Screen -->
-        <div onclick="toggleTimerSetting()" class="mb-3.5 px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-yellow-400/35 flex items-center justify-between cursor-pointer hover:border-yellow-300/70 transition">
-          <div class="flex items-center gap-2">
-            <span class="text-base">⏱️</span>
-            <div>
-              <div class="text-xs font-extrabold text-yellow-100">15s Turn Timer</div>
-              <div class="text-[10px] text-emerald-200/75">Fast-paced turns — pauses on reactions</div>
-            </div>
-          </div>
-          <div id="title-timer-pill" class="toggle-pill bg-slate-700">
-            <div class="toggle-knob"></div>
           </div>
         </div>
 
         <!-- Mode Tabs -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-emerald-700/60 mb-3.5">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-emerald-700/60">
           <button id="tab-ai" onclick="switchMenuTab('ai')" class="py-2 rounded-lg text-xs font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60">
             Play vs AI
           </button>
-          <button id="tab-online" onclick="switchMenuTab('online')" class="py-2 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-white border border-transparent">
-            Online Friends
+          <button id="tab-online" onclick="switchMenuTab('online')" class="py-2 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-white border border-transparent flex items-center justify-center gap-1.5">
+            <span>Online</span>
+            <span id="tab-public-count" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[9px] font-black">0</span>
           </button>
         </div>
 
         <!-- AI Mode Panel -->
         <div id="panel-ai" class="space-y-3">
-          <div>
-            <label class="block text-[10px] font-extrabold uppercase tracking-widest text-emerald-200/80 mb-1.5">AI Opponents</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="selectBotCount(1)" data-bots="1" class="bot-btn py-2 rounded-xl border border-emerald-700 bg-slate-950/70 text-xs font-bold text-slate-300">1 Bot</button>
-              <button onclick="selectBotCount(2)" data-bots="2" class="bot-btn py-2 rounded-xl border-2 border-yellow-400 bg-yellow-400/20 text-xs font-extrabold text-yellow-200">2 Bots</button>
-              <button onclick="selectBotCount(3)" data-bots="3" class="bot-btn py-2 rounded-xl border border-emerald-700 bg-slate-950/70 text-xs font-bold text-slate-300">3 Bots</button>
-            </div>
-            <div class="mt-2">
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">Bot Difficulty</div>
-              <div class="grid grid-cols-3 gap-2">
-                <button onclick="selectDifficulty('easy')" data-diff="easy" class="diff-btn py-2 rounded-xl text-xs">😊 Easy</button>
-                <button onclick="selectDifficulty('normal')" data-diff="normal" class="diff-btn py-2 rounded-xl text-xs">🙂 Normal</button>
-                <button onclick="selectDifficulty('hard')" data-diff="hard" class="diff-btn py-2 rounded-xl text-xs">😈 Hard</button>
-              </div>
-            </div>
-            <button id="btn-resume" onclick="resumeMatch()" class="hidden w-full mt-2 py-2.5 rounded-xl font-extrabold text-xs btn-gold">▶ RESUME LAST MATCH</button>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="selectBotCount(1)" data-bots="1" class="bot-btn py-2 rounded-xl border border-emerald-700 bg-slate-950/70 text-xs font-bold text-slate-300">1 Bot</button>
+            <button onclick="selectBotCount(2)" data-bots="2" class="bot-btn py-2 rounded-xl border-2 border-yellow-400 bg-yellow-400/20 text-xs font-extrabold text-yellow-200">2 Bots</button>
+            <button onclick="selectBotCount(3)" data-bots="3" class="bot-btn py-2 rounded-xl border border-emerald-700 bg-slate-950/70 text-xs font-bold text-slate-300">3 Bots</button>
           </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="selectDifficulty('easy')" data-diff="easy" class="diff-btn py-2 rounded-xl text-xs">😊 Easy</button>
+            <button onclick="selectDifficulty('normal')" data-diff="normal" class="diff-btn py-2 rounded-xl text-xs">🙂 Normal</button>
+            <button onclick="selectDifficulty('hard')" data-diff="hard" class="diff-btn py-2 rounded-xl text-xs">😈 Hard</button>
+          </div>
+          <button id="btn-resume" onclick="resumeMatch()" class="hidden w-full py-2.5 rounded-xl font-extrabold text-xs btn-emerald">▶ RESUME LAST MATCH</button>
           <button onclick="startAIGame()" class="w-full py-3.5 rounded-2xl font-display font-bold text-base tracking-wide btn-gold">
-            DEAL CARDS — PLAY NOW
+            DEAL CARDS — PLAY
           </button>
         </div>
 
-        <!-- Online Multiplayer Panel (Direct P2P + Firebase Cloud) -->
-        <div id="panel-online" class="hidden space-y-3">
+        <!-- Online Multiplayer Panel (Cloud Server Default + Optional P2P + Public Rooms) -->
+        <div id="panel-online" class="hidden space-y-2.5">
           <div id="p2p-entry-controls" class="space-y-2.5">
-            <!-- Connection Mode Switch: Direct P2P vs Cloud Server -->
+            <!-- Connection Mode Switch: Cloud Server (Default) vs Direct P2P (Option) -->
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-emerald-800/80">
-              <button id="btn-mode-p2p" onclick="setOnlineBackend('p2p')" class="py-1.5 rounded-lg text-[11px] font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60">
-                📡 Direct P2P
-              </button>
-              <button id="btn-mode-cloud" onclick="setOnlineBackend('cloud')" class="py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent">
+              <button id="btn-mode-cloud" onclick="setOnlineBackend('cloud')" class="py-1.5 rounded-lg text-[11px] font-extrabold transition bg-emerald-500/25 text-emerald-200 border border-emerald-400/70">
                 ☁️ Cloud Server
               </button>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-emerald-200/90 px-1">
-              <span>Max Seats (2–4):</span>
-              <div class="flex gap-1">
-                <button onclick="setRoomMaxPlayers(2)" data-max="2" class="max-seat-btn px-2.5 py-0.5 rounded-lg bg-slate-950 border border-emerald-700 font-bold">2</button>
-                <button onclick="setRoomMaxPlayers(3)" data-max="3" class="max-seat-btn px-2.5 py-0.5 rounded-lg bg-slate-950 border border-emerald-700 font-bold">3</button>
-                <button onclick="setRoomMaxPlayers(4)" data-max="4" class="max-seat-btn px-2.5 py-0.5 rounded-lg bg-yellow-400/25 border border-yellow-400 text-yellow-200 font-extrabold">4</button>
-              </div>
-            </div>
-            <button id="btn-create-p2p" onclick="createP2PRoom()" class="w-full py-3 rounded-2xl font-display font-bold text-sm tracking-wide btn-gold">
-              CREATE PRIVATE ROOM
-            </button>
-
-            <div class="flex items-center gap-2">
-              <div class="flex-1 h-px bg-emerald-800"></div>
-              <span class="text-[10px] uppercase tracking-widest text-emerald-300/70 font-bold">or join friend</span>
-              <div class="flex-1 h-px bg-emerald-800"></div>
-            </div>
-
-            <div class="flex gap-2">
-              <input id="room-code-input" type="text" maxlength="5" placeholder="5-CHAR"
-                class="w-28 px-2.5 py-2.5 rounded-xl bg-slate-950/90 border border-yellow-400/40 text-center uppercase tracking-[0.2em] font-black text-yellow-300 placeholder-slate-600 focus:outline-none focus:border-yellow-300 text-sm" />
-              <button id="btn-join-p2p" onclick="joinP2PRoom()" class="flex-1 py-2.5 rounded-xl font-extrabold text-xs btn-emerald">
-                JOIN ROOM
+              <button id="btn-mode-p2p" onclick="setOnlineBackend('p2p')" class="py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent">
+                📡 Direct P2P
               </button>
             </div>
-            <p id="online-mode-hint" class="text-[10px] text-center text-emerald-200/70">Direct P2P — instant peer-to-peer connection. Tap Cloud Server for 4G/5G &amp; reconnects!</p>
+
+            <!-- Room Options Row: Public/Private (Cloud) + Max Seats -->
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div id="room-visibility-wrap" class="flex items-center gap-1 p-0.5 rounded-lg bg-slate-950/85 border border-emerald-800">
+                <button id="btn-vis-public" onclick="setRoomVisibility(true)" class="px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/60">🌐 Public</button>
+                <button id="btn-vis-private" onclick="setRoomVisibility(false)" class="px-2 py-1 rounded-md text-[10px] font-bold text-slate-400 border border-transparent">🔒 Private</button>
+              </div>
+              <div class="flex items-center gap-1 text-[10px] text-emerald-200/90">
+                <span class="font-bold">Seats:</span>
+                <button onclick="setRoomMaxPlayers(2)" data-max="2" class="max-seat-btn px-2 py-0.5 rounded-lg bg-slate-950 border border-emerald-700 font-bold">2</button>
+                <button onclick="setRoomMaxPlayers(3)" data-max="3" class="max-seat-btn px-2 py-0.5 rounded-lg bg-slate-950 border border-emerald-700 font-bold">3</button>
+                <button onclick="setRoomMaxPlayers(4)" data-max="4" class="max-seat-btn px-2 py-0.5 rounded-lg bg-yellow-400/25 border border-yellow-400 text-yellow-200 font-extrabold">4</button>
+              </div>
+            </div>
+
+            <button id="btn-create-p2p" onclick="createP2PRoom()" class="w-full py-3 rounded-2xl font-display font-bold text-sm tracking-wide btn-gold">
+              CREATE PUBLIC ROOM
+            </button>
+
+            <!-- Join by Code -->
+            <div class="flex gap-2">
+              <input id="room-code-input" type="text" maxlength="5" placeholder="CODE"
+                class="w-24 px-2.5 py-2 rounded-xl bg-slate-950/90 border border-yellow-400/40 text-center uppercase tracking-[0.2em] font-black text-yellow-300 placeholder-slate-600 focus:outline-none focus:border-yellow-300 text-xs" />
+              <button id="btn-join-p2p" onclick="joinP2PRoom()" class="flex-1 py-2 rounded-xl font-extrabold text-xs btn-emerald">
+                JOIN BY CODE
+              </button>
+            </div>
+
+            <!-- Live Public Rooms List (Cloud Mode) -->
+            <div id="public-rooms-section" class="p-2.5 rounded-2xl bg-slate-950/80 border border-emerald-800/80 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200">🌐 Public Rooms</span>
+                <span id="public-rooms-counter" class="px-2 py-0.5 rounded-full bg-emerald-900/90 border border-emerald-500/40 text-[10px] font-black text-emerald-200">0 Open</span>
+              </div>
+              <div id="public-rooms-list" class="max-h-36 overflow-y-auto no-scrollbar space-y-1.5">
+                <div class="text-[11px] text-slate-400 italic text-center py-2">No public rooms right now — create one!</div>
+              </div>
+            </div>
+
+            <p id="online-mode-hint" class="text-[10px] text-center text-emerald-200/65">☁️ Cloud Server — works on 4G/5G, supports Public Rooms &amp; 2-min reconnect.</p>
           </div>
 
-          <!-- Active P2P Lobby -->
+          <!-- Active Lobby -->
           <div id="p2p-lobby-box" class="hidden space-y-2.5">
             <div class="p-3 rounded-2xl bg-slate-950/85 border border-yellow-400/45 text-center">
-              <p class="text-[10px] uppercase tracking-widest text-emerald-300/80 font-bold">Private Room Code</p>
+              <div class="flex items-center justify-center gap-1.5">
+                <p id="lobby-visibility-label" class="text-[10px] uppercase tracking-widest text-emerald-300/80 font-bold">Room Code</p>
+              </div>
               <div class="flex items-center justify-center gap-2 mt-1">
                 <span id="lobby-room-code" class="font-display text-2xl font-bold tracking-[0.22em] text-yellow-300">-----</span>
                 <button onclick="copyRoomCode()" class="px-2 py-1 rounded-lg bg-yellow-400/20 hover:bg-yellow-400/35 text-yellow-200 text-[11px] font-bold border border-yellow-400/50">Copy</button>
@@ -906,13 +866,13 @@
           </div>
         </div>
 
-        <!-- Footer -->
-        <div class="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between text-[11px] text-emerald-200/80">
-          <span>106 Authentic Cards • v2.5</span>
-          <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-extrabold underline underline-offset-4">🎓 Tutorial</button>
-          <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-extrabold underline underline-offset-4">
-            Rules &amp; Guide
-          </button>
+        <!-- Minimalist Footer -->
+        <div class="pt-2.5 border-t border-emerald-800/75 flex items-center justify-between text-[11px] text-emerald-200/75">
+          <span>v2.7</span>
+          <div class="flex items-center gap-3">
+            <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-bold">🎓 Tutorial</button>
+            <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-bold">Rules</button>
+          </div>
         </div>
       </div>
     </div>
@@ -931,6 +891,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-game-admin" onclick="openAdminGameModal()" class="hidden px-2 py-1 rounded-lg bg-rose-900/90 hover:bg-rose-800 border border-rose-300/70 text-[11px] font-black text-white shadow" title="Admin Controls">🛡️</button>
           <button onclick="openLeaderboardModal()" class="px-2 py-1 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-yellow-400/40 text-[11px] font-bold text-yellow-200">🏆</button>
           <button onclick="openSettingsModal()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-yellow-400/40 text-[11px] font-bold text-yellow-200" title="Settings">⚙️</button>
           <button onclick="confirmExitGame()" class="px-2.5 py-1 rounded-lg bg-rose-700/85 hover:bg-rose-600 border border-rose-300/50 text-[11px] font-bold text-white">Exit</button>
@@ -1228,6 +1189,30 @@
     // v1.2+: player profile (nickname, avatar, opponents) survives page refresh
     const PROFILE_KEY = 'deal_a_mudi_profile_v1';
     const LEVEL_KEY = 'deal_a_mudi_device_level_v1';
+    const ADMIN_KEY = 'deal_a_mudi_admin_v1';
+    const DELETED_STATS_KEY = 'deal_a_mudi_deleted_stats_v1';
+    const BOT_NAMES = new Set(['Baron Gold', 'Duchess Lux', 'Neon Mogul', 'Sir Velvet']);
+
+    function isAdminLoggedIn() {
+      try { return localStorage.getItem(ADMIN_KEY) === '1'; } catch { return false; }
+    }
+    function setAdminLoggedIn(flag) {
+      try {
+        if (flag) localStorage.setItem(ADMIN_KEY, '1');
+        else localStorage.removeItem(ADMIN_KEY);
+      } catch {}
+      renderProfileCard();
+      syncAdminUI();
+    }
+    function adminTagHTML() {
+      return '<span class="px-1.5 py-0.5 rounded-md bg-rose-600 text-white border border-rose-200/80 text-[9px] font-black tracking-wider shrink-0 shadow">ADMIN</span>';
+    }
+    function syncAdminUI() {
+      const btn = document.getElementById('btn-game-admin');
+      if (btn) btn.classList.toggle('hidden', !isAdminLoggedIn());
+      if (typeof renderPublicRoomsList === 'function') renderPublicRoomsList();
+      if (G) renderGame();
+    }
     const ONLINE_SESSION_KEY = 'deal_a_mudi_online_session_v1';
     const RECONNECT_WINDOW_MS = 120000; // 2 minutes
 
@@ -1248,9 +1233,10 @@
       renderProfileCard();
     }
 
-    // ---- DEVICE LEVEL-UP SYSTEM ----
+    // ---- DEVICE LEVEL-UP SYSTEM (HARDER CURVE + MOVES + DIFFICULTY) ----
     function xpForNextLevel(lvl) {
-      return Math.max(100, Number(lvl || 1) * 100);
+      const n = Math.max(1, Number(lvl || 1));
+      return 250 + (n - 1) * 150; // Lv1->2: 250, Lv2->3: 400, Lv3->4: 550...
     }
     function getDeviceLevel() {
       try {
@@ -1277,12 +1263,29 @@
       } catch {}
       renderProfileCard();
     }
-    function awardMatchXP(matchId, didWin, completedSetsCount, actionsCount) {
+    function awardMatchXP(matchId, didWin, completedSetsCount, movesCount, isBotMatch, difficulty) {
       const cur = getDeviceLevel();
       if (matchId && cur.lastMatchId === matchId) {
         return { gained: 0, leveledUp: false, prevLevel: cur.level, data: cur };
       }
-      const gained = 50 + (didWin ? 100 : 0) + (completedSetsCount * 25) + Math.min(50, actionsCount * 5);
+      const moves = Math.max(0, Number(movesCount || 0));
+      let gained = 0;
+      if (isBotMatch) {
+        const diff = difficulty || 'normal';
+        if (diff === 'easy') {
+          // Easy bots: strictly 10 to 20 XP based on moves & win
+          gained = Math.min(20, Math.max(10, 10 + Math.floor(moves * 0.5) + (didWin ? 4 : 0)));
+        } else if (diff === 'hard') {
+          // Hard bots: up to 100 XP based on moves & win
+          gained = Math.min(100, Math.max(40, 35 + Math.floor(moves * 2.5) + (didWin ? 30 : 0)));
+        } else {
+          // Normal (Medium) bots: 25 to 50 XP based on moves & win
+          gained = Math.min(50, Math.max(25, 20 + Math.floor(moves * 1.2) + (didWin ? 14 : 0)));
+        }
+      } else {
+        // Online vs real players: highest XP rewards scaled by moves & victory
+        gained = Math.min(220, 50 + Math.floor(moves * 3) + (didWin ? 80 : 0) + (completedSetsCount * 15));
+      }
       const prevLevel = cur.level;
       let level = cur.level;
       let xp = cur.xp + gained;
@@ -1302,7 +1305,7 @@
       const xpEl = document.getElementById('profile-xp-text');
       const lv = getDeviceLevel();
       const need = xpForNextLevel(lv.level);
-      if (nameEl) nameEl.textContent = savedPlayerName || 'Tycoon';
+      if (nameEl) nameEl.innerHTML = `${escapeHtml(savedPlayerName || 'Tycoon')}${isAdminLoggedIn() ? ' ' + adminTagHTML() : ''}`;
       if (avEl) avEl.innerHTML = getAvatarSvg(selectedAvatarId);
       if (lvEl) lvEl.textContent = `Lv. ${lv.level}`;
       if (barEl) barEl.style.width = `${Math.min(100, Math.round((lv.xp / need) * 100))}%`;
@@ -1827,7 +1830,7 @@
 
     function getPlayer(id) { return G?.players.find(p => p.id === id) || null; }
     function getActivePlayer() { return G ? G.players[G.turnIndex] : null; }
-    function isMyTurn() { return G && G.phase === 'playing' && getActivePlayer()?.id === window.localPlayerId; }
+    function isMyTurn() { return G && G.phase === 'playing' && (getActivePlayer()?.id === window.localPlayerId || isAdminLoggedIn()); }
     function isSetComplete(player, color) {
       const cards = player.properties[color]?.cards || [];
       return cards.length >= COLOR_META[color].size && cards.some(c => c.type === 'property' || c.type === 'wildcard');
@@ -1900,7 +1903,7 @@
     function bump(id, key, n = 1) {
       if (!G) return;
       G.stats = G.stats || {};
-      const st = G.stats[id] = G.stats[id] || { actions: 0, collected: 0, paid: 0, stolen: 0, nopes: 0 };
+      const st = G.stats[id] = G.stats[id] || { moves: 0, actions: 0, collected: 0, paid: 0, stolen: 0, nopes: 0 };
       st[key] = (st[key] || 0) + n;
     }
 
@@ -1958,7 +1961,7 @@
         G.winnerId = active.id;
         G.pendingAction = null;
         addLog('👑', `${active.name} completed 3 full sets and WINS!`);
-        recordMatchLeaderboard(active.name, G.players.map(p => p.name));
+        const humanNames = G.players.filter(p => !p.isAI && !BOT_NAMES.has(p.name)).map(p => p.name); if (humanNames.length > 0) recordMatchLeaderboard(active.isAI ? null : active.name, humanNames);
         return true;
       }
       return false;
@@ -1968,8 +1971,14 @@
     // 5. LEADERBOARD (TOP-3 PODIUM + P2P SYNC)
     // =========================================================================
     function getLeaderboard() {
-      try { return JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '{}'); }
-      catch { return {}; }
+      try {
+        const raw = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) || '{}');
+        const clean = {};
+        for (const [k, v] of Object.entries(raw)) {
+          if (!BOT_NAMES.has(k)) clean[k] = v;
+        }
+        return clean;
+      } catch { return {}; }
     }
 
     function saveLeaderboard(lb) {
@@ -1981,8 +1990,10 @@
     }
 
     function recordMatchLeaderboard(winnerName, allNames) {
+      const cleanNames = (allNames || []).filter(n => n && !BOT_NAMES.has(n));
+      if (cleanNames.length === 0) return;
       const lb = getLeaderboard();
-      allNames.forEach(name => {
+      cleanNames.forEach(name => {
         const e = lb[name] = lb[name] || { wins: 0, games: 0 };
         e.games += 1;
         e.streak = e.streak || 0;
@@ -1997,7 +2008,7 @@
         e.last = Date.now();
       });
       saveLeaderboard(lb);
-      syncMatchToCloudLeaderboard(winnerName, allNames);
+      syncMatchToCloudLeaderboard(winnerName, cleanNames);
     }
 
     function syncMatchToCloudLeaderboard(winnerName, allNames) {
@@ -2144,12 +2155,15 @@
       } catch {}
     });
 
-    let onlineBackend = 'p2p'; // 'p2p' | 'cloud'
-    let p2pMode = false;       // true when in an online room (either P2P or Cloud)
-    let p2pRole = null;        // 'host' | 'guest'
+    let onlineBackend = 'cloud'; // 'cloud' (default) | 'p2p'
+    let roomIsPublic = true;     // true = 🌐 Public, false = 🔒 Private (Cloud only)
+    let p2pMode = false;         // true when in an online room (either P2P or Cloud)
+    let p2pRole = null;          // 'host' | 'guest'
     let p2pRoomCode = null;
     let p2pMaxPlayers = 4;
     let p2pLobbyPlayers = [];
+    let publicRoomsUnsub = null;
+    let publicRoomsCache = [];
 
     // PeerJS state
     let peer = null;
@@ -2171,25 +2185,117 @@
     let seenChatIds = new Set();
     let seenIntentIds = new Set();
 
+    window.setRoomVisibility = function (isPub) {
+      roomIsPublic = Boolean(isPub);
+      const pubBtn = document.getElementById('btn-vis-public');
+      const privBtn = document.getElementById('btn-vis-private');
+      const createBtn = document.getElementById('btn-create-p2p');
+      if (pubBtn && privBtn) {
+        pubBtn.className = roomIsPublic
+          ? 'px-2 py-1 rounded-md text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/60'
+          : 'px-2 py-1 rounded-md text-[10px] font-bold text-slate-400 border border-transparent';
+        privBtn.className = !roomIsPublic
+          ? 'px-2 py-1 rounded-md text-[10px] font-extrabold bg-yellow-400/20 text-yellow-200 border border-yellow-400/60'
+          : 'px-2 py-1 rounded-md text-[10px] font-bold text-slate-400 border border-transparent';
+      }
+      if (createBtn) {
+        createBtn.textContent = (onlineBackend === 'cloud' && roomIsPublic) ? 'CREATE PUBLIC ROOM' : 'CREATE PRIVATE ROOM';
+      }
+    };
+
     window.setOnlineBackend = function (mode) {
-      onlineBackend = mode === 'cloud' ? 'cloud' : 'p2p';
+      onlineBackend = mode === 'p2p' ? 'p2p' : 'cloud';
       const p2pBtn = document.getElementById('btn-mode-p2p');
       const cloudBtn = document.getElementById('btn-mode-cloud');
+      const visWrap = document.getElementById('room-visibility-wrap');
+      const pubSec = document.getElementById('public-rooms-section');
       const hint = document.getElementById('online-mode-hint');
+      const isCloud = onlineBackend === 'cloud';
       if (p2pBtn && cloudBtn) {
-        const isCloud = onlineBackend === 'cloud';
-        p2pBtn.className = !isCloud
-          ? 'py-1.5 rounded-lg text-[11px] font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60'
-          : 'py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent';
         cloudBtn.className = isCloud
           ? 'py-1.5 rounded-lg text-[11px] font-extrabold transition bg-emerald-500/25 text-emerald-200 border border-emerald-400/70'
           : 'py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent';
+        p2pBtn.className = !isCloud
+          ? 'py-1.5 rounded-lg text-[11px] font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60'
+          : 'py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent';
       }
+      if (visWrap) visWrap.classList.toggle('hidden', !isCloud);
+      if (pubSec) pubSec.classList.toggle('hidden', !isCloud);
+      setRoomVisibility(roomIsPublic);
       if (hint) {
-        hint.textContent = onlineBackend === 'cloud'
-          ? '☁️ Cloud Server (Firebase) — works on 4G/5G & reconnects if phone sleeps!'
-          : '📡 Direct P2P — instant peer-to-peer connection. Tap Cloud Server for 4G/5G!';
+        hint.textContent = isCloud
+          ? '☁️ Cloud Server — works on 4G/5G, supports Public Rooms & 2-min reconnect.'
+          : '📡 Direct P2P — peer-to-peer private rooms (no public room browser).';
       }
+    };
+
+    function startPublicRoomsListener() {
+      const db = getFirestoreDB();
+      if (!db || publicRoomsUnsub) return;
+      publicRoomsUnsub = db.collection('deal_a_mudi_rooms').where('isPublic', '==', true).onSnapshot((snap) => {
+        const now = Date.now();
+        publicRoomsCache = snap.docs
+          .map(d => d.data())
+          .filter(r => r && r.roomCode && r.status !== 'finished' && r.status !== 'closed' && (now - (r.updatedAt || 0)) < 1800000)
+          .sort((a, b) => {
+            const aWait = a.status !== 'playing' && !a.stateJson ? 0 : 1;
+            const bWait = b.status !== 'playing' && !b.stateJson ? 0 : 1;
+            return aWait - bWait || (b.updatedAt || 0) - (a.updatedAt || 0);
+          });
+        renderPublicRoomsList();
+      }, () => {});
+    }
+
+    function renderPublicRoomsList() {
+      const listEl = document.getElementById('public-rooms-list');
+      const countEl = document.getElementById('public-rooms-counter');
+      const tabBadge = document.getElementById('tab-public-count');
+      const openCount = publicRoomsCache.filter(r => r.status !== 'playing' && !r.stateJson && (r.players?.length || 0) < (r.maxPlayers || 4)).length;
+
+      if (countEl) countEl.textContent = `${openCount} Open • ${publicRoomsCache.length} Total`;
+      if (tabBadge) {
+        tabBadge.textContent = openCount;
+        tabBadge.classList.toggle('hidden', openCount === 0);
+      }
+      if (!listEl) return;
+      if (publicRoomsCache.length === 0) {
+        listEl.innerHTML = `<div class="text-[11px] text-slate-400 italic text-center py-2">No public rooms right now — create one!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = publicRoomsCache.map(r => {
+        const players = Array.isArray(r.players) ? r.players : [];
+        const maxP = r.maxPlayers || 4;
+        const inGame = r.status === 'playing' || Boolean(r.stateJson);
+        const isFull = players.length >= maxP;
+        const hostName = r.hostName || players[0]?.name || 'Host';
+        const statusBtn = isAdminLoggedIn()
+          ? `<button onclick="joinPublicRoom('${r.roomCode}')" class="px-2.5 py-1 rounded-lg ${inGame ? 'bg-rose-700 hover:bg-rose-600 text-white border border-rose-300/60' : 'btn-emerald'} text-[10px] font-black shrink-0">${inGame ? '🛡️ ENTER' : 'JOIN'}</button>`
+          : (inGame
+            ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 border border-amber-500/40 text-[10px] font-black shrink-0">🎮 In Game</span>`
+            : isFull
+              ? `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-bold shrink-0">Full</span>`
+              : `<button onclick="joinPublicRoom('${r.roomCode}')" class="px-3 py-1 rounded-lg btn-emerald text-[10px] font-black shrink-0">JOIN</button>`);
+
+        return `
+          <div class="px-2.5 py-2 rounded-xl bg-slate-900/90 border ${inGame ? 'border-slate-800 opacity-75' : 'border-emerald-700/80'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(hostName)}'s Room</div>
+              <div class="flex items-center gap-1.5 text-[10px] text-emerald-200/80 font-bold">
+                <span class="text-yellow-300 font-black tracking-wider">${r.roomCode}</span>
+                <span>•</span>
+                <span>👥 ${players.length}/${maxP}</span>
+              </div>
+            </div>
+            ${statusBtn}
+          </div>`;
+      }).join('');
+    }
+
+    window.joinPublicRoom = async function (code) {
+      setOnlineBackend('cloud');
+      document.getElementById('room-code-input').value = code;
+      await joinP2PRoom();
     };
 
     function generateRoomCode() {
@@ -2241,7 +2347,7 @@
       document.getElementById('lobby-room-code').textContent = p2pRoomCode;
       statusEl.textContent = '📡 Opening Direct P2P room...';
 
-      p2pLobbyPlayers = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAI: false, isHost: true }];
+      p2pLobbyPlayers = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAdmin: isAdminLoggedIn(), isAI: false, isHost: true }];
       renderP2PLobby();
 
       peer = new Peer(PEER_PREFIX + p2pRoomCode, PEER_CONFIG);
@@ -2295,7 +2401,7 @@
           statusEl.textContent = '📡 Connected to Host (P2P)!';
           hostConn.send({
             type: isReconnect ? 'rejoin_request' : 'join_request',
-            player: { id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAI: false }
+            player: { id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAdmin: isAdminLoggedIn(), isAI: false }
           });
         });
         hostConn.on('data', (msg) => handlePeerGuestIncoming(msg));
@@ -2354,8 +2460,8 @@
     }
 
     function handlePeerGuestIncoming(msg) {
-      if (msg.type === 'error') {
-        showToast(msg.message);
+      if (msg.type === 'error' || msg.type === 'kicked') {
+        showToast(msg.message || 'You were kicked by the host.');
         leaveP2PRoom();
       } else if (msg.type === 'lobby_update') {
         p2pLobbyPlayers = msg.players;
@@ -2406,7 +2512,7 @@
       document.getElementById('lobby-room-code').textContent = p2pRoomCode;
       statusEl.textContent = '☁️ Creating Cloud Room...';
 
-      p2pLobbyPlayers = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAI: false, isHost: true }];
+      p2pLobbyPlayers = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAdmin: isAdminLoggedIn(), isAI: false, isHost: true }];
       renderP2PLobby();
 
       try {
@@ -2414,6 +2520,10 @@
         await ref.set({
           roomCode: p2pRoomCode,
           hostId: window.localPlayerId,
+          hostName: getNickname(),
+          isPublic: roomIsPublic,
+          status: 'waiting',
+          kickedIds: [],
           maxPlayers: p2pMaxPlayers,
           timer15s: settings.timer15s,
           players: p2pLobbyPlayers,
@@ -2426,7 +2536,9 @@
           chat: [],
           updatedAt: Date.now()
         });
-        statusEl.textContent = '☁️ Cloud Room Live! Share Code or Link.';
+        const visLbl = document.getElementById('lobby-visibility-label');
+        if (visLbl) visLbl.textContent = roomIsPublic ? '🌐 Public Room Code' : '🔒 Private Room Code';
+        statusEl.textContent = roomIsPublic ? '🌐 Public Room Live! Anyone can join.' : '🔒 Private Room Live! Share Code or Link.';
         subscribeToCloudRoom(p2pRoomCode);
       } catch (err) {
         console.error('Firebase create error:', err);
@@ -2461,15 +2573,30 @@
           const snap = await tx.get(ref);
           if (!snap.exists) throw new Error('NOT_FOUND');
           const data = snap.data();
+          const kicked = Array.isArray(data.kickedIds) ? data.kickedIds : [];
+          if (kicked.includes(myDevId)) throw new Error('KICKED');
           const players = Array.isArray(data.players) ? [...data.players] : [];
           const existingByDev = players.find(p => !p.isAI && p.deviceId && p.deviceId === myDevId);
 
-          if (data.stateJson) {
+          if (data.stateJson || data.status === 'playing') {
             let parsed = null;
             try { parsed = JSON.parse(data.stateJson); } catch {}
             if (parsed && parsed.phase === 'finished') throw new Error('FINISHED');
             if (existingByDev) {
               return { status: 'reconnect', player: existingByDev, players, maxPlayers: data.maxPlayers || 4 };
+            }
+            if (isAdminLoggedIn()) {
+              const adminObj = {
+                id: 'admin_' + Math.random().toString(36).slice(2, 7),
+                deviceId: myDevId,
+                name: myBaseName,
+                avatar: selectedAvatarId,
+                level: getDeviceLevel().level,
+                isAdmin: true,
+                isAI: false,
+                isHost: false
+              };
+              return { status: 'admin_inspect', player: adminObj, players, maxPlayers: data.maxPlayers || 4 };
             }
             throw new Error('IN_PROGRESS');
           }
@@ -2490,6 +2617,7 @@
             name: uniquePlayerName(myBaseName, players),
             avatar: selectedAvatarId,
             level: getDeviceLevel().level,
+            isAdmin: isAdminLoggedIn(),
             isAI: false,
             isHost: false
           };
@@ -2510,7 +2638,8 @@
         if (isReconnect && (err.message === 'NOT_FOUND' || err.message === 'FINISHED')) clearOnlineSession();
         const msg = err.message === 'NOT_FOUND' ? ('Room ' + code + ' not found!')
           : err.message === 'FINISHED' ? 'That match has already ended.'
-          : err.message === 'IN_PROGRESS' ? 'Match already in progress.'
+          : err.message === 'KICKED' ? 'You were kicked from this room by the host.'
+          : err.message === 'IN_PROGRESS' ? 'Match already started — cannot join!'
           : err.message === 'FULL' ? 'Room is full.'
           : ('Cloud error: ' + (err.code || err.message || 'Check Firestore rules!'));
         showToast(msg);
@@ -2530,6 +2659,18 @@
           return;
         }
         const data = snap.data();
+
+        // Detect if local guest was kicked by host
+        if (p2pRole === 'guest') {
+          const kicked = Array.isArray(data.kickedIds) ? data.kickedIds : [];
+          if (kicked.includes(window.localPlayerId) || kicked.includes(getDeviceId())) {
+            showToast('You were kicked from the room by the host.');
+            leaveP2PRoom();
+            return;
+          }
+        }
+        const visLbl = document.getElementById('lobby-visibility-label');
+        if (visLbl) visLbl.textContent = data.isPublic ? '🌐 Public Room Code' : '🔒 Private Room Code';
 
         // Sync lobby players
         if (Array.isArray(data.players)) {
@@ -2614,6 +2755,7 @@
         lastCloudSyncSeq++;
         ref.update({
           stateJson: JSON.stringify(payload.state),
+          status: payload.state.phase === 'finished' ? 'finished' : 'playing',
           syncSeq: lastCloudSyncSeq,
           vfx: payload.vfx || null,
           localBankDelta: payload.localBankDelta || null,
@@ -2652,18 +2794,24 @@
     }
 
     function renderP2PLobby() {
+      const isHost = p2pRole === 'host';
       document.getElementById('lobby-player-count').textContent = `${p2pLobbyPlayers.length} / ${p2pMaxPlayers}`;
       document.getElementById('lobby-players-list').innerHTML = p2pLobbyPlayers.map(p => `
-        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/85 border border-emerald-800">
-          <div class="flex items-center gap-2">
-            <div class="w-6 h-6 rounded-full overflow-hidden border border-yellow-300">${getAvatarSvg(p.avatar)}</div>
-            <span class="text-xs font-bold text-white">${escapeHtml(p.name)}</span>${p.level ? `<span class="px-1.5 py-0.5 rounded bg-emerald-900/90 border border-yellow-400/40 text-[9px] font-black text-yellow-200">Lv.${p.level}</span>` : ''}
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/85 border border-emerald-800 gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded-full overflow-hidden border border-yellow-300 shrink-0">${getAvatarSvg(p.avatar)}</div>
+            <span class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</span>${p.isAdmin ? adminTagHTML() : ''}${p.level ? `<span class="px-1.5 py-0.5 rounded bg-emerald-900/90 border border-yellow-400/40 text-[9px] font-black text-yellow-200 shrink-0">Lv.${p.level}</span>` : ''}
           </div>
-          ${p.isHost ? '<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-200 border border-yellow-400/40">Host</span>' : '<span class="text-[9px] font-bold text-emerald-300">Ready</span>'}
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${p.isHost
+              ? '<span class="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-200 border border-yellow-400/40">Host</span>'
+              : (isHost
+                ? `<button onclick="kickLobbyPlayer('${p.id}')" class="px-2 py-0.5 rounded-lg bg-rose-700/85 hover:bg-rose-600 text-white text-[9px] font-black border border-rose-300/50">Kick</button>`
+                : '<span class="text-[9px] font-bold text-emerald-300">Ready</span>')}
+          </div>
         </div>
       `).join('');
 
-      const isHost = p2pRole === 'host';
       document.getElementById('fill-bots-row').classList.toggle('hidden', !isHost);
       document.getElementById('btn-host-start').classList.toggle('hidden', !isHost);
       document.getElementById('lobby-waiting-msg').classList.toggle('hidden', isHost);
@@ -2702,7 +2850,42 @@
       commitState({ type: 'start' });
     };
 
+    window.kickLobbyPlayer = function (targetId) {
+      if (p2pRole !== 'host' || G) return;
+      const target = p2pLobbyPlayers.find(p => p.id === targetId && !p.isHost);
+      if (!target) return;
+      p2pLobbyPlayers = p2pLobbyPlayers.filter(p => p.id !== targetId);
+      renderP2PLobby();
+      showToast(`Kicked ${target.name} from the room.`);
+
+      if (onlineBackend === 'p2p') {
+        const conn = target.peerId ? guestConns[target.peerId] : null;
+        if (conn) {
+          try { conn.send({ type: 'kicked', message: 'You were kicked from the room by the host.' }); } catch {}
+          setTimeout(() => { try { conn.close(); } catch {} }, 150);
+          delete guestConns[target.peerId];
+        }
+        broadcastP2P({ type: 'lobby_update', players: p2pLobbyPlayers, maxPlayers: p2pMaxPlayers, timer15s: settings.timer15s });
+      } else if (p2pRoomCode) {
+        const ref = getRoomRef(p2pRoomCode);
+        if (ref) {
+          const kickTokens = [target.id];
+          if (target.deviceId) kickTokens.push(target.deviceId);
+          ref.update({
+            players: p2pLobbyPlayers,
+            kickedIds: firebase.firestore.FieldValue.arrayUnion(...kickTokens),
+            updatedAt: Date.now()
+          }).catch(() => {});
+        }
+      }
+    };
+
     window.leaveP2PRoom = function () {
+      // If host leaves an unstarted Cloud room, delete it so it doesn't linger in Public Rooms
+      if (onlineBackend === 'cloud' && p2pRole === 'host' && p2pRoomCode && !G) {
+        const ref = getRoomRef(p2pRoomCode);
+        if (ref) ref.delete().catch(() => {});
+      }
       cleanupP2P();
       document.getElementById('p2p-entry-controls').classList.remove('hidden');
       document.getElementById('p2p-lobby-box').classList.add('hidden');
@@ -2758,6 +2941,7 @@
         name: spec.name,
         avatar: spec.avatar || AVATARS[idx % AVATARS.length].id,
         level: spec.level || (spec.isAI ? null : 1),
+        isAdmin: Boolean(spec.isAdmin),
         isAI: Boolean(spec.isAI),
         hand: [],
         bank: [],
@@ -2774,7 +2958,7 @@
         phase: 'playing',
         matchId: 'm' + Date.now() + Math.random().toString(36).slice(2, 7),
         startedAt: Date.now(),
-        stats: Object.fromEntries(players.map(p => [p.id, { actions: 0, collected: 0, paid: 0, stolen: 0, nopes: 0 }])),
+        stats: Object.fromEntries(players.map(p => [p.id, { moves: 0, actions: 0, collected: 0, paid: 0, stolen: 0, nopes: 0 }])),
         timerEnabled: Boolean(timerEnabled),
         turnDeadline: timerEnabled ? Date.now() + 15000 : null,
         deck,
@@ -2888,6 +3072,83 @@
     function executeIntentOnHost(playerId, intent) {
       if (!G || G.phase !== 'playing') return;
       const player = getPlayer(playerId);
+
+      // Host-authoritative Admin Actions (work even if admin is inspecting or off-turn)
+      if (intent && intent.kind === 'admin_action') {
+        const isAllowedAdmin = Boolean(intent.adminAuth) || Boolean(player && player.isAdmin) || (!p2pMode && isAdminLoggedIn());
+        if (!isAllowedAdmin) return;
+        const tp = intent.targetPlayerId ? getPlayer(intent.targetPlayerId) : null;
+
+        if (intent.op === 'give_hand_card' && tp && intent.card) {
+          tp.hand.push({ ...intent.card, uid: 'adm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) });
+          commitState({ type: 'card' });
+          return;
+        }
+        if (intent.op === 'remove_hand_card' && tp && intent.uid) {
+          const idx = tp.hand.findIndex(c => c.uid === intent.uid);
+          if (idx !== -1) tp.hand.splice(idx, 1);
+          commitState({ type: 'card' });
+          return;
+        }
+        if (intent.op === 'add_table_prop' && tp && intent.card && ALL_COLORS.includes(intent.color)) {
+          const cObj = { ...intent.card, assignedColor: intent.color, uid: 'adm_p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) };
+          tp.properties[intent.color].cards.push(cObj);
+          checkWinCondition();
+          commitState({ type: 'card' });
+          return;
+        }
+        if (intent.op === 'remove_table_prop' && tp && ALL_COLORS.includes(intent.color) && intent.uid) {
+          const grp = tp.properties[intent.color];
+          const idx = grp.cards.findIndex(c => c.uid === intent.uid);
+          if (idx !== -1) {
+            grp.cards.splice(idx, 1);
+            sanitizeBuildings(tp, intent.color);
+          }
+          commitState({ type: 'card' });
+          return;
+        }
+        if (intent.op === 'toggle_building' && tp && ALL_COLORS.includes(intent.color)) {
+          const grp = tp.properties[intent.color];
+          if (intent.building === 'house') grp.hasHouse = !grp.hasHouse;
+          else if (intent.building === 'hotel') grp.hasHotel = !grp.hasHotel;
+          commitState({ type: 'card' });
+          return;
+        }
+        if (intent.op === 'add_bank_bill' && tp && intent.value > 0) {
+          tp.bank.push({
+            uid: 'adm_b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            type: 'cash', name: `${intent.value}M Cash`, value: Number(intent.value),
+            desc: `Bank this bill to add ${intent.value}M to your bank.`
+          });
+          commitState({ type: 'cash' });
+          return;
+        }
+        if (intent.op === 'remove_bank_card' && tp && intent.uid) {
+          const idx = tp.bank.findIndex(c => c.uid === intent.uid);
+          if (idx !== -1) tp.bank.splice(idx, 1);
+          commitState({ type: 'card' });
+          return;
+        }
+        if (intent.op === 'force_turn' && tp) {
+          const idx = G.players.findIndex(p => p.id === tp.id);
+          if (idx !== -1) {
+            G.turnIndex = idx;
+            G.playsRemaining = 3;
+            G.pendingAction = null;
+            G.mustDiscard = false;
+            commitState({ type: 'card' });
+          }
+          return;
+        }
+        if (intent.op === 'clear_pending') {
+          G.pendingAction = null;
+          G.mustDiscard = false;
+          commitState();
+          return;
+        }
+        return;
+      }
+
       if (!player) return;
 
       // Reaction intents (allowed off-turn)
@@ -2919,8 +3180,9 @@
         return;
       }
 
-      // Active-turn intents
-      if (getActivePlayer()?.id !== playerId) return;
+      // Active-turn intents (Admin does not need to wait for their turn)
+      const isAdm = Boolean(player.isAdmin) || (!p2pMode && isAdminLoggedIn() && playerId === window.localPlayerId);
+      if (!isAdm && getActivePlayer()?.id !== playerId) return;
 
       if (intent.kind === 'discard_excess') {
         if (!G.mustDiscard) return;
@@ -2955,7 +3217,7 @@
         return;
       }
 
-      if (G.pendingAction || G.mustDiscard || G.playsRemaining <= 0) return;
+      if (!isAdm && (G.pendingAction || G.mustDiscard || G.playsRemaining <= 0)) return;
 
       const needAct = { pass_go: 'pass_go', birthday: 'birthday', debt_collector: 'debt_collector', deal_breaker: 'deal_breaker', sly_deal: 'sly_deal', forced_deal: 'forced_deal' };
       if (needAct[intent.kind] && !player.hand.some(c => c.uid === intent.uid && c.action === needAct[intent.kind])) return;
@@ -3069,6 +3331,7 @@
       if (!card) return;
       player.bank.push(card);
       G.playsRemaining--;
+      bump(player.id, 'moves');
       addLog('💰', `${player.name} banked a card.`);
       finishPlayStep({ type: 'cash' }, { playerId: player.id, amount: card.value });
     }
@@ -3088,6 +3351,7 @@
       player.properties[color].cards.push(card);
       const nowComplete = isSetComplete(player, color);
       G.playsRemaining--;
+      bump(player.id, 'moves');
       addLog('🏛️', `${player.name} added ${card.type === 'property' ? 'a property' : 'a wild card'} in ${COLOR_META[color].name}.`);
       finishPlayStep({ type: nowComplete && !wasComplete ? 'set_complete' : 'card' });
     }
@@ -3098,6 +3362,7 @@
       G.discard.push(card);
       drawCardsForPlayer(player, 2);
       G.playsRemaining--;
+      bump(player.id, 'moves');
       bump(player.id, 'actions');
       addLog('➡️', `${player.name} played PASS GO (+2 cards).`);
       finishPlayStep({ type: 'passgo' });
@@ -3115,6 +3380,7 @@
         addLog('🏨', `${player.name} built a HOTEL (+4M) on ${COLOR_META[targetColor].name}!`);
       }
       G.playsRemaining--;
+      bump(player.id, 'moves');
       bump(player.id, 'actions');
       bump(player.id, 'built');
       finishPlayStep({ type: 'build' });
@@ -3126,6 +3392,7 @@
         if (c) G.discard.push(c);
       }
       G.playsRemaining -= playsCost;
+      bump(player.id, 'moves', playsCost);
       bump(player.id, 'actions');
       if (actionConfig.type === 'deal_breaker') bump(player.id, 'dealBreakers');
 
@@ -4095,7 +4362,7 @@
               <div class="flex items-center gap-1.5 min-w-0">
                 <div class="w-7 h-7 rounded-full border-2 border-yellow-300 overflow-hidden shrink-0 bg-slate-900">${getAvatarSvg(opp.avatar)}</div>
                 <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-white truncate leading-tight flex items-center gap-1"><span>${escapeHtml(opp.name)}</span>${opp.level ? `<span class="px-1 py-0.2 rounded bg-yellow-400/20 border border-yellow-400/50 text-[8px] font-black text-yellow-200 shrink-0">Lv.${opp.level}</span>` : ''}</div>
+                  <div class="text-xs font-extrabold text-white truncate leading-tight flex items-center gap-1"><span>${escapeHtml(opp.name)}</span>${opp.isAdmin ? adminTagHTML() : ''}${opp.level ? `<span class="px-1 py-0.2 rounded bg-yellow-400/20 border border-yellow-400/50 text-[8px] font-black text-yellow-200 shrink-0">Lv.${opp.level}</span>` : ''}</div>
                   <div class="flex items-center gap-1.5 text-[9px] font-bold text-yellow-200">
                     <span>★ ${sets}/3 Sets</span>
                     <span class="text-emerald-100/80">• 🃏 x${opp.hand.length}</span>
@@ -4156,7 +4423,7 @@
       if (!me) return;
       document.getElementById('my-zone-container').classList.toggle('zone-active-glow', isMyTurn());
       document.getElementById('my-hud-avatar').innerHTML = getAvatarSvg(me.avatar);
-      document.getElementById('my-hud-name').innerHTML = `${escapeHtml(me.name)} <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-900/90 border border-yellow-400/50 text-[9px] font-black text-yellow-200">Lv.${getDeviceLevel().level}</span>`;
+      document.getElementById('my-hud-name').innerHTML = `${escapeHtml(me.name)}${isAdminLoggedIn() ? ' ' + adminTagHTML() : ''} <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-900/90 border border-yellow-400/50 text-[9px] font-black text-yellow-200">Lv.${getDeviceLevel().level}</span>`;
       document.getElementById('my-sets-badge').textContent = `${getCompletedColors(me).length}/3 Sets`;
       document.getElementById('my-hand-count-hud').textContent = me.hand.length;
       document.getElementById('my-bank-total').innerHTML = mCurrHTML(getBankTotal(me));
@@ -4187,9 +4454,7 @@
       container.innerHTML = me.hand.map(card =>
         renderVisualCardHTML(card, 'hand-card', (card.uid === selectedHandUid ? 'selected' : '') + (dealing ? ' deal-in' : '') + (live(card.uid) ? ' draw-in' : ''), `onclick="selectHandCard('${card.uid}')"`)
       ).join('');
-      const drawnFromDeck = fresh.filter(c => !String(c.uid).startsWith('ch_'));
-      if (drawnFromDeck.length > 0 && G.phase === 'playing') {
-        showDrawnCardsOverlay(drawnFromDeck);
+      if (fresh.length > 0 && G.phase === 'playing') {
         setTimeout(() => { container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' }); }, 120);
       }
       if (dealing) container.querySelectorAll('.deal-in').forEach((el, i) => { el.style.animationDelay = (i * 0.28) + 's'; });
@@ -4198,37 +4463,6 @@
         const a = m && drawAnim[m[1]];
         if (a) el.style.animationDelay = ((a.d - (nowT - a.t0)) / 1000) + 's';
       });
-    }
-
-    let drawnOverlayTimer = null;
-    function showDrawnCardsOverlay(cards) {
-      const prev = document.getElementById('drawn-cards-showcase');
-      if (prev) prev.remove();
-      clearTimeout(drawnOverlayTimer);
-
-      const box = document.createElement('div');
-      box.id = 'drawn-cards-showcase';
-      box.className = 'drawn-showcase';
-      box.onclick = () => box.remove();
-      box.innerHTML = `
-        <div class="text-center mb-2.5">
-          <span class="px-3 py-1 rounded-full bg-yellow-400 text-slate-950 font-display font-black text-xs tracking-wider shadow">
-            ✨ YOU DREW ${cards.length} CARD${cards.length > 1 ? 'S' : ''}!
-          </span>
-        </div>
-        <div class="flex items-center justify-center gap-2.5 flex-wrap">
-          ${cards.map((c, i) => `
-            <div class="drawn-showcase-card" style="animation-delay:${i * 0.14}s">
-              ${renderVisualCardHTML(c, 'w-[94px] h-[136px] sm:w-[106px] h-[152px]', 'ring-2 ring-yellow-300/90')}
-            </div>`).join('')}
-        </div>
-        <div class="text-[10px] text-emerald-200/80 text-center mt-2 font-semibold">Tap to dismiss</div>`;
-
-      document.body.appendChild(box);
-      drawnOverlayTimer = setTimeout(() => {
-        box.style.opacity = '0';
-        setTimeout(() => box.remove(), 260);
-      }, 2200);
     }
 
     // =========================================================================
@@ -4638,11 +4872,14 @@
 
           const meFin = getPlayer(window.localPlayerId);
           const mySt = (G.stats && G.stats[window.localPlayerId]) || {};
+          const isBotMatch = G.players.filter(p => p.id !== window.localPlayerId).every(p => p.isAI);
           const xpRes = awardMatchXP(
             G.matchId,
             G.winnerId === window.localPlayerId,
             meFin ? getCompletedColors(meFin).length : 0,
-            mySt.actions || 0
+            mySt.moves || mySt.actions || 0,
+            isBotMatch,
+            G.difficulty || 'normal'
           );
           const lvNeed = xpForNextLevel(xpRes.data.level);
           const lvPct = Math.min(100, Math.round((xpRes.data.xp / lvNeed) * 100));
@@ -5466,7 +5703,7 @@
       }, 120);
     };
 
-    const WHATS_NEW_VERSION = '2.5';
+    const WHATS_NEW_VERSION = '2.7';
     const WHATS_NEW_KEY = 'deal_a_mudi_seen_whats_new_v';
 
     function hasSeenWhatsNew() {
@@ -5484,34 +5721,26 @@
 
     window.openWhatsNewModal = function () {
       markWhatsNewSeen();
-      openModal('🔔 What\'s New in v2.5', `
+      openModal('🔔 What\'s New in v2.7', `
         <div class="space-y-2.5 text-xs text-emerald-50">
           <div class="p-2.5 rounded-2xl bg-yellow-400/15 border border-yellow-400/45 text-center">
-            <span class="font-display font-bold text-sm text-yellow-300">Latest Gameplay &amp; UI Upgrades</span>
+            <span class="font-display font-bold text-sm text-yellow-300">Latest Gameplay &amp; Online Upgrades</span>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🃏 Drawn Cards Preview</div>
-            <p class="text-[11px] text-emerald-100/85">Newly drawn cards now pop up clearly in the center of the screen so you immediately see what you drew before they join your hand.</p>
+            <div class="font-extrabold text-yellow-200">🌐 Public Rooms &amp; Live Room Counter</div>
+            <p class="text-[11px] text-emerald-100/85">Create Public or Private Cloud rooms, see live player counts, and join open matches in one tap. Started games automatically lock to new joiners.</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🏘️ Grouped Property Sets in Rent Payments</div>
-            <p class="text-[11px] text-emerald-100/85">When paying rent or debts, your properties are now organized by color set so you can easily protect complete sets.</p>
+            <div class="font-extrabold text-yellow-200">🚪 Host Kick Control &amp; Cloud Default</div>
+            <p class="text-[11px] text-emerald-100/85">Cloud Server is now the default online mode (with Direct P2P as an option), and room hosts can kick players from the lobby.</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">⏱️ Smooth Action Animation Pacing</div>
-            <p class="text-[11px] text-emerald-100/85">Added a brief pause after action animations so you can see the card played before the payment or Just Say No prompt opens.</p>
+            <div class="font-extrabold text-yellow-200">⭐ Rebalanced Level-Up Progression</div>
+            <p class="text-[11px] text-emerald-100/85">Leveling up is now more challenging and rewards your moves! Easy bots grant 10–20 XP, Normal gives 25–50 XP, Hard gives up to 100 XP, and Online matches reward the most.</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">✋ Drag &amp; Drop Wildcard Organizer</div>
-            <p class="text-[11px] text-emerald-100/85">Open <strong>🔍 View</strong> on your turn to drag and drop wildcards between color sets (or into empty colors) effortlessly.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">⭐ Device Level-Up &amp; 2-Min Online Reconnect</div>
-            <p class="text-[11px] text-emerald-100/85">Earn XP and level up after every match, and reconnect to ongoing online matches within 2 minutes if your connection drops.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">⚖️ Rule Refinements</div>
-            <p class="text-[11px] text-emerald-100/85">Forced Deal now requires confirming both cards, Double the Rent is capped at 2× (one card), and extra same-color cards form a separate set.</p>
+            <div class="font-extrabold text-yellow-200">✨ Cleaner Title Screen &amp; Grouped Rent Sets</div>
+            <p class="text-[11px] text-emerald-100/85">Streamlined title screen layout, grouped property sets in the rent payment window, and smooth pacing delays after action animations.</p>
           </div>
         </div>
       `, `<button onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-gold font-display font-bold text-sm">AWESOME!</button>`);
@@ -5541,6 +5770,12 @@
                 class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-emerald-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 font-bold" />
               <button onclick="saveNameFromSettings()" class="px-3.5 py-2 rounded-xl btn-gold text-xs font-extrabold">Save</button>
             </div>
+            <div class="pt-1 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-emerald-200">Avatar</span>
+              <div class="flex gap-1.5">
+                ${AVATARS.map(av => `<button onclick="selectAvatar('${av.id}'); openSettingsModal();" class="w-8 h-8 rounded-full overflow-hidden border-2 ${selectedAvatarId === av.id ? 'border-yellow-300 scale-110' : 'border-emerald-800 opacity-70'} transition">${av.svg}</button>`).join('')}
+              </div>
+            </div>
           </div>
           <div onclick="toggleMusicSetting()" class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-800 flex items-center justify-between cursor-pointer">
             <div><div class="text-sm font-bold text-white">🎵 Background Music</div><div class="text-[11px] text-emerald-200/75">Cozy looping tabletop melody</div></div>
@@ -5564,7 +5799,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v2.5 →</span>
+            <span class="text-xs text-emerald-200">v2.7 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -5572,8 +5807,370 @@
             <textarea id="firebase-cfg-input" rows="3" placeholder='{"apiKey":"..."}' class="w-full p-2 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-mono text-emerald-200">${escapeHtml(localStorage.getItem(FIREBASE_CFG_KEY) || '')}</textarea>
             <button onclick="saveCustomFirebaseConfig()" class="mt-2 px-3 py-1.5 rounded-lg btn-emerald text-[11px] font-bold">Save Config</button>
           </details>
+          ${isAdminLoggedIn() ? `
+            <div class="p-3 rounded-2xl bg-rose-950/60 border border-rose-400/50 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-rose-200">🛡️ Admin Session Active</span>
+                <button onclick="logoutAdmin()" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[10px] font-bold text-slate-300 border border-slate-700">Logout</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="openAdminStatsModal()" class="py-2 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] font-extrabold border border-yellow-300/60">🏆 Edit Leaderboard</button>
+                ${G ? `<button onclick="openAdminGameModal()" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold border border-rose-300/60">🎮 Game Controls</button>` : `<button onclick="closeModal(); switchMenuTab('online');" class="py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-extrabold border border-emerald-300/50">🌐 Inspect Rooms</button>`}
+              </div>
+            </div>` : `
+            <div class="pt-1 flex justify-end">
+              <button onclick="openAdminLoginModal()" class="text-[10px] text-emerald-700/50 hover:text-emerald-400/80 px-1.5 py-0.5 rounded transition" title="System">•</button>
+            </div>`}
         </div>`;
       openModal('⚙️ Settings', renderBody(), `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">Done</button>`);
+    };
+
+    // =========================================================================
+    // 16B. ADMIN AUTH, IN-GAME CONTROLS & LEADERBOARD / STATS MANAGER
+    // =========================================================================
+    window.openAdminLoginModal = function () {
+      openModal('System Access', `
+        <div class="space-y-2.5">
+          <input id="adm-user" type="text" autocomplete="off" placeholder="Username"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-emerald-800 text-xs text-white focus:outline-none focus:border-yellow-400 font-bold" />
+          <input id="adm-pass" type="password" autocomplete="off" placeholder="Password"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-emerald-800 text-xs text-white focus:outline-none focus:border-yellow-400 font-bold" />
+        </div>`, `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-300 text-xs font-bold border border-slate-700">Cancel</button>
+        <button onclick="submitAdminLogin()" class="px-5 py-2 rounded-xl btn-gold text-xs font-extrabold">Login</button>
+      `);
+    };
+
+    window.submitAdminLogin = function () {
+      const u = (document.getElementById('adm-user')?.value || '').trim();
+      const p = (document.getElementById('adm-pass')?.value || '').trim();
+      if (u === 'admin' && p === 'admin123') {
+        setAdminLoggedIn(true);
+        if (G) {
+          const me = getPlayer(window.localPlayerId);
+          if (me) me.isAdmin = true;
+        }
+        showToast('🛡️ Admin Mode Enabled!');
+        openSettingsModal();
+      } else {
+        showToast('Invalid credentials.');
+      }
+    };
+
+    window.logoutAdmin = function () {
+      setAdminLoggedIn(false);
+      if (G) {
+        const me = getPlayer(window.localPlayerId);
+        if (me) me.isAdmin = false;
+      }
+      showToast('Admin logged out.');
+      openSettingsModal();
+    };
+
+    // ---- ADMIN CARD CATALOG ----
+    function getAdminCardCatalog() {
+      const deck = buildFullDeck();
+      const seen = new Set();
+      const unique = [];
+      for (const c of deck) {
+        const key = c.type + '|' + (c.action || '') + '|' + (c.color || '') + '|' + (c.name || '') + '|' + (c.value || 0);
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(c);
+        }
+      }
+      return unique;
+    }
+
+    let adminSelectedPlayerId = null;
+    let adminTab = 'give'; // 'give' | 'hand' | 'table'
+
+    window.openAdminGameModal = function (tab = null) {
+      if (!isAdminLoggedIn() || !G) return;
+      if (tab) adminTab = tab;
+      if (!adminSelectedPlayerId || !getPlayer(adminSelectedPlayerId)) {
+        adminSelectedPlayerId = G.players[0]?.id || null;
+      }
+      const tp = getPlayer(adminSelectedPlayerId);
+      const playerBtns = G.players.map(p => `
+        <button onclick="adminSelectPlayer('${p.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition shrink-0 ${p.id === adminSelectedPlayerId ? 'bg-yellow-400/25 border-yellow-400 text-yellow-200' : 'bg-slate-950 border-emerald-800 text-slate-300'}">
+          ${escapeHtml(p.name)} (${p.hand.length})
+        </button>`).join('');
+
+      let contentHtml = '';
+      if (adminTab === 'give') {
+        const catalog = getAdminCardCatalog();
+        const opts = catalog.map((c, idx) => `<option value="${idx}">${escapeHtml(c.name)} (${c.type}${c.value ? ' • ' + c.value + 'M' : ''})</option>`).join('');
+        contentHtml = `
+          <div class="p-3 rounded-2xl bg-slate-950/85 border border-yellow-400/40 space-y-2.5">
+            <div class="text-xs font-extrabold text-yellow-200">Give Any Card to ${escapeHtml(tp.name)}'s Hand</div>
+            <select id="adm-card-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-emerald-700 text-xs text-white font-bold">
+              ${opts}
+            </select>
+            <button onclick="adminGiveSelectedCard()" class="w-full py-2.5 rounded-xl btn-gold text-xs font-extrabold">+ GIVE CARD TO HAND</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="adminQuickAction('force_turn')" class="py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-white text-[11px] font-extrabold border border-emerald-400/50">⏭ Set Active Turn</button>
+            <button onclick="adminQuickAction('clear_pending')" class="py-2 rounded-xl bg-amber-800/80 hover:bg-amber-700 text-white text-[11px] font-extrabold border border-yellow-400/50">🧹 Clear Stuck Prompt</button>
+          </div>`;
+      } else if (adminTab === 'hand') {
+        contentHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-rose-200">${escapeHtml(tp.name)}'s Hand (${tp.hand.length} cards) — Tap to Remove:</div>
+            ${tp.hand.length ? `
+              <div class="flex flex-wrap gap-2">
+                ${tp.hand.map(c => `
+                  <div onclick="adminRemoveHandCard('${c.uid}')" class="relative cursor-pointer hover:scale-105 transition">
+                    ${renderVisualCardHTML(c, 'w-[78px] h-[112px]', 'ring-2 ring-rose-400/80')}
+                    <div class="absolute -top-1.5 -right-1.5 z-30 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center border border-white">✕</div>
+                  </div>`).join('')}
+              </div>` : '<p class="text-xs text-slate-400 italic">Hand is empty.</p>'}
+          </div>`;
+      } else if (adminTab === 'table') {
+        const propCatalog = getAdminCardCatalog().filter(c => ['property', 'wildcard', 'rainbow'].includes(c.type));
+        const propOpts = propCatalog.map((c, i) => `<option value="${i}">${escapeHtml(c.name)} (${c.type})</option>`).join('');
+        const colorOpts = ALL_COLORS.map(c => `<option value="${c}">${COLOR_META[c].name}</option>`).join('');
+
+        const owned = ALL_COLORS.filter(c => tp.properties[c].cards.length > 0);
+        const tablePropsHtml = owned.length ? owned.map(c => {
+          const grp = tp.properties[c];
+          return `
+            <div class="p-2 rounded-xl bg-slate-900/90 border border-emerald-800 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-black" style="background:${COLOR_META[c].hex}; color:${COLOR_META[c].text}">${COLOR_META[c].name} (${grp.cards.length})</span>
+                <div class="flex gap-1">
+                  <button onclick="adminToggleBuilding('${c}', 'house')" class="px-2 py-0.5 rounded text-[9px] font-bold border ${grp.hasHouse ? 'bg-emerald-600 text-white border-emerald-300' : 'bg-slate-950 text-slate-400 border-slate-700'}">🏡 ${grp.hasHouse ? 'ON' : 'OFF'}</button>
+                  <button onclick="adminToggleBuilding('${c}', 'hotel')" class="px-2 py-0.5 rounded text-[9px] font-bold border ${grp.hasHotel ? 'bg-rose-600 text-white border-rose-300' : 'bg-slate-950 text-slate-400 border-slate-700'}">🏨 ${grp.hasHotel ? 'ON' : 'OFF'}</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${grp.cards.map(card => `
+                  <button onclick="adminRemoveTableProp('${c}', '${card.uid}')" class="px-2 py-1 rounded-lg bg-slate-950 hover:bg-rose-950 border border-rose-400/50 text-[10px] font-bold text-white flex items-center gap-1">
+                    <span>${escapeHtml(card.name)}</span><span class="text-rose-400 font-black">✕</span>
+                  </button>`).join('')}
+              </div>
+            </div>`;
+        }).join('') : '<p class="text-[11px] text-slate-400 italic">No properties on table.</p>';
+
+        const bankHtml = tp.bank.length ? tp.bank.map(b => `
+          <button onclick="adminRemoveBankCard('${b.uid}')" class="px-2 py-1 rounded-lg bg-slate-950 hover:bg-rose-950 border border-rose-400/50 text-[10px] font-bold text-yellow-200">
+            ${escapeHtml(b.name)} (${b.value}M) <span class="text-rose-400">✕</span>
+          </button>`).join('') : '<span class="text-[11px] text-slate-400 italic">Bank empty.</span>';
+
+        contentHtml = `
+          <div class="p-2.5 rounded-2xl bg-slate-950/85 border border-yellow-400/35 space-y-2">
+            <div class="text-[11px] font-extrabold text-yellow-200">Add Property to ${escapeHtml(tp.name)}'s Table</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="adm-prop-select" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-emerald-700 text-[11px] text-white font-bold">${propOpts}</select>
+              <select id="adm-color-select" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-emerald-700 text-[11px] text-white font-bold">${colorOpts}</select>
+            </div>
+            <button onclick="adminAddTableProp()" class="w-full py-2 rounded-xl btn-emerald text-[11px] font-extrabold">+ ADD PROPERTY TO TABLE</button>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase text-yellow-200">Table Properties (Tap to Remove)</div>
+            ${tablePropsHtml}
+          </div>
+          <div class="p-2.5 rounded-2xl bg-slate-950/85 border border-emerald-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-300">Bank (${getBankTotal(tp)}M)</span>
+              <div class="flex gap-1">
+                ${[1, 2, 3, 5, 10].map(v => `<button onclick="adminAddBankBill(${v})" class="px-2 py-0.5 rounded bg-yellow-400/20 hover:bg-yellow-400/35 border border-yellow-400/50 text-[10px] font-black text-yellow-200">+${v}M</button>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${bankHtml}</div>
+          </div>`;
+      }
+
+      openModal('🛡️ Admin Game Controls', `
+        <div class="space-y-3">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${playerBtns}</div>
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-950 border border-emerald-800">
+            <button onclick="openAdminGameModal('give')" class="py-1.5 rounded-lg text-[11px] font-extrabold ${adminTab === 'give' ? 'bg-yellow-400/25 text-yellow-200 border border-yellow-400/60' : 'text-slate-400'}">🎁 Give Card</button>
+            <button onclick="openAdminGameModal('hand')" class="py-1.5 rounded-lg text-[11px] font-extrabold ${adminTab === 'hand' ? 'bg-rose-500/25 text-rose-200 border border-rose-400/60' : 'text-slate-400'}">🃏 Edit Hand</button>
+            <button onclick="openAdminGameModal('table')" class="py-1.5 rounded-lg text-[11px] font-extrabold ${adminTab === 'table' ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/60' : 'text-slate-400'}">🏛️ Edit Table</button>
+          </div>
+          ${contentHtml}
+        </div>
+      `, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold text-xs font-extrabold">Done</button>`);
+    };
+
+    window.adminSelectPlayer = (pid) => { adminSelectedPlayerId = pid; openAdminGameModal(); };
+    window.adminGiveSelectedCard = () => {
+      const sel = document.getElementById('adm-card-select');
+      const card = getAdminCardCatalog()[Number(sel?.value || 0)];
+      if (!card || !adminSelectedPlayerId) return;
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'give_hand_card', targetPlayerId: adminSelectedPlayerId, card });
+      showToast(`Gave ${card.name}!`);
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminRemoveHandCard = (uid) => {
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'remove_hand_card', targetPlayerId: adminSelectedPlayerId, uid });
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminAddTableProp = () => {
+      const propCatalog = getAdminCardCatalog().filter(c => ['property', 'wildcard', 'rainbow'].includes(c.type));
+      const card = propCatalog[Number(document.getElementById('adm-prop-select')?.value || 0)];
+      const color = document.getElementById('adm-color-select')?.value || card?.color || 'darkblue';
+      if (!card) return;
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'add_table_prop', targetPlayerId: adminSelectedPlayerId, card, color });
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminRemoveTableProp = (color, uid) => {
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'remove_table_prop', targetPlayerId: adminSelectedPlayerId, color, uid });
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminToggleBuilding = (color, building) => {
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'toggle_building', targetPlayerId: adminSelectedPlayerId, color, building });
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminAddBankBill = (value) => {
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'add_bank_bill', targetPlayerId: adminSelectedPlayerId, value });
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminRemoveBankCard = (uid) => {
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op: 'remove_bank_card', targetPlayerId: adminSelectedPlayerId, uid });
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+    window.adminQuickAction = (op) => {
+      sendIntentToHost({ kind: 'admin_action', adminAuth: true, op, targetPlayerId: adminSelectedPlayerId });
+      showToast('Admin action applied!');
+      setTimeout(() => openAdminGameModal(), 120);
+    };
+
+    // ---- ADMIN LEADERBOARD & STATS MANAGER (EDIT / DELETE / RETRIEVE) ----
+    function getDeletedStatsBackup() {
+      try { return JSON.parse(localStorage.getItem(DELETED_STATS_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveDeletedStatsBackup(obj) {
+      try { localStorage.setItem(DELETED_STATS_KEY, JSON.stringify(obj)); } catch {}
+    }
+
+    window.openAdminStatsModal = function () {
+      if (!isAdminLoggedIn()) return;
+      const lb = getLeaderboard();
+      const sorted = Object.entries(lb).map(([name, s]) => ({ name, ...s })).sort((a, b) => b.wins - a.wins || a.games - b.games);
+      const deleted = getDeletedStatsBackup();
+      const deletedEntries = Object.entries(deleted);
+
+      const playerRows = sorted.length ? sorted.map(r => `
+        <div class="p-2.5 rounded-xl bg-slate-950/85 border border-emerald-800 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-white truncate">${escapeHtml(r.name)}</span>
+            <div class="flex gap-1 shrink-0">
+              <button onclick="adminSavePlayerStat('${escapeHtml(r.name)}')" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold">Save</button>
+              <button onclick="adminDeletePlayerStat('${escapeHtml(r.name)}')" class="px-2 py-1 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-[10px] font-bold">Del</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+            <label class="text-emerald-200/80">Wins<input id="adm-w-${lbDocId(r.name)}" type="number" min="0" value="${r.wins || 0}" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-yellow-300 font-bold" /></label>
+            <label class="text-emerald-200/80">Games<input id="adm-g-${lbDocId(r.name)}" type="number" min="0" value="${r.games || 0}" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white font-bold" /></label>
+            <label class="text-emerald-200/80">Best Streak<input id="adm-s-${lbDocId(r.name)}" type="number" min="0" value="${r.bestStreak || 0}" class="w-full mt-0.5 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-300 font-bold" /></label>
+          </div>
+        </div>`).join('') : '<p class="text-xs text-slate-400 italic text-center">No players on leaderboard.</p>';
+
+      const deletedRows = deletedEntries.length ? deletedEntries.map(([name, st]) => `
+        <div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-slate-950/75 border border-amber-500/40 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-yellow-200 truncate">${escapeHtml(name)}</div>
+            <div class="text-[10px] text-slate-400">${st.wins || 0}W / ${st.games || 0}G</div>
+          </div>
+          <button onclick="adminRetrievePlayerStat('${escapeHtml(name)}')" class="px-2.5 py-1 rounded-lg btn-emerald text-[10px] font-extrabold shrink-0">♻️ Retrieve</button>
+        </div>`).join('') : '<p class="text-[11px] text-slate-400 italic">No deleted stats in backup.</p>';
+
+      openModal('🛡️ Admin Leaderboard & Stats', `
+        <div class="space-y-3">
+          <div class="flex gap-2">
+            <input id="adm-new-name" type="text" maxlength="16" placeholder="Add / Edit player name..." class="flex-1 px-2.5 py-2 rounded-xl bg-slate-950 border border-emerald-700 text-xs text-white font-bold" />
+            <button onclick="adminAddNewPlayerStat()" class="px-3 py-2 rounded-xl btn-gold text-xs font-extrabold">+ Add</button>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase text-yellow-200">Leaderboard Players (Top 10 Shown)</span>
+              <button onclick="adminSyncCloudStats()" class="text-[10px] font-bold text-emerald-300 underline">☁️ Retrieve Cloud Stats</button>
+            </div>
+            ${playerRows}
+          </div>
+          <div class="pt-2 border-t border-emerald-800 space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase text-amber-300">♻️ Deleted Stats (Retrieve Backup)</div>
+            ${deletedRows}
+          </div>
+        </div>
+      `, `<button onclick="openSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-slate-200 text-xs font-bold border border-slate-700">Back</button>
+          <button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold text-xs font-extrabold">Done</button>`);
+    };
+
+    window.adminAddNewPlayerStat = function () {
+      const name = (document.getElementById('adm-new-name')?.value || '').trim();
+      if (!name || BOT_NAMES.has(name)) { showToast('Enter a valid player name!'); return; }
+      const lb = getLeaderboard();
+      if (!lb[name]) lb[name] = { wins: 0, games: 0, streak: 0, bestStreak: 0, last: Date.now() };
+      saveLeaderboard(lb);
+      const db = getFirestoreDB();
+      if (db) db.collection('deal_a_mudi_leaderboard').doc(lbDocId(name)).set({ name, ...lb[name] }, { merge: true }).catch(() => {});
+      openAdminStatsModal();
+    };
+
+    window.adminSavePlayerStat = function (name) {
+      const id = lbDocId(name);
+      const wins = Math.max(0, Number(document.getElementById('adm-w-' + id)?.value || 0));
+      const games = Math.max(wins, Number(document.getElementById('adm-g-' + id)?.value || 0));
+      const bestStreak = Math.max(0, Number(document.getElementById('adm-s-' + id)?.value || 0));
+      const lb = getLeaderboard();
+      lb[name] = { ...(lb[name] || {}), wins, games, bestStreak, last: Date.now() };
+      saveLeaderboard(lb);
+      const db = getFirestoreDB();
+      if (db) db.collection('deal_a_mudi_leaderboard').doc(id).set({ name, ...lb[name] }, { merge: true }).catch(() => {});
+      showToast(`Updated ${name}'s stats!`);
+      openAdminStatsModal();
+    };
+
+    window.adminDeletePlayerStat = function (name) {
+      const lb = getLeaderboard();
+      if (lb[name]) {
+        const del = getDeletedStatsBackup();
+        del[name] = { ...lb[name], deletedAt: Date.now() };
+        saveDeletedStatsBackup(del);
+        delete lb[name];
+        saveLeaderboard(lb);
+      }
+      const db = getFirestoreDB();
+      if (db) db.collection('deal_a_mudi_leaderboard').doc(lbDocId(name)).delete().catch(() => {});
+      showToast(`Deleted ${name}'s stats (saved in Retrieve backup).`);
+      openAdminStatsModal();
+    };
+
+    window.adminRetrievePlayerStat = function (name) {
+      const del = getDeletedStatsBackup();
+      if (!del[name]) return;
+      const restored = { ...del[name], last: Date.now() };
+      delete restored.deletedAt;
+      const lb = getLeaderboard();
+      lb[name] = restored;
+      saveLeaderboard(lb);
+      delete del[name];
+      saveDeletedStatsBackup(del);
+      const db = getFirestoreDB();
+      if (db) db.collection('deal_a_mudi_leaderboard').doc(lbDocId(name)).set({ name, ...restored }, { merge: true }).catch(() => {});
+      showToast(`Retrieved ${name}'s stats!`);
+      openAdminStatsModal();
+    };
+
+    window.adminSyncCloudStats = async function () {
+      const db = getFirestoreDB();
+      if (!db) { showToast('Cloud not connected.'); return; }
+      try {
+        const snap = await db.collection('deal_a_mudi_leaderboard').get();
+        const remote = {};
+        snap.forEach(doc => {
+          const d = doc.data();
+          if (d && d.name && !BOT_NAMES.has(d.name)) remote[d.name] = d;
+        });
+        mergeLeaderboard(remote);
+        showToast('Retrieved latest stats from Cloud!');
+        openAdminStatsModal();
+      } catch {
+        showToast('Could not retrieve cloud stats.');
+      }
     };
 
     window.toggleMusicSetting = function () {
@@ -5617,10 +6214,8 @@
     };
 
     function syncSettingsUI() {
-      const pill = document.getElementById('title-timer-pill');
-      if (pill) {
-        pill.className = `toggle-pill ${settings.timer15s ? 'on bg-yellow-400' : 'bg-slate-700'}`;
-      }
+      const badge = document.getElementById('title-timer-badge');
+      if (badge) badge.classList.toggle('hidden', !settings.timer15s);
     }
 
     window.openAboutModal = function () {
@@ -5628,7 +6223,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 2.5 • 2026
+            Version 2.7 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -5690,13 +6285,13 @@
     window.openLeaderboardModal = function () {
       const lb = getLeaderboard();
       const sorted = Object.entries(lb).map(([name, s]) => ({ name, ...s })).sort((a, b) => b.wins - a.wins || a.games - b.games);
-      const rows = sorted.slice(3, 12).map((r, i) => `
+      const rows = sorted.slice(3, 10).map((r, i) => `
         <div class="flex justify-between items-center px-3 py-2 rounded-xl bg-slate-950/75 border border-emerald-900 text-xs">
           <span class="font-bold text-emerald-100">#${i + 4} ${escapeHtml(r.name)}</span>
           <span class="font-extrabold text-yellow-300">${r.wins} Wins <span class="text-slate-400 font-normal">(${r.games} games)</span></span>
         </div>`).join('');
 
-      openModal('🏆 Top Tycoons Leaderboard', `
+      openModal('🏆 Top 10 Tycoons Leaderboard', `
         ${renderMyStatsHTML()}
         ${renderCompactPodiumHTML()}
         ${rows ? `<div class="space-y-1.5 pt-2">${rows}</div>` : ''}
@@ -5739,13 +6334,30 @@
     // 17. MENU NAVIGATION & GENERAL UTILITIES
     // =========================================================================
     function renderAvatarPicker() {
-      document.getElementById('avatar-picker').innerHTML = AVATARS.map(av => `
+      const el = document.getElementById('avatar-picker');
+      if (!el) return;
+      el.innerHTML = AVATARS.map(av => `
         <button onclick="selectAvatar('${av.id}')" class="p-1.5 rounded-xl border-2 transition flex flex-col items-center gap-1 ${selectedAvatarId === av.id ? 'border-yellow-400 bg-yellow-400/20' : 'border-emerald-800 bg-slate-950/65 hover:border-yellow-400/40'}">
           <div class="w-9 h-9 rounded-full overflow-hidden border border-white/30">${av.svg}</div>
           <span class="text-[9px] font-bold text-emerald-100">${av.label}</span>
         </button>`).join('');
     }
-    window.selectAvatar = (id) => { selectedAvatarId = id; renderAvatarPicker(); saveProfile(); };
+    window.selectAvatar = (id, closeAfter = false) => {
+      selectedAvatarId = id;
+      saveProfile();
+      renderAvatarPicker();
+      if (closeAfter) closeModal();
+    };
+    window.openAvatarPickerModal = function () {
+      openModal('Choose Avatar', `
+        <div class="grid grid-cols-2 gap-3 py-1">
+          ${AVATARS.map(av => `
+            <button onclick="selectAvatar('${av.id}', true)" class="p-3 rounded-2xl border-2 transition flex flex-col items-center gap-2 ${selectedAvatarId === av.id ? 'border-yellow-400 bg-yellow-400/20' : 'border-emerald-800 bg-slate-950/75 hover:border-yellow-400/50'}">
+              <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-white/40 shadow">${av.svg}</div>
+              <span class="text-xs font-extrabold text-white">${av.label}</span>
+            </button>`).join('')}
+        </div>`, '');
+    };
 
     window.switchMenuTab = function (tab) {
       const isAI = tab === 'ai';
@@ -5783,7 +6395,7 @@
         { name: 'Duchess Lux', avatar: 'duchess' },
         { name: 'Neon Mogul', avatar: 'mogul' }
       ];
-      const specs = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAI: false }];
+      const specs = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, level: getDeviceLevel().level, isAdmin: isAdminLoggedIn(), isAI: false }];
       for (let i = 0; i < selectedBotCount; i++) {
         specs.push({ id: 'ai_' + (i + 1), name: bots[i].name, avatar: bots[i].avatar, isAI: true });
       }
@@ -5899,7 +6511,10 @@
       refreshDiffButtons();
       refreshResumeBanner();
       syncSettingsUI();
+      syncAdminUI();
+      setOnlineBackend('cloud');
       startOnlinePresence();
+      startPublicRoomsListener();
       startCloudLeaderboardSync();
 
       // Dismiss splash loading screen smoothly, then run first-time or returning flow
