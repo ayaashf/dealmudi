@@ -16,6 +16,7 @@
   <meta name="theme-color" content="#041f18" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,16 +38,29 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #02120e;
+      overflow: hidden;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
       margin: 0;
       padding: 0;
       height: 100%;
       width: 100%;
       overflow: hidden;
       font-family: 'Inter', sans-serif;
+      background-color: #02120e;
       background: radial-gradient(circle at 50% 35%, #0d4a3a 0%, #05261e 55%, #02120e 100%);
       color: #f8fafc;
       user-select: none;
+      overscroll-behavior: none;
     }
 
     .font-deco { font-family: 'Cinzel', Georgia, serif; }
@@ -134,7 +148,17 @@
     .card-stock { border-radius: 10px; }
 
     body { touch-action: manipulation; }
-    #app { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    #menu-screen { -webkit-overflow-scrolling: touch; }
 
     /* v1.5: phone landscape — iOS-safe compact sizing (no CSS zoom tap misalignment) */
     @media (orientation: landscape) and (max-height: 520px) {
@@ -533,14 +557,14 @@
     .toggle-pill.on .toggle-knob { transform: translateX(20px); }
   </style>
 </head>
-<body class="h-[100dvh] w-full flex flex-col overflow-hidden relative deco-bg">
+<body class="w-full h-full flex flex-col overflow-hidden deco-bg">
 
   <!-- ==================== MAIN APP SHELL ==================== -->
   <div id="app" class="relative z-10 w-full h-full flex flex-col overflow-hidden">
 
     <!-- ==================== TITLE / LOBBY SCREEN ==================== -->
-    <div id="menu-screen" class="flex-1 flex flex-col items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div class="w-full max-w-md bg-emerald-950/90 backdrop-blur-xl border-2 border-yellow-400/55 rounded-3xl p-5 sm:p-6 shadow-[0_24px_65px_rgba(0,0,0,0.8)] animate-pop relative">
+    <div id="menu-screen" class="flex-1 min-h-0 flex flex-col items-center p-3 sm:p-5 overflow-y-auto">
+      <div class="w-full max-w-md my-auto shrink-0 bg-emerald-950/90 backdrop-blur-xl border-2 border-yellow-400/55 rounded-3xl p-4 sm:p-6 shadow-[0_24px_65px_rgba(0,0,0,0.8)] animate-pop relative">
         <!-- Top Corner Quick Actions (Leaderboard, Settings, About) -->
         <div class="flex items-center justify-between mb-2">
           <button onclick="openLeaderboardModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/70 hover:bg-amber-900/80 border border-yellow-400/45 text-[11px] font-bold text-yellow-200 flex items-center gap-1 transition">
@@ -592,7 +616,7 @@
             Play vs AI
           </button>
           <button id="tab-online" onclick="switchMenuTab('online')" class="py-2 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-white border border-transparent">
-            Online Friends (Cloud)
+            Online Friends
           </button>
         </div>
 
@@ -620,9 +644,18 @@
           </button>
         </div>
 
-        <!-- Online P2P Multiplayer Panel -->
+        <!-- Online Multiplayer Panel (Direct P2P + Firebase Cloud) -->
         <div id="panel-online" class="hidden space-y-3">
           <div id="p2p-entry-controls" class="space-y-2.5">
+            <!-- Connection Mode Switch: Direct P2P vs Cloud Server -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-emerald-800/80">
+              <button id="btn-mode-p2p" onclick="setOnlineBackend('p2p')" class="py-1.5 rounded-lg text-[11px] font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60">
+                📡 Direct P2P
+              </button>
+              <button id="btn-mode-cloud" onclick="setOnlineBackend('cloud')" class="py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent">
+                ☁️ Cloud Server
+              </button>
+            </div>
             <div class="flex items-center justify-between text-[11px] text-emerald-200/90 px-1">
               <span>Max Seats (2–4):</span>
               <div class="flex gap-1">
@@ -648,7 +681,7 @@
                 JOIN ROOM
               </button>
             </div>
-            <p class="text-[10px] text-center text-emerald-200/70">Firebase Cloud Rooms — works on 4G/5G &amp; reconnects if phone sleeps!</p>
+            <p id="online-mode-hint" class="text-[10px] text-center text-emerald-200/70">Direct P2P — instant peer-to-peer connection. Tap Cloud Server for 4G/5G &amp; reconnects!</p>
           </div>
 
           <!-- Active P2P Lobby -->
@@ -688,7 +721,7 @@
 
         <!-- Footer -->
         <div class="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between text-[11px] text-emerald-200/80">
-          <span>106 Authentic Cards • v1.5</span>
+          <span>106 Authentic Cards • v1.6</span>
           <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-extrabold underline underline-offset-4">🎓 Tutorial</button>
           <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-extrabold underline underline-offset-4">
             Rules &amp; Guide
@@ -1597,7 +1630,7 @@
     }
 
     // =========================================================================
-    // 6. FIREBASE CLOUD MULTIPLAYER (FIRESTORE — HOST AUTHORITATIVE + RECONNECT)
+    // 6. DUAL ONLINE MULTIPLAYER: DIRECT P2P (PEERJS) + CLOUD SERVER (FIREBASE)
     // =========================================================================
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDS6bz8jcARdm2dcdWk-TvhkeTxq5yxM3k",
@@ -1608,6 +1641,20 @@
       appId: "1:62262330006:web:f586af542f23006bd4b8b7",
       measurementId: "G-FPWLQY49N0"
     };
+
+    const DEVICE_ID_KEY = 'deal_a_mudi_device_id_v1';
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch {
+        return 'dev_' + Math.random().toString(36).slice(2, 10);
+      }
+    }
 
     let fbDb = null;
     function getFirestoreDB() {
@@ -1620,18 +1667,57 @@
       } catch {}
       if (!firebase.apps.length) firebase.initializeApp(cfg);
       fbDb = firebase.firestore();
+      try { fbDb.settings({ experimentalAutoDetectLongPolling: true }); } catch {}
       return fbDb;
     }
 
-    let p2pMode = false; // true when in an online cloud room
-    let p2pRole = null;  // 'host' | 'guest'
+    let onlineBackend = 'p2p'; // 'p2p' | 'cloud'
+    let p2pMode = false;       // true when in an online room (either P2P or Cloud)
+    let p2pRole = null;        // 'host' | 'guest'
     let p2pRoomCode = null;
     let p2pMaxPlayers = 4;
     let p2pLobbyPlayers = [];
+
+    // PeerJS state
+    let peer = null;
+    let hostConn = null;
+    let guestConns = {};
+    const PEER_PREFIX = 'dealamudi-v16-';
+    const PEER_CONFIG = {
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+      }
+    };
+
+    // Firebase Cloud state
     let roomUnsub = null;
     let lastCloudSyncSeq = 0;
     let seenChatIds = new Set();
     let seenIntentIds = new Set();
+
+    window.setOnlineBackend = function (mode) {
+      onlineBackend = mode === 'cloud' ? 'cloud' : 'p2p';
+      const p2pBtn = document.getElementById('btn-mode-p2p');
+      const cloudBtn = document.getElementById('btn-mode-cloud');
+      const hint = document.getElementById('online-mode-hint');
+      if (p2pBtn && cloudBtn) {
+        const isCloud = onlineBackend === 'cloud';
+        p2pBtn.className = !isCloud
+          ? 'py-1.5 rounded-lg text-[11px] font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60'
+          : 'py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent';
+        cloudBtn.className = isCloud
+          ? 'py-1.5 rounded-lg text-[11px] font-extrabold transition bg-emerald-500/25 text-emerald-200 border border-emerald-400/70'
+          : 'py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white border border-transparent';
+      }
+      if (hint) {
+        hint.textContent = onlineBackend === 'cloud'
+          ? '☁️ Cloud Server (Firebase) — works on 4G/5G & reconnects if phone sleeps!'
+          : '📡 Direct P2P — instant peer-to-peer connection. Tap Cloud Server for 4G/5G!';
+      }
+    };
 
     function generateRoomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1655,7 +1741,150 @@
       return db ? db.collection('deal_a_mudi_rooms').doc(code) : null;
     }
 
+    function uniquePlayerName(baseName, playersList) {
+      let name = baseName;
+      let n = 2;
+      while (playersList.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+        name = `${baseName} (${n++})`;
+      }
+      return name;
+    }
+
     window.createP2PRoom = async function () {
+      if (onlineBackend === 'cloud') {
+        await createCloudRoom();
+        return;
+      }
+      if (typeof Peer === 'undefined') { showToast('PeerJS failed to load. Try Cloud Server!'); return; }
+      cleanupP2P();
+      p2pMode = true;
+      p2pRole = 'host';
+      p2pRoomCode = generateRoomCode();
+      window.localPlayerId = 'host_' + Math.random().toString(36).slice(2, 7);
+
+      const statusEl = document.getElementById('lobby-status-text');
+      document.getElementById('p2p-entry-controls').classList.add('hidden');
+      document.getElementById('p2p-lobby-box').classList.remove('hidden');
+      document.getElementById('lobby-room-code').textContent = p2pRoomCode;
+      statusEl.textContent = '📡 Opening Direct P2P room...';
+
+      p2pLobbyPlayers = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, isAI: false, isHost: true }];
+      renderP2PLobby();
+
+      peer = new Peer(PEER_PREFIX + p2pRoomCode, PEER_CONFIG);
+      peer.on('open', () => {
+        statusEl.textContent = '📡 P2P Room Live! Share Code or Link.';
+      });
+      peer.on('connection', (conn) => {
+        conn.on('data', (msg) => handlePeerHostIncoming(conn, msg));
+        conn.on('close', () => {
+          delete guestConns[conn.peer];
+          p2pLobbyPlayers = p2pLobbyPlayers.filter(p => p.peerId !== conn.peer);
+          if (!G) {
+            renderP2PLobby();
+            broadcastP2P({ type: 'lobby_update', players: p2pLobbyPlayers, maxPlayers: p2pMaxPlayers, timer15s: settings.timer15s });
+          } else {
+            showToast('A player disconnected.');
+          }
+        });
+      });
+      peer.on('error', (err) => {
+        console.error('Peer error:', err);
+        showToast('P2P issue (' + err.type + ') — try Cloud Server!');
+      });
+    };
+
+    window.joinP2PRoom = async function () {
+      if (onlineBackend === 'cloud') {
+        await joinCloudRoom();
+        return;
+      }
+      if (typeof Peer === 'undefined') { showToast('PeerJS failed to load. Try Cloud Server!'); return; }
+      const code = document.getElementById('room-code-input').value.trim().toUpperCase();
+      if (code.length !== 5) { showToast('Enter a 5-character Room Code!'); return; }
+
+      cleanupP2P();
+      p2pMode = true;
+      p2pRole = 'guest';
+      p2pRoomCode = code;
+      window.localPlayerId = 'guest_' + Math.random().toString(36).slice(2, 7);
+
+      const statusEl = document.getElementById('lobby-status-text');
+      document.getElementById('p2p-entry-controls').classList.add('hidden');
+      document.getElementById('p2p-lobby-box').classList.remove('hidden');
+      document.getElementById('lobby-room-code').textContent = code;
+      statusEl.textContent = '📡 Connecting via Direct P2P...';
+
+      peer = new Peer(undefined, PEER_CONFIG);
+      peer.on('open', () => {
+        hostConn = peer.connect(PEER_PREFIX + code, { reliable: true });
+        hostConn.on('open', () => {
+          statusEl.textContent = '📡 Connected to Host (P2P)!';
+          hostConn.send({
+            type: 'join_request',
+            player: { id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, isAI: false }
+          });
+        });
+        hostConn.on('data', (msg) => handlePeerGuestIncoming(msg));
+        hostConn.on('close', () => {
+          showToast('Disconnected from Host.');
+          leaveP2PRoom();
+        });
+      });
+      peer.on('error', (err) => {
+        console.error('Join error:', err);
+        showToast('Could not find P2P room ' + code + ' (try Cloud Server?)');
+        leaveP2PRoom();
+      });
+    };
+
+    function handlePeerHostIncoming(conn, msg) {
+      if (msg.type === 'join_request') {
+        if (G) { conn.send({ type: 'error', message: 'Match already in progress.' }); return; }
+        if (p2pLobbyPlayers.length >= p2pMaxPlayers) { conn.send({ type: 'error', message: 'Room is full.' }); return; }
+        guestConns[conn.peer] = conn;
+        const cleanName = uniquePlayerName(msg.player.name, p2pLobbyPlayers);
+        p2pLobbyPlayers.push({ ...msg.player, name: cleanName, peerId: conn.peer, isHost: false });
+        renderP2PLobby();
+        broadcastP2P({ type: 'lobby_update', players: p2pLobbyPlayers, maxPlayers: p2pMaxPlayers, timer15s: settings.timer15s });
+        playSFX('chat');
+      } else if (msg.type === 'intent') {
+        executeIntentOnHost(msg.playerId, msg.intent);
+      } else if (msg.type === 'chat') {
+        broadcastP2P(msg);
+        receiveChatBubble(msg.playerId, msg.name, msg.text, msg.isEmote);
+      }
+    }
+
+    function handlePeerGuestIncoming(msg) {
+      if (msg.type === 'error') {
+        showToast(msg.message);
+        leaveP2PRoom();
+      } else if (msg.type === 'lobby_update') {
+        p2pLobbyPlayers = msg.players;
+        p2pMaxPlayers = msg.maxPlayers;
+        settings.timer15s = Boolean(msg.timer15s);
+        syncSettingsUI();
+        renderP2PLobby();
+      } else if (msg.type === 'state_sync') {
+        G = msg.state;
+        if (msg.leaderboard) mergeLeaderboard(msg.leaderboard);
+        if (document.getElementById('game-screen').classList.contains('hidden')) {
+          enterGameScreen();
+        }
+        if (msg.vfx) triggerLocalVFX(msg.vfx);
+        if (msg.localBankDelta && msg.localBankDelta.playerId === window.localPlayerId) {
+          spawnLocalBankFloat(msg.localBankDelta.amount);
+        }
+        renderGame();
+        syncTurnTimerDisplay();
+      } else if (msg.type === 'chat') {
+        receiveChatBubble(msg.playerId, msg.name, msg.text, msg.isEmote);
+      }
+    }
+
+    // ---- FIREBASE CLOUD ROOMS (FIXED DEVICE-ID + ATOMIC TRANSACTION) ----
+    async function createCloudRoom() {
       const db = getFirestoreDB();
       if (!db) { showToast('Firebase failed to load. Check internet!'); return; }
       cleanupP2P();
@@ -1668,9 +1897,9 @@
       document.getElementById('p2p-entry-controls').classList.add('hidden');
       document.getElementById('p2p-lobby-box').classList.remove('hidden');
       document.getElementById('lobby-room-code').textContent = p2pRoomCode;
-      statusEl.textContent = 'Creating Firebase Cloud Room...';
+      statusEl.textContent = '☁️ Creating Cloud Room...';
 
-      p2pLobbyPlayers = [{ id: window.localPlayerId, name: getNickname(), avatar: selectedAvatarId, isAI: false, isHost: true }];
+      p2pLobbyPlayers = [{ id: window.localPlayerId, deviceId: getDeviceId(), name: getNickname(), avatar: selectedAvatarId, isAI: false, isHost: true }];
       renderP2PLobby();
 
       try {
@@ -1690,16 +1919,16 @@
           chat: [],
           updatedAt: Date.now()
         });
-        statusEl.textContent = 'Cloud Room Live! Share Code or Invite Link.';
-        subscribeToRoom(p2pRoomCode);
+        statusEl.textContent = '☁️ Cloud Room Live! Share Code or Link.';
+        subscribeToCloudRoom(p2pRoomCode);
       } catch (err) {
         console.error('Firebase create error:', err);
-        showToast('Could not create room. Check Firestore rules!');
+        showToast('Cloud error: ' + (err.code || 'Check Firestore rules!'));
         leaveP2PRoom();
       }
-    };
+    }
 
-    window.joinP2PRoom = async function () {
+    async function joinCloudRoom() {
       const db = getFirestoreDB();
       if (!db) { showToast('Firebase failed to load. Check internet!'); return; }
       const code = document.getElementById('room-code-input').value.trim().toUpperCase();
@@ -1714,63 +1943,69 @@
       document.getElementById('p2p-entry-controls').classList.add('hidden');
       document.getElementById('p2p-lobby-box').classList.remove('hidden');
       document.getElementById('lobby-room-code').textContent = code;
-      statusEl.textContent = 'Joining Cloud Room...';
+      statusEl.textContent = '☁️ Joining Cloud Room...';
 
       try {
         const ref = getRoomRef(code);
-        const snap = await ref.get();
-        if (!snap.exists) {
-          showToast('Room ' + code + ' not found!');
-          leaveP2PRoom();
-          return;
-        }
-        const data = snap.data();
-        const myName = getNickname();
-        const existing = (data.players || []).find(p => !p.isAI && p.name.toLowerCase() === myName.toLowerCase());
+        const myDevId = getDeviceId();
+        const myBaseName = getNickname();
 
-        if (data.stateJson) {
-          // Seamless reconnect if player was already in this match!
-          if (existing) {
-            window.localPlayerId = existing.id;
-            if (existing.isHost) p2pRole = 'host';
-            showToast('Reconnected to match!');
-            subscribeToRoom(code);
-            return;
+        const result = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists) throw new Error('NOT_FOUND');
+          const data = snap.data();
+          const players = Array.isArray(data.players) ? [...data.players] : [];
+          const existingByDev = players.find(p => !p.isAI && p.deviceId && p.deviceId === myDevId);
+
+          if (data.stateJson) {
+            if (existingByDev) {
+              return { status: 'reconnect', player: existingByDev, players, maxPlayers: data.maxPlayers || 4 };
+            }
+            throw new Error('IN_PROGRESS');
           }
-          showToast('Match already in progress.');
-          leaveP2PRoom();
-          return;
-        }
 
-        if ((data.players || []).length >= (data.maxPlayers || 4) && !existing) {
-          showToast('Room is full.');
-          leaveP2PRoom();
-          return;
-        }
+          if (existingByDev) {
+            // Update name/avatar if re-entering lobby from same device
+            existingByDev.name = myBaseName;
+            existingByDev.avatar = selectedAvatarId;
+            tx.update(ref, { players, updatedAt: Date.now() });
+            return { status: 'joined', player: existingByDev, players, maxPlayers: data.maxPlayers || 4 };
+          }
 
-        window.localPlayerId = existing ? existing.id : ('guest_' + Math.random().toString(36).slice(2, 7));
-        if (!existing) {
-          await ref.update({
-            players: firebase.firestore.FieldValue.arrayUnion({
-              id: window.localPlayerId,
-              name: myName,
-              avatar: selectedAvatarId,
-              isAI: false,
-              isHost: false
-            }),
-            updatedAt: Date.now()
-          });
-        }
-        statusEl.textContent = 'Connected to Cloud Room!';
-        subscribeToRoom(code);
+          if (players.length >= (data.maxPlayers || 4)) throw new Error('FULL');
+
+          const newPlayer = {
+            id: 'guest_' + Math.random().toString(36).slice(2, 7),
+            deviceId: myDevId,
+            name: uniquePlayerName(myBaseName, players),
+            avatar: selectedAvatarId,
+            isAI: false,
+            isHost: false
+          };
+          players.push(newPlayer);
+          tx.update(ref, { players, updatedAt: Date.now() });
+          return { status: 'joined', player: newPlayer, players, maxPlayers: data.maxPlayers || 4 };
+        });
+
+        window.localPlayerId = result.player.id;
+        if (result.player.isHost) p2pRole = 'host';
+        p2pLobbyPlayers = result.players;
+        p2pMaxPlayers = result.maxPlayers;
+        renderP2PLobby();
+        statusEl.textContent = result.status === 'reconnect' ? '☁️ Reconnected to Match!' : '☁️ Connected to Cloud Room!';
+        subscribeToCloudRoom(code);
       } catch (err) {
         console.error('Firebase join error:', err);
-        showToast('Could not join room ' + code);
+        const msg = err.message === 'NOT_FOUND' ? ('Room ' + code + ' not found!')
+          : err.message === 'IN_PROGRESS' ? 'Match already in progress.'
+          : err.message === 'FULL' ? 'Room is full.'
+          : ('Cloud error: ' + (err.code || err.message || 'Check Firestore rules!'));
+        showToast(msg);
         leaveP2PRoom();
       }
-    };
+    }
 
-    function subscribeToRoom(code) {
+    function subscribeToCloudRoom(code) {
       if (roomUnsub) { roomUnsub(); roomUnsub = null; }
       const ref = getRoomRef(code);
       if (!ref) return;
@@ -1784,10 +2019,14 @@
         const data = snap.data();
 
         // Sync lobby players
-        if (data.players) {
+        if (Array.isArray(data.players)) {
+          const prevLen = p2pLobbyPlayers.length;
           p2pLobbyPlayers = data.players;
           p2pMaxPlayers = data.maxPlayers || 4;
-          if (!G) renderP2PLobby();
+          if (!G) {
+            renderP2PLobby();
+            if (data.players.length > prevLen) playSFX('chat');
+          }
         }
         if (typeof data.timer15s === 'boolean' && p2pRole === 'guest') {
           settings.timer15s = data.timer15s;
@@ -1833,11 +2072,25 @@
         }
       }, (err) => {
         console.error('Snapshot error:', err);
+        showToast('Cloud sync error: ' + (err.code || 'check internet'));
       });
     }
 
     function broadcastP2P(payload) {
-      if (!p2pMode || !p2pRoomCode) return;
+      if (!p2pMode) return;
+      if (onlineBackend === 'p2p') {
+        if (p2pRole === 'host') {
+          Object.values(guestConns).forEach(conn => {
+            if (conn.open) conn.send(payload);
+          });
+        } else if (hostConn && hostConn.open && payload.type === 'chat') {
+          hostConn.send(payload);
+        }
+        return;
+      }
+
+      // Cloud backend (Firestore)
+      if (!p2pRoomCode) return;
       const ref = getRoomRef(p2pRoomCode);
       if (!ref) return;
 
@@ -1864,6 +2117,10 @@
     function sendIntentToHost(intent) {
       if (!p2pMode || p2pRole === 'host') {
         executeIntentOnHost(window.localPlayerId, intent);
+      } else if (onlineBackend === 'p2p') {
+        if (hostConn && hostConn.open) {
+          hostConn.send({ type: 'intent', playerId: window.localPlayerId, intent });
+        }
       } else if (p2pRoomCode) {
         const ref = getRoomRef(p2pRoomCode);
         if (ref) {
@@ -1937,6 +2194,12 @@
 
     function cleanupP2P() {
       if (roomUnsub) { try { roomUnsub(); } catch {} roomUnsub = null; }
+      try { if (hostConn) hostConn.close(); } catch {}
+      Object.values(guestConns).forEach(c => { try { c.close(); } catch {} });
+      try { if (peer) peer.destroy(); } catch {}
+      hostConn = null;
+      guestConns = {};
+      peer = null;
       p2pMode = false;
       p2pRole = null;
       p2pRoomCode = null;
@@ -1955,7 +2218,7 @@
     window.copyInviteLink = function () {
       if (!p2pRoomCode) return;
       const base = window.location.href.split('?')[0];
-      copyTextFallback(`${base}?room=${p2pRoomCode}`);
+      copyTextFallback(`${base}?room=${p2pRoomCode}&mode=${onlineBackend}`);
       showToast('Invite link copied! Send it to your friend.');
     };
 
@@ -4264,7 +4527,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v1.5 →</span>
+            <span class="text-xs text-emerald-200">v1.6 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -4328,7 +4591,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 1.5 • 2026
+            Version 1.6 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -4587,6 +4850,8 @@
       try {
         const params = new URLSearchParams(window.location.search);
         const inviteRoom = params.get('room');
+        const inviteMode = params.get('mode');
+        if (inviteMode === 'cloud' || inviteMode === 'p2p') setOnlineBackend(inviteMode);
         if (inviteRoom && inviteRoom.trim().length === 5) {
           switchMenuTab('online');
           document.getElementById('room-code-input').value = inviteRoom.trim().toUpperCase();
