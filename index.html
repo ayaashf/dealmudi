@@ -279,6 +279,8 @@
     button { transition: transform 0.12s ease, filter 0.12s ease; }
     button:active:not(:disabled) { transform: scale(0.96); filter: brightness(1.12); }
     @keyframes modalPop { 0% { opacity: 0; transform: translateY(14px) scale(0.96); } 100% { opacity: 1; transform: none; } }
+    #modal-overlay { transition: opacity 0.28s ease; }
+    #modal-overlay.modal-fading-out { opacity: 0; pointer-events: none; }
     #modal-overlay > div { animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     /* v1.3: arcade slam for Deal Breaker / Just Say No */
@@ -700,7 +702,7 @@
         <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 splash-bar-fill"></div>
       </div>
       <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200/90">Shuffling 106 Cards...</div>
-      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.9</div>
+      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.9.1</div>
     </div>
   </div>
 
@@ -895,7 +897,7 @@
 
         <!-- Minimalist Footer -->
         <div class="pt-2.5 border-t border-emerald-800/75 flex items-center justify-between text-[11px] text-emerald-200/75">
-          <span>v2.9</span>
+          <span>v2.9.1</span>
           <div class="flex items-center gap-3">
             <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-bold">🎓 Tutorial</button>
             <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-bold">Rules</button>
@@ -5095,6 +5097,7 @@
         const me = getPlayer(window.localPlayerId);
         if (!me || me.hand.length <= 7) {
           clearDiscardAutoTimer();
+          fadeCloseModal();
           sendIntentToHost({ kind: 'end_turn' });
           return;
         }
@@ -5115,10 +5118,17 @@
         return;
       } else {
         clearDiscardAutoTimer();
+        const titleEl = document.getElementById('modal-title');
+        const overlayEl = document.getElementById('modal-overlay');
+        if (overlayEl && !overlayEl.classList.contains('hidden') && titleEl && titleEl.textContent.includes('Discard Excess')) {
+          fadeCloseModal();
+          return;
+        }
       }
 
       if (activeModalKey && (activeModalKey.startsWith('veto_') || activeModalKey.startsWith('pay_') || activeModalKey.startsWith('discard_') || activeModalKey.startsWith('win_'))) {
-        closeModal();
+        if (activeModalKey.startsWith('discard_')) fadeCloseModal();
+        else closeModal();
       }
     }
 
@@ -5357,15 +5367,19 @@
       discardBusy = true;
       clearInterval(discardAutoInterval);
       discardAutoInterval = null;
-      activeModalKey = null;
+      const me = getPlayer(window.localPlayerId);
+      const isLastExcess = !me || me.hand.length <= 8;
+      if (isLastExcess) {
+        fadeCloseModal();
+      }
       sendIntentToHost({ kind: 'discard_excess', uid });
       // Safety unlock in case of network lag so modal never gets stuck
       setTimeout(() => {
         discardBusy = false;
-        if (G && G.phase === 'playing' && G.mustDiscard && getActivePlayer()?.id === window.localPlayerId) {
+        if (G && G.phase === 'playing') {
           checkPromptModals();
         }
-      }, 1500);
+      }, 1200);
     };
 
     window.handlePlayAgain = function () {
@@ -6042,7 +6056,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v2.9 →</span>
+            <span class="text-xs text-emerald-200">v2.9.1 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -6466,7 +6480,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 2.9 • 2026
+            Version 2.9.1 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -6724,20 +6738,43 @@
       checkReconnectBanner(false);
     };
 
+    let modalFadeTimer = null;
+
     function openModal(title, bodyHtml, footerHtml = '', locked = false) {
+      clearTimeout(modalFadeTimer);
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.remove('modal-fading-out', 'hidden');
       document.getElementById('modal-title').innerHTML = title;
       document.getElementById('modal-body').innerHTML = bodyHtml;
       document.getElementById('modal-footer').innerHTML = footerHtml;
       document.getElementById('modal-footer').classList.toggle('hidden', !footerHtml);
       document.getElementById('modal-close-btn').classList.toggle('hidden', locked);
-      document.getElementById('modal-overlay').classList.remove('hidden');
     }
 
-    window.closeModal = function () {
+    function fadeCloseModal() {
       clearDiscardAutoTimer();
       activeModalKey = null;
       inspectorPickedWild = null;
-      document.getElementById('modal-overlay').classList.add('hidden');
+      const ov = document.getElementById('modal-overlay');
+      if (!ov || ov.classList.contains('hidden')) return;
+      ov.classList.add('modal-fading-out');
+      clearTimeout(modalFadeTimer);
+      modalFadeTimer = setTimeout(() => {
+        ov.classList.add('hidden');
+        ov.classList.remove('modal-fading-out');
+      }, 280);
+    }
+
+    window.closeModal = function () {
+      clearTimeout(modalFadeTimer);
+      clearDiscardAutoTimer();
+      activeModalKey = null;
+      inspectorPickedWild = null;
+      const ov = document.getElementById('modal-overlay');
+      if (ov) {
+        ov.classList.add('hidden');
+        ov.classList.remove('modal-fading-out');
+      }
     };
 
     let toastTimer = null;
