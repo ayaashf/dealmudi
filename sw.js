@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deal-a-mudi-v1.6';
+const CACHE_NAME = 'deal-a-mudi-v1.8';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +20,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Never intercept Firebase / Firestore / PeerJS live traffic
   if (
     url.hostname.includes('firestore.googleapis.com') ||
     url.hostname.includes('firebase') ||
