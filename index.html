@@ -689,6 +689,71 @@
       animation: splashBarFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* v3.0: Cinematic Victory Celebration Overlay */
+    #victory-showcase-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 230;
+      background: radial-gradient(circle at 50% 38%, rgba(13, 74, 58, 0.96) 0%, rgba(4, 31, 24, 0.98) 55%, rgba(2, 18, 14, 0.99) 100%);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      gap: 14px;
+      overflow-y: auto;
+      transition: opacity 0.45s ease;
+    }
+    #victory-showcase-overlay.vic-fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @keyframes vicTitleSlam {
+      0% { opacity: 0; transform: scale(0.25) translateY(-30px); letter-spacing: 0.45em; }
+      55% { opacity: 1; transform: scale(1.14) translateY(0); letter-spacing: 0.1em; }
+      100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: 0.14em; }
+    }
+    .vic-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 9.5vw, 4.4rem);
+      line-height: 1;
+      text-align: center;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 5px 0 #451a03) drop-shadow(0 0 28px rgba(250, 204, 21, 0.85));
+      animation: vicTitleSlam 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes vicRiseIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.88); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .vic-rise {
+      animation: vicRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .vic-mini-slot {
+      width: 58px;
+      height: 84px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 7px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+    }
+    .vic-mini-scaler {
+      width: 96px;
+      height: 140px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: scale(0.6042);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
 
   </style>
 </head>
@@ -702,7 +767,7 @@
         <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 splash-bar-fill"></div>
       </div>
       <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200/90">Shuffling 106 Cards...</div>
-      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.9.1</div>
+      <div class="text-[10px] font-bold text-emerald-300/75">Version 3.0</div>
     </div>
   </div>
 
@@ -897,7 +962,7 @@
 
         <!-- Minimalist Footer -->
         <div class="pt-2.5 border-t border-emerald-800/75 flex items-center justify-between text-[11px] text-emerald-200/75">
-          <span>v2.9.1</span>
+          <span>v3.0</span>
           <div class="flex items-center gap-3">
             <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-bold">🎓 Tutorial</button>
             <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-bold">Rules</button>
@@ -1715,6 +1780,59 @@
       } else if (type === 'win') {
         [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => tone(n, 0.32, 0.16, 'triangle', i * 0.11));
       }
+    }
+
+    function playVictoryFanfare() {
+      if (!settings.music && !settings.sfx) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      master.gain.value = Math.max(0.25, Math.min(1, settings.sfxVol ?? 0.5)) * 0.55;
+      master.connect(ctx.destination);
+
+      const note = (freq, start, dur, vol = 0.16, wave = 'triangle') => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(0.0001, now + start);
+        g.gain.exponentialRampToValueAtTime(vol, now + start + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        osc.connect(g);
+        g.connect(master);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.04);
+      };
+
+      // Triumphant brassy fanfare melody (C5 - E5 - G5 - C6, G5 - A5 - B5 - C6!)
+      const melody = [
+        [523.25, 0.00, 0.22, 0.18],
+        [659.25, 0.16, 0.22, 0.18],
+        [783.99, 0.32, 0.22, 0.20],
+        [1046.50, 0.50, 0.62, 0.24],
+        [783.99, 1.08, 0.20, 0.17],
+        [880.00, 1.26, 0.20, 0.18],
+        [987.77, 1.44, 0.22, 0.19],
+        [1046.50, 1.66, 1.25, 0.26],
+        [1318.51, 2.00, 1.05, 0.18],
+        [1567.98, 2.25, 0.95, 0.16]
+      ];
+      melody.forEach(([f, s, d, v]) => {
+        note(f, s, d, v, 'triangle');
+        note(f * 0.5, s, d, v * 0.45, 'sine');
+      });
+
+      // Warm triumphant chords underneath (Cmaj -> Fmaj -> Gmaj -> Cmaj7)
+      const chords = [
+        { t: 0.00, dur: 1.00, notes: [261.63, 329.63, 392.00] },
+        { t: 1.05, dur: 0.60, notes: [349.23, 440.00, 523.25] },
+        { t: 1.65, dur: 1.65, notes: [261.63, 329.63, 392.00, 523.25] }
+      ];
+      chords.forEach(ch => {
+        ch.notes.forEach(f => note(f, ch.t, ch.dur, 0.09, 'sine'));
+        note(ch.notes[0] * 0.5, ch.t, ch.dur, 0.12, 'triangle');
+      });
     }
 
     // =========================================================================
@@ -5014,56 +5132,133 @@
       return `<div class="space-y-2"><div class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200 text-center">📊 Match Summary • ${G.turnNumber} turns • ~${mins} min</div>${rows}</div>`;
     }
 
+    let victoryShowcaseTimer = null;
+    function clearVictoryCelebration() {
+      clearTimeout(victoryShowcaseTimer);
+      victoryShowcaseTimer = null;
+      const ov = document.getElementById('victory-showcase-overlay');
+      if (ov) ov.remove();
+    }
+
+    function showVictoryCelebration(winner, onComplete) {
+      clearVictoryCelebration();
+      // Hide any existing modal while the celebration plays
+      const modalOv = document.getElementById('modal-overlay');
+      if (modalOv) modalOv.classList.add('hidden');
+
+      const wasMusicOn = settings.music && Boolean(musicInterval);
+      if (wasMusicOn) stopBackgroundMusic();
+      playVictoryFanfare();
+      spawnConfetti(75);
+      setTimeout(() => { if (document.getElementById('victory-showcase-overlay')) spawnConfetti(45); }, 1400);
+
+      const compColors = getCompletedColors(winner).slice(0, 3);
+      const setsHtml = compColors.map((c, idx) => {
+        const meta = COLOR_META[c];
+        const setObj = splitColorSets(winner, c)[0] || { cards: winner.properties[c].cards, hasHouse: winner.properties[c].hasHouse, hasHotel: winner.properties[c].hasHotel };
+        return `
+          <div class="vic-rise p-2.5 rounded-2xl bg-slate-950/85 border-2 border-yellow-400/80 shadow-[0_12px_30px_rgba(0,0,0,0.75)] flex flex-col items-center gap-2" style="animation-delay:${0.45 + idx * 0.22}s">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wide" style="background:${meta.hex}; color:${meta.text}">
+                ★ ${meta.name}
+              </span>
+              ${setObj.hasHouse ? '<span class="text-xs">🏡</span>' : ''}${setObj.hasHotel ? '<span class="text-xs">🏨</span>' : ''}
+            </div>
+            <div class="flex items-center justify-center">
+              ${setObj.cards.map((card, ci) => `
+                <div class="vic-mini-slot ${ci > 0 ? '-ml-3' : ''} ring-1 ring-yellow-200/80">
+                  <div class="vic-mini-scaler">${renderVisualCardHTMLBase(card, 'w-[96px] h-[140px]', '')}</div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      const ov = document.createElement('div');
+      ov.id = 'victory-showcase-overlay';
+      ov.className = 'deco-bg';
+      ov.innerHTML = `
+        <div class="vic-title">🏆 VICTORY!</div>
+        <div class="vic-rise flex flex-col items-center gap-2" style="animation-delay:0.22s">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-yellow-300 overflow-hidden shadow-[0_0_32px_rgba(250,204,21,0.7)] bg-slate-900">
+            ${getAvatarSvg(winner.avatar)}
+          </div>
+          <div class="font-deco text-2xl sm:text-3xl font-black text-white tracking-wide drop-shadow-[0_3px_8px_rgba(0,0,0,0.8)]">
+            ${escapeHtml(winner.name)}
+          </div>
+          <div class="text-xs font-extrabold uppercase tracking-[0.2em] text-yellow-200/90">
+            3 Complete Property Sets!
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-3xl px-2">
+          ${setsHtml}
+        </div>`;
+
+      document.body.appendChild(ov);
+
+      victoryShowcaseTimer = setTimeout(() => {
+        ov.classList.add('vic-fade-out');
+        setTimeout(() => {
+          ov.remove();
+          if (settings.music && !musicInterval) startBackgroundMusic();
+          if (typeof onComplete === 'function') onComplete();
+        }, 460);
+      }, 4200);
+    }
+
     function checkPromptModals() {
       if (!G) return;
 
-      // VICTORY SCREEN WITH PLAY AGAIN BUTTON
+      // VICTORY CELEBRATION -> DELAY -> PLAY AGAIN MODAL
       if (G.phase === 'finished') {
         const key = 'win_' + G.winnerId + '_' + G.turnNumber;
         if (activeModalKey !== key) {
           activeModalKey = key;
           const winner = getPlayer(G.winnerId);
-          spawnConfetti();
-          const canPlayAgain = !p2pMode || p2pRole === 'host';
-          const footerHtml = canPlayAgain
-            ? `<button onclick="exitToMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700">MAIN MENU</button>
-               <button onclick="handlePlayAgain()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">🔄 PLAY AGAIN</button>`
-            : `<button onclick="exitToMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700">MAIN MENU</button>
-               <div class="flex-1 py-3 px-2 rounded-xl bg-slate-950/80 border border-yellow-400/30 text-center text-xs text-yellow-200 font-bold">Waiting for Host to Play Again...</div>`;
+          const openPlayAgainModal = () => {
+            if (!G || G.phase !== 'finished' || activeModalKey !== key) return;
+            const canPlayAgain = !p2pMode || p2pRole === 'host';
+            const footerHtml = canPlayAgain
+              ? `<button onclick="exitToMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700">MAIN MENU</button>
+                 <button onclick="handlePlayAgain()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">🔄 PLAY AGAIN</button>`
+              : `<button onclick="exitToMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-xs border border-slate-700">MAIN MENU</button>
+                 <div class="flex-1 py-3 px-2 rounded-xl bg-slate-950/80 border border-yellow-400/30 text-center text-xs text-yellow-200 font-bold">Waiting for Host to Play Again...</div>`;
 
-          const meFin = getPlayer(window.localPlayerId);
-          const mySt = (G.stats && G.stats[window.localPlayerId]) || {};
-          const isBotMatch = G.players.filter(p => p.id !== window.localPlayerId).every(p => p.isAI);
-          const xpRes = awardMatchXP(
-            G.matchId,
-            G.winnerId === window.localPlayerId,
-            meFin ? getCompletedColors(meFin).length : 0,
-            mySt.moves || mySt.actions || 0,
-            isBotMatch,
-            G.difficulty || 'normal'
-          );
-          const lvNeed = xpForNextLevel(xpRes.data.level);
-          const lvPct = Math.min(100, Math.round((xpRes.data.xp / lvNeed) * 100));
-          const xpBoxHtml = `
-            <div class="p-3 rounded-2xl ${xpRes.leveledUp ? 'bg-gradient-to-r from-amber-500/25 via-yellow-400/20 to-emerald-500/25 border-2 border-yellow-300' : 'bg-slate-950/80 border border-emerald-700'} space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-extrabold">
-                <span class="text-yellow-300">${xpRes.leveledUp ? `🎉 LEVEL UP! Lv.${xpRes.prevLevel} → Lv.${xpRes.data.level}` : `⭐ Device Level ${xpRes.data.level}`}</span>
-                ${xpRes.gained > 0 ? `<span class="text-emerald-300">+${xpRes.gained} XP</span>` : ''}
-              </div>
-              <div class="h-2.5 rounded-full bg-slate-900 overflow-hidden border border-yellow-400/30">
-                <div class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-400" style="width:${lvPct}%"></div>
-              </div>
-              <div class="text-[10px] text-emerald-200/80 text-right font-bold">${xpRes.data.xp} / ${lvNeed} XP to Lv.${xpRes.data.level + 1}</div>
-            </div>`;
+            const meFin = getPlayer(window.localPlayerId);
+            const mySt = (G.stats && G.stats[window.localPlayerId]) || {};
+            const isBotMatch = G.players.filter(p => p.id !== window.localPlayerId).every(p => p.isAI);
+            const xpRes = awardMatchXP(
+              G.matchId,
+              G.winnerId === window.localPlayerId,
+              meFin ? getCompletedColors(meFin).length : 0,
+              mySt.moves || mySt.actions || 0,
+              isBotMatch,
+              G.difficulty || 'normal'
+            );
+            const lvNeed = xpForNextLevel(xpRes.data.level);
+            const lvPct = Math.min(100, Math.round((xpRes.data.xp / lvNeed) * 100));
+            const xpBoxHtml = `
+              <div class="p-3 rounded-2xl ${xpRes.leveledUp ? 'bg-gradient-to-r from-amber-500/25 via-yellow-400/20 to-emerald-500/25 border-2 border-yellow-300' : 'bg-slate-950/80 border border-emerald-700'} space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-extrabold">
+                  <span class="text-yellow-300">${xpRes.leveledUp ? `🎉 LEVEL UP! Lv.${xpRes.prevLevel} → Lv.${xpRes.data.level}` : `⭐ Device Level ${xpRes.data.level}`}</span>
+                  ${xpRes.gained > 0 ? `<span class="text-emerald-300">+${xpRes.gained} XP</span>` : ''}
+                </div>
+                <div class="h-2.5 rounded-full bg-slate-900 overflow-hidden border border-yellow-400/30">
+                  <div class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-400" style="width:${lvPct}%"></div>
+                </div>
+                <div class="text-[10px] text-emerald-200/80 text-right font-bold">${xpRes.data.xp} / ${lvNeed} XP to Lv.${xpRes.data.level + 1}</div>
+              </div>`;
 
-          openModal('🏆 VICTORY!', `
-            <div class="text-center py-2 space-y-3">
-              <div class="w-20 h-20 mx-auto rounded-full border-4 border-yellow-300 overflow-hidden shadow-xl">${getAvatarSvg(winner.avatar)}</div>
-              <h3 class="font-deco text-2xl sm:text-3xl font-black text-yellow-300">${escapeHtml(winner.name)} Wins!</h3>
-              <p class="text-xs text-emerald-100">Completed 3 full sets: <strong>${getCompletedColors(winner).map(c => COLOR_META[c].name).join(', ')}</strong></p>
-              ${xpBoxHtml}
-              <div class="pt-1">${renderCompactPodiumHTML()}</div>
-            </div>${renderBraggingHTML()}${renderMatchSummaryHTML()}`, footerHtml, true);
+            openModal('🏆 VICTORY!', `
+              <div class="text-center py-2 space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-full border-4 border-yellow-300 overflow-hidden shadow-xl">${getAvatarSvg(winner.avatar)}</div>
+                <h3 class="font-deco text-2xl sm:text-3xl font-black text-yellow-300">${escapeHtml(winner.name)} Wins!</h3>
+                <p class="text-xs text-emerald-100">Completed 3 full sets: <strong>${getCompletedColors(winner).map(c => COLOR_META[c].name).join(', ')}</strong></p>
+                ${xpBoxHtml}
+                <div class="pt-1">${renderCompactPodiumHTML()}</div>
+              </div>${renderBraggingHTML()}${renderMatchSummaryHTML()}`, footerHtml, true);
+          };
+
+          showVictoryCelebration(winner, openPlayAgainModal);
         }
         return;
       }
@@ -5383,6 +5578,7 @@
     };
 
     window.handlePlayAgain = function () {
+      clearVictoryCelebration();
       closeModal();
       activeModalKey = null;
       lastTurnNotifiedKey = null;
@@ -5952,7 +6148,7 @@
       }, 120);
     };
 
-    const WHATS_NEW_VERSION = '2.9';
+    const WHATS_NEW_VERSION = '3.0';
     const WHATS_NEW_KEY = 'deal_a_mudi_seen_whats_new_v';
 
     function hasSeenWhatsNew() {
@@ -5970,10 +6166,14 @@
 
     window.openWhatsNewModal = function () {
       markWhatsNewSeen();
-      openModal('🔔 What\'s New in v2.9', `
+      openModal('🔔 What\'s New in v3.0', `
         <div class="space-y-2.5 text-xs text-emerald-50">
           <div class="p-2.5 rounded-2xl bg-yellow-400/15 border border-yellow-400/45 text-center">
-            <span class="font-display font-bold text-sm text-yellow-300">Visual &amp; Gameplay Polish</span>
+            <span class="font-display font-bold text-sm text-yellow-300">Cinematic Victory &amp; Polish</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">🏆 Victory Celebration &amp; Fanfare</div>
+            <p class="text-[11px] text-emerald-100/85">When a player wins, an animated Victory showcase displays their name and all 3 winning property sets with triumphant victory music before opening Play Again.</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
             <div class="font-extrabold text-yellow-200">🃏 Real Card Preview on Discard Pile</div>
@@ -6056,7 +6256,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v2.9.1 →</span>
+            <span class="text-xs text-emerald-200">v3.0 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -6480,7 +6680,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 2.9.1 • 2026
+            Version 3.0 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -6717,6 +6917,7 @@
     };
 
     window.exitToMenu = function (keepSession = false) {
+      clearVictoryCelebration();
       clearTimeout(aiTimer);
       clearInterval(turnTimerInterval);
       closeModal();
