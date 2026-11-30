@@ -306,19 +306,46 @@
     .vfx-nope { top: 80% !important; }
 
     @keyframes legendText {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-4deg); letter-spacing: 0.6em; }
-      18% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(0); letter-spacing: 0.05em; }
-      30% { transform: translate(-50%, -50%) scale(1); }
-      85% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+      0% { opacity: 0; transform: translateY(-50%) scale(0.35) rotate(-3deg); letter-spacing: 0.22em; }
+      18% { opacity: 1; transform: translateY(-50%) scale(1.16) rotate(0); letter-spacing: 0.04em; }
+      30% { transform: translateY(-50%) scale(1); }
+      85% { opacity: 1; transform: translateY(-50%) scale(1.04); }
+      100% { opacity: 0; transform: translateY(-50%) scale(1.22); }
     }
     .vfx-legend {
-      position: fixed; left: 50%; top: 80%; z-index: 122; pointer-events: none; white-space: nowrap;
-      font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(2rem, 9vw, 4.6rem);
+      position: fixed; left: 0; right: 0; top: 80%; width: 100%; z-index: 122; pointer-events: none;
+      text-align: center; white-space: nowrap; padding: 0 10px;
+      transform-origin: center center;
+      font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(1.5rem, 7.2vw, 4rem);
       background: linear-gradient(180deg, #fff7c2 0%, #facc15 45%, #b45309 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
       filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 0 22px rgba(250, 204, 21, 0.95));
       animation: legendText 2.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* v2.9: Miniature Actual Card inside Center Discard Pile */
+    .discard-mini-slot {
+      width: 44px;
+      height: 64px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .discard-mini-scaler {
+      width: 96px;
+      height: 140px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: scale(0.4583);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .discard-mini-slot { width: 50px; height: 73px; }
+      .discard-mini-scaler { transform: scale(0.5208); }
     }
     @keyframes legendFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
     .vfx-legend-flash {
@@ -673,7 +700,7 @@
         <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 splash-bar-fill"></div>
       </div>
       <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200/90">Shuffling 106 Cards...</div>
-      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.7</div>
+      <div class="text-[10px] font-bold text-emerald-300/75">Version 2.9</div>
     </div>
   </div>
 
@@ -868,7 +895,7 @@
 
         <!-- Minimalist Footer -->
         <div class="pt-2.5 border-t border-emerald-800/75 flex items-center justify-between text-[11px] text-emerald-200/75">
-          <span>v2.7</span>
+          <span>v2.9</span>
           <div class="flex items-center gap-3">
             <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-bold">🎓 Tutorial</button>
             <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-bold">Rules</button>
@@ -936,8 +963,8 @@
                   <span class="font-deco text-[6px] sm:text-[7px] text-yellow-300 font-black tracking-tight text-center leading-tight">DEAL A<br/>MUDI</span>
                   <span id="deck-count" class="text-xs sm:text-sm font-black text-white leading-none mt-0.5">78</span>
                 </div>
-                <!-- Face-up Discard Pile -->
-                <div id="discard-preview" class="w-11 h-14 sm:w-12 sm:h-16 rounded-lg bg-slate-950/75 border-2 border-dashed border-amber-950/70 flex flex-col items-center justify-center text-[8px] text-amber-100 font-bold text-center p-0.5 leading-tight overflow-hidden">
+                <!-- Face-up Discard Pile (Actual Miniature Card) -->
+                <div id="discard-preview" onclick="openDiscardPreviewModal()" title="Tap to view discarded cards" class="discard-mini-slot bg-slate-950/75 border-2 border-dashed border-amber-950/70 flex flex-col items-center justify-center text-[8px] text-amber-100 font-bold text-center p-0.5 leading-tight">
                   Discard
                 </div>
               </div>
@@ -1215,6 +1242,7 @@
     }
     const ONLINE_SESSION_KEY = 'deal_a_mudi_online_session_v1';
     const RECONNECT_WINDOW_MS = 120000; // 2 minutes
+    const ROOM_IDLE_TIMEOUT_MS = 300000; // 5 minutes inactivity server timeout
 
     let savedPlayerName = '';
 
@@ -1339,7 +1367,7 @@
     window.dismissReconnectSession = function () {
       clearOnlineSession();
     };
-    function checkReconnectBanner(showExpiredAlert = false) {
+    async function checkReconnectBanner(showPromptModal = false) {
       clearInterval(reconnectCountdownTimer);
       const banner = document.getElementById('reconnect-banner');
       const cdEl = document.getElementById('reconnect-countdown');
@@ -1356,7 +1384,7 @@
       if (elapsed > RECONNECT_WINDOW_MS) {
         const expiredCode = sess.roomCode;
         clearOnlineSession();
-        if (showExpiredAlert) {
+        if (showPromptModal) {
           setTimeout(() => {
             if (!G && document.getElementById('modal-overlay').classList.contains('hidden')) {
               openModal('⚠️ Disconnected', `
@@ -1366,9 +1394,35 @@
                   <p class="text-xs text-emerald-200/80">More than 2 minutes passed since you left the match.</p>
                 </div>`, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">OK</button>`);
             }
-          }, 350);
+          }, 260);
         }
         return;
+      }
+
+      // If Cloud room, verify room is still active & not timed out before prompting
+      if ((sess.backend || 'cloud') === 'cloud') {
+        try {
+          const ref = getRoomRef(sess.roomCode);
+          if (ref) {
+            const snap = await ref.get();
+            if (!snap.exists) {
+              clearOnlineSession();
+              return;
+            }
+            const d = snap.data();
+            const lastAct = d.lastActivityAt || d.updatedAt || 0;
+            if (d.status === 'finished' || d.status === 'closed' || (Date.now() - lastAct) > ROOM_IDLE_TIMEOUT_MS) {
+              if (d.status !== 'finished' && d.status !== 'closed') {
+                ref.update({ status: 'closed', isPublic: false }).catch(() => {});
+              }
+              clearOnlineSession();
+              if (showPromptModal) {
+                showToast(`Room ${sess.roomCode} has already ended or timed out.`);
+              }
+              return;
+            }
+          }
+        } catch {}
       }
 
       banner.classList.remove('hidden');
@@ -1381,16 +1435,44 @@
         if (rem <= 0) {
           const code = s.roomCode;
           clearOnlineSession();
-          showToast(`You were disconnected from Room ${code}.`);
+          if (activeModalKey === 'reconnect_prompt') closeModal();
+          openModal('⚠️ Disconnected', `
+            <div class="text-center space-y-2 py-2">
+              <div class="text-4xl">📡</div>
+              <p class="text-sm font-bold text-white">You were disconnected from Room <span class="text-yellow-300">${escapeHtml(code)}</span>.</p>
+              <p class="text-xs text-emerald-200/80">Your 2-minute reconnect window expired.</p>
+            </div>`, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">OK</button>`);
           return;
         }
         const secs = Math.ceil(rem / 1000);
         const m = Math.floor(secs / 60);
         const sc = String(secs % 60).padStart(2, '0');
-        if (cdEl) cdEl.textContent = `${m}:${sc}`;
+        const txt = `${m}:${sc}`;
+        if (cdEl) cdEl.textContent = txt;
+        const modalCd = document.getElementById('reconnect-modal-cd');
+        if (modalCd) modalCd.textContent = txt;
       };
       tick();
       reconnectCountdownTimer = setInterval(tick, 1000);
+
+      // Actively ask the player to reconnect when opening the app!
+      if (showPromptModal && !G) {
+        activeModalKey = 'reconnect_prompt';
+        const remSecs = Math.max(1, Math.ceil((RECONNECT_WINDOW_MS - elapsed) / 1000));
+        const initTxt = `${Math.floor(remSecs / 60)}:${String(remSecs % 60).padStart(2, '0')}`;
+        openModal('🔄 Reconnect to Match?', `
+          <div class="text-center space-y-3 py-1">
+            <div class="text-4xl">⚡</div>
+            <p class="text-sm font-bold text-white">Your match in Room <span class="text-yellow-300 font-black tracking-wider">${escapeHtml(sess.roomCode)}</span> is still ongoing!</p>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950 border border-yellow-400/60 text-xs font-black text-yellow-200">
+              <span>⏱️ Time left to reconnect:</span>
+              <span id="reconnect-modal-cd">${initTxt}</span>
+            </div>
+          </div>`, `
+          <button onclick="dismissReconnectSession(); closeModal();" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">Leave Match</button>
+          <button onclick="closeModal(); reconnectOnlineMatch();" class="flex-1 py-2.5 rounded-xl btn-gold font-display font-bold text-sm">🔄 RECONNECT NOW</button>
+        `);
+      }
     }
 
     window.reconnectOnlineMatch = async function () {
@@ -1506,8 +1588,27 @@
         if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         if (settings.music && !musicInterval) startBackgroundMusic();
         if (typeof sendPresenceHeartbeat === 'function') sendPresenceHeartbeat();
+        if (G && G.phase === 'playing' && p2pMode) {
+          checkRoomIdleTimeout();
+        } else if (!G) {
+          checkReconnectBanner(false);
+        }
       } else {
         stopBackgroundMusic();
+        saveOnlineSession();
+      }
+    });
+    window.addEventListener('offline', () => {
+      if (G && G.phase === 'playing' && p2pMode) {
+        saveOnlineSession();
+        showToast('📡 Connection lost! Reconnect within 2 minutes.');
+      }
+    });
+    window.addEventListener('online', () => {
+      if (!G && getOnlineSession()) {
+        checkReconnectBanner(true);
+      } else if (G && G.phase === 'playing' && p2pMode) {
+        showToast('🌐 Back online!');
         saveOnlineSession();
       }
     });
@@ -2140,7 +2241,7 @@
         }, () => {});
       }
       if (!presenceBeatTimer) {
-        presenceBeatTimer = setInterval(() => { sendPresenceHeartbeat(); saveOnlineSession(); }, 15000);
+        presenceBeatTimer = setInterval(() => { sendPresenceHeartbeat(); if (!checkRoomIdleTimeout()) saveOnlineSession(); }, 15000);
       }
       if (!presencePruneTimer) {
         presencePruneTimer = setInterval(updateOnlineCountUI, 15000);
@@ -2234,16 +2335,47 @@
       if (!db || publicRoomsUnsub) return;
       publicRoomsUnsub = db.collection('deal_a_mudi_rooms').where('isPublic', '==', true).onSnapshot((snap) => {
         const now = Date.now();
-        publicRoomsCache = snap.docs
-          .map(d => d.data())
-          .filter(r => r && r.roomCode && r.status !== 'finished' && r.status !== 'closed' && (now - (r.updatedAt || 0)) < 1800000)
-          .sort((a, b) => {
-            const aWait = a.status !== 'playing' && !a.stateJson ? 0 : 1;
-            const bWait = b.status !== 'playing' && !b.stateJson ? 0 : 1;
-            return aWait - bWait || (b.updatedAt || 0) - (a.updatedAt || 0);
-          });
+        const activeRooms = [];
+        snap.docs.forEach(doc => {
+          const r = doc.data();
+          if (!r || !r.roomCode || r.status === 'finished' || r.status === 'closed') return;
+          const lastAct = r.lastActivityAt || r.updatedAt || 0;
+          if ((now - lastAct) > ROOM_IDLE_TIMEOUT_MS) {
+            // Auto-timeout stale rooms on server after 5 mins of inactivity
+            doc.ref.update({ status: 'closed', isPublic: false }).catch(() => {});
+            return;
+          }
+          activeRooms.push(r);
+        });
+        publicRoomsCache = activeRooms.sort((a, b) => {
+          const aWait = a.status !== 'playing' && !a.stateJson ? 0 : 1;
+          const bWait = b.status !== 'playing' && !b.stateJson ? 0 : 1;
+          return aWait - bWait || (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
         renderPublicRoomsList();
       }, () => {});
+    }
+
+    function checkRoomIdleTimeout() {
+      if (!G || G.phase !== 'playing' || !p2pMode) return false;
+      const lastAct = G.lastActivityAt || G.startedAt || Date.now();
+      if ((Date.now() - lastAct) > ROOM_IDLE_TIMEOUT_MS) {
+        const timedCode = p2pRoomCode;
+        if (onlineBackend === 'cloud' && timedCode) {
+          const ref = getRoomRef(timedCode);
+          if (ref) ref.update({ status: 'closed', isPublic: false, updatedAt: Date.now() }).catch(() => {});
+        }
+        clearOnlineSession();
+        exitToMenu(false);
+        openModal('⏱️ Match Timed Out', `
+          <div class="text-center space-y-2 py-2">
+            <div class="text-4xl">⌛</div>
+            <p class="text-sm font-bold text-white">Room <span class="text-yellow-300">${escapeHtml(timedCode || '')}</span> was closed by the server.</p>
+            <p class="text-xs text-emerald-200/80">No moves were played for 5 minutes.</p>
+          </div>`, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">OK</button>`);
+        return true;
+      }
+      return false;
     }
 
     function renderPublicRoomsList() {
@@ -2534,6 +2666,7 @@
           leaderboard: null,
           pendingIntents: [],
           chat: [],
+          lastActivityAt: Date.now(),
           updatedAt: Date.now()
         });
         const visLbl = document.getElementById('lobby-visibility-label');
@@ -2573,6 +2706,12 @@
           const snap = await tx.get(ref);
           if (!snap.exists) throw new Error('NOT_FOUND');
           const data = snap.data();
+          if (data.status === 'closed') throw new Error('TIMED_OUT');
+          const lastAct = data.lastActivityAt || data.updatedAt || 0;
+          if (lastAct > 0 && (Date.now() - lastAct) > ROOM_IDLE_TIMEOUT_MS) {
+            tx.update(ref, { status: 'closed', isPublic: false });
+            throw new Error('TIMED_OUT');
+          }
           const kicked = Array.isArray(data.kickedIds) ? data.kickedIds : [];
           if (kicked.includes(myDevId)) throw new Error('KICKED');
           const players = Array.isArray(data.players) ? [...data.players] : [];
@@ -2635,8 +2774,9 @@
         subscribeToCloudRoom(code);
       } catch (err) {
         console.error('Firebase join error:', err);
-        if (isReconnect && (err.message === 'NOT_FOUND' || err.message === 'FINISHED')) clearOnlineSession();
+        if (isReconnect && (err.message === 'NOT_FOUND' || err.message === 'FINISHED' || err.message === 'TIMED_OUT')) clearOnlineSession();
         const msg = err.message === 'NOT_FOUND' ? ('Room ' + code + ' not found!')
+          : err.message === 'TIMED_OUT' ? 'Room timed out after 5 minutes of inactivity.'
           : err.message === 'FINISHED' ? 'That match has already ended.'
           : err.message === 'KICKED' ? 'You were kicked from this room by the host.'
           : err.message === 'IN_PROGRESS' ? 'Match already started — cannot join!'
@@ -2659,6 +2799,18 @@
           return;
         }
         const data = snap.data();
+
+        if (data.status === 'closed') {
+          clearOnlineSession();
+          if (G) {
+            exitToMenu(false);
+            showToast('Room timed out after 5 minutes of inactivity.');
+          } else {
+            showToast('Room was closed due to inactivity.');
+            leaveP2PRoom();
+          }
+          return;
+        }
 
         // Detect if local guest was kicked by host
         if (p2pRole === 'guest') {
@@ -2760,6 +2912,7 @@
           vfx: payload.vfx || null,
           localBankDelta: payload.localBankDelta || null,
           leaderboard: payload.leaderboard || null,
+          lastActivityAt: Date.now(),
           updatedAt: Date.now()
         }).catch(err => console.error('Sync write failed:', err));
       } else if (payload.type === 'chat') {
@@ -2958,6 +3111,7 @@
         phase: 'playing',
         matchId: 'm' + Date.now() + Math.random().toString(36).slice(2, 7),
         startedAt: Date.now(),
+        lastActivityAt: Date.now(),
         stats: Object.fromEntries(players.map(p => [p.id, { moves: 0, actions: 0, collected: 0, paid: 0, stolen: 0, nopes: 0 }])),
         timerEnabled: Boolean(timerEnabled),
         turnDeadline: timerEnabled ? Date.now() + 15000 : null,
@@ -3071,6 +3225,7 @@
     // =========================================================================
     function executeIntentOnHost(playerId, intent) {
       if (!G || G.phase !== 'playing') return;
+      G.lastActivityAt = Date.now();
       const player = getPlayer(playerId);
 
       // Host-authoritative Admin Actions (work even if admin is inspecting or off-turn)
@@ -3186,8 +3341,10 @@
 
       if (intent.kind === 'discard_excess') {
         if (!G.mustDiscard) return;
-        const card = removeCardFromHand(player, intent.uid);
-        if (card) G.discard.push(card);
+        if (player.hand.length > 7) {
+          const card = removeCardFromHand(player, intent.uid) || player.hand.pop();
+          if (card) G.discard.push(card);
+        }
         if (player.hand.length <= 7) tryEndTurn();
         else commitState();
         return;
@@ -4401,10 +4558,12 @@
       const disc = document.getElementById('discard-preview');
       const top = G.discard[G.discard.length - 1];
       if (top) {
-        disc.className = 'w-11 h-14 sm:w-12 sm:h-16 rounded-lg bg-white border-2 border-yellow-200 shadow-lg flex flex-col items-center justify-center text-[7px] font-black text-slate-900 text-center p-0.5 leading-tight overflow-hidden';
-        disc.innerHTML = `<span class="line-clamp-3">${escapeHtml(top.name)}</span>`;
+        disc.className = 'discard-mini-slot shadow-[0_4px_12px_rgba(0,0,0,0.65)] ring-1 ring-yellow-200/80 hover:scale-105 transition';
+        disc.title = `Last played: ${top.name} (Tap to inspect)`;
+        disc.innerHTML = `<div class="discard-mini-scaler">${renderVisualCardHTMLBase(top, 'w-[96px] h-[140px]', '')}</div>`;
       } else {
-        disc.className = 'w-11 h-14 sm:w-12 sm:h-16 rounded-lg bg-slate-950/75 border-2 border-dashed border-amber-950/70 flex flex-col items-center justify-center text-[8px] text-amber-100 font-bold text-center p-0.5';
+        disc.className = 'discard-mini-slot bg-slate-950/75 border-2 border-dashed border-amber-950/70 flex flex-col items-center justify-center text-[8px] text-amber-100 font-bold text-center p-0.5';
+        disc.title = 'Discard pile is empty';
         disc.textContent = 'Discard';
       }
 
@@ -4932,19 +5091,30 @@
         return;
       }
 
-      if (G.mustDiscard && isMyTurn()) {
+      if (G.mustDiscard && getActivePlayer()?.id === window.localPlayerId) {
         const me = getPlayer(window.localPlayerId);
-        const key = `discard_${me.hand.length}`;
+        if (!me || me.hand.length <= 7) {
+          clearDiscardAutoTimer();
+          sendIntentToHost({ kind: 'end_turn' });
+          return;
+        }
+        const key = `discard_${G.turnNumber}_${me.hand.length}`;
         if (activeModalKey !== key) {
           activeModalKey = key;
           const excess = me.hand.length - 7;
           openModal('Discard Excess Cards', `
-            <p class="text-xs text-emerald-100 mb-2">Hand limit is 7 cards. Tap <strong>${excess}</strong> card${excess > 1 ? 's' : ''} to discard:</p>
+            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-950/85 border border-yellow-400/40 mb-2 text-xs">
+              <span class="text-emerald-100">Tap <strong>${excess}</strong> card${excess > 1 ? 's' : ''} to discard (limit 7)</span>
+              <span id="discard-auto-cd" class="px-2 py-0.5 rounded-full bg-rose-950 text-yellow-200 border border-yellow-400/60 text-[10px] font-black shrink-0">Auto in 5s</span>
+            </div>
             <div class="flex flex-wrap justify-center gap-2">
               ${me.hand.map(c => renderVisualCardHTML(c, 'w-[86px] h-[124px]', 'cursor-pointer hover:scale-105', `onclick="discardFromHandUI('${c.uid}')"` )).join('')}
             </div>`, '', true);
+          startDiscardAutoTimer();
         }
         return;
+      } else {
+        clearDiscardAutoTimer();
       }
 
       if (activeModalKey && (activeModalKey.startsWith('veto_') || activeModalKey.startsWith('pay_') || activeModalKey.startsWith('discard_') || activeModalKey.startsWith('win_'))) {
@@ -5128,9 +5298,74 @@
       sendIntentToHost({ kind: 'veto_response', playVeto });
     };
 
+    let discardAutoInterval = null;
+    let discardBusy = false;
+
+    function clearDiscardAutoTimer() {
+      clearInterval(discardAutoInterval);
+      discardAutoInterval = null;
+      discardBusy = false;
+    }
+
+    function pickAutoDiscardCard(hand) {
+      if (!hand || hand.length === 0) return null;
+      let worst = hand[0], worstScore = 9999;
+      for (const c of hand) {
+        const s = (c.value || 0)
+          + (c.action === 'just_say_no' ? 40 : 0)
+          + (c.action === 'deal_breaker' ? 50 : 0)
+          + (c.type === 'property' || c.type === 'wildcard' || c.type === 'rainbow' ? 12 : 0);
+        if (s < worstScore) { worstScore = s; worst = c; }
+      }
+      return worst;
+    }
+
+    function startDiscardAutoTimer() {
+      clearInterval(discardAutoInterval);
+      discardBusy = false;
+      let secs = 5;
+      const updateBadge = () => {
+        const el = document.getElementById('discard-auto-cd');
+        if (el) el.textContent = `Auto in ${secs}s`;
+      };
+      updateBadge();
+      discardAutoInterval = setInterval(() => {
+        if (!G || G.phase !== 'playing' || !G.mustDiscard || getActivePlayer()?.id !== window.localPlayerId) {
+          clearDiscardAutoTimer();
+          return;
+        }
+        secs--;
+        if (secs <= 0) {
+          clearInterval(discardAutoInterval);
+          discardAutoInterval = null;
+          const me = getPlayer(window.localPlayerId);
+          if (me && me.hand.length > 7) {
+            const autoCard = pickAutoDiscardCard(me.hand);
+            if (autoCard) {
+              showToast(`⏱️ Auto-discarded ${autoCard.name}`);
+              discardFromHandUI(autoCard.uid);
+            }
+          }
+        } else {
+          updateBadge();
+        }
+      }, 1000);
+    }
+
     window.discardFromHandUI = (uid) => {
+      if (discardBusy) return;
+      discardBusy = true;
+      clearInterval(discardAutoInterval);
+      discardAutoInterval = null;
       activeModalKey = null;
       sendIntentToHost({ kind: 'discard_excess', uid });
+      // Safety unlock in case of network lag so modal never gets stuck
+      setTimeout(() => {
+        discardBusy = false;
+        if (G && G.phase === 'playing' && G.mustDiscard && getActivePlayer()?.id === window.localPlayerId) {
+          checkPromptModals();
+        }
+      }, 1500);
     };
 
     window.handlePlayAgain = function () {
@@ -5703,7 +5938,7 @@
       }, 120);
     };
 
-    const WHATS_NEW_VERSION = '2.7';
+    const WHATS_NEW_VERSION = '2.9';
     const WHATS_NEW_KEY = 'deal_a_mudi_seen_whats_new_v';
 
     function hasSeenWhatsNew() {
@@ -5721,26 +5956,34 @@
 
     window.openWhatsNewModal = function () {
       markWhatsNewSeen();
-      openModal('🔔 What\'s New in v2.7', `
+      openModal('🔔 What\'s New in v2.9', `
         <div class="space-y-2.5 text-xs text-emerald-50">
           <div class="p-2.5 rounded-2xl bg-yellow-400/15 border border-yellow-400/45 text-center">
-            <span class="font-display font-bold text-sm text-yellow-300">Latest Gameplay &amp; Online Upgrades</span>
+            <span class="font-display font-bold text-sm text-yellow-300">Visual &amp; Gameplay Polish</span>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🌐 Public Rooms &amp; Live Room Counter</div>
-            <p class="text-[11px] text-emerald-100/85">Create Public or Private Cloud rooms, see live player counts, and join open matches in one tap. Started games automatically lock to new joiners.</p>
+            <div class="font-extrabold text-yellow-200">🃏 Real Card Preview on Discard Pile</div>
+            <p class="text-[11px] text-emerald-100/85">The center discard pile now displays the actual miniature card played (tap it anytime to inspect recent played cards).</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🚪 Host Kick Control &amp; Cloud Default</div>
-            <p class="text-[11px] text-emerald-100/85">Cloud Server is now the default online mode (with Direct P2P as an option), and room hosts can kick players from the lobby.</p>
+            <div class="font-extrabold text-yellow-200">🔥 Centered Deal Breaker Animation</div>
+            <p class="text-[11px] text-emerald-100/85">Fixed the Deal Breaker banner alignment so it stays perfectly centered on every screen size.</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">⭐ Rebalanced Level-Up Progression</div>
-            <p class="text-[11px] text-emerald-100/85">Leveling up is now more challenging and rewards your moves! Easy bots grant 10–20 XP, Normal gives 25–50 XP, Hard gives up to 100 XP, and Online matches reward the most.</p>
+            <div class="font-extrabold text-yellow-200">🃏 5s Auto-Discard Safety Fix</div>
+            <p class="text-[11px] text-emerald-100/85">Fixed a bug where the excess-cards discard screen could stall, and added a 5-second auto-discard timer so turns keep moving smoothly.</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">✨ Cleaner Title Screen &amp; Grouped Rent Sets</div>
-            <p class="text-[11px] text-emerald-100/85">Streamlined title screen layout, grouped property sets in the rent payment window, and smooth pacing delays after action animations.</p>
+            <div class="font-extrabold text-yellow-200">⏱️ 5-Minute Server Inactivity Timeout</div>
+            <p class="text-[11px] text-emerald-100/85">Abandoned online rooms now automatically time out and close after 5 minutes without moves so stale games disappear cleanly.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">🔄 Instant Reconnect Prompt</div>
+            <p class="text-[11px] text-emerald-100/85">Reopening the app within 2 minutes of disconnecting now verifies your match is still active and prompts you right away to jump back in.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
+            <div class="font-extrabold text-yellow-200">🏆 Real-Player Top 10 Leaderboard</div>
+            <p class="text-[11px] text-emerald-100/85">The leaderboard now showcases only the Top 10 real human players — no AI bots!</p>
           </div>
         </div>
       `, `<button onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-gold font-display font-bold text-sm">AWESOME!</button>`);
@@ -5799,7 +6042,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v2.7 →</span>
+            <span class="text-xs text-emerald-200">v2.9 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -6223,7 +6466,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 2.7 • 2026
+            Version 2.9 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -6295,6 +6538,31 @@
         ${renderMyStatsHTML()}
         ${renderCompactPodiumHTML()}
         ${rows ? `<div class="space-y-1.5 pt-2">${rows}</div>` : ''}
+      `, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">Close</button>`);
+    };
+
+    window.openDiscardPreviewModal = function () {
+      if (!G || !G.discard || G.discard.length === 0) {
+        showToast('Discard pile is empty.');
+        return;
+      }
+      const recent = [...G.discard].reverse().slice(0, 12);
+      const top = recent[0];
+      const rest = recent.slice(1);
+      openModal(`🃏 Discard Pile (${G.discard.length})`, `
+        <div class="space-y-3">
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200">Latest Card Played / Discarded</span>
+            ${renderVisualCardHTML(top, 'w-[116px] h-[166px] ring-2 ring-yellow-300')}
+          </div>
+          ${rest.length ? `
+            <div class="pt-2 border-t border-emerald-800">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-200/80 mb-2">Previous Cards</div>
+              <div class="flex flex-wrap justify-center gap-2">
+                ${rest.map(c => renderVisualCardHTML(c, 'w-[78px] h-[114px]')).join('')}
+              </div>
+            </div>` : ''}
+        </div>
       `, `<button onclick="closeModal()" class="px-5 py-2 rounded-xl btn-gold font-extrabold text-xs">Close</button>`);
     };
 
@@ -6466,6 +6734,7 @@
     }
 
     window.closeModal = function () {
+      clearDiscardAutoTimer();
       activeModalKey = null;
       inspectorPickedWild = null;
       document.getElementById('modal-overlay').classList.add('hidden');
@@ -6527,14 +6796,15 @@
         if (!savedPlayerName) {
           setTimeout(() => openFirstTimeNameModal(), 240);
         } else {
-          checkReconnectBanner(true);
-          if (!hasSeenWhatsNew()) {
-            setTimeout(() => {
-              if (!G && document.getElementById('modal-overlay').classList.contains('hidden')) {
-                openWhatsNewModal();
-              }
-            }, 420);
-          }
+          checkReconnectBanner(true).then(() => {
+            if (!hasSeenWhatsNew()) {
+              setTimeout(() => {
+                if (!G && document.getElementById('modal-overlay').classList.contains('hidden')) {
+                  openWhatsNewModal();
+                }
+              }, 350);
+            }
+          });
         }
       }, 1300);
 
