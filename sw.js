@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deal-a-mudi-v1.8';
+const CACHE_NAME = 'deal-a-mudi-v1.9';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {

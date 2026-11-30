@@ -166,15 +166,37 @@
     }
     #menu-screen {
       -webkit-overflow-scrolling: touch;
-      padding-top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 20px) !important;
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important;
     }
     #game-screen > header {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 12px) !important;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 18px) !important;
       padding-bottom: 8px !important;
     }
     #game-screen > footer {
       padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px) !important;
+    }
+    /* iPhone PWA standalone mode: guarantee clearance below battery, clock & Dynamic Island */
+    @media (display-mode: standalone) {
+      #game-screen > header {
+        padding-top: calc(max(env(safe-area-inset-top, 0px), 48px) + 10px) !important;
+      }
+      #menu-screen {
+        padding-top: calc(max(env(safe-area-inset-top, 0px), 48px) + 12px) !important;
+      }
+    }
+    /* Phone portrait: edge-to-edge fit with zero wasted side margins */
+    @media (max-width: 640px) and (orientation: portrait) {
+      #tabletop-main { padding: 2px 0px !important; }
+      .luxury-arena {
+        border-radius: 16px !important;
+        border-width: 3px !important;
+        padding: 6px 5px !important;
+        box-shadow: 0 0 0 1.5px #facc15, inset 0 0 36px rgba(0, 0, 0, 0.65) !important;
+      }
+      #hand-section { padding-left: 2px !important; padding-right: 2px !important; }
+      #my-hand-container { padding-left: 4px !important; padding-right: 4px !important; }
+      #game-screen > header, #game-screen > footer { padding-left: 10px !important; padding-right: 10px !important; }
     }
 
     /* v1.5: phone landscape — iOS-safe compact sizing (no CSS zoom tap misalignment) */
@@ -747,7 +769,7 @@
 
         <!-- Footer -->
         <div class="mt-4 pt-3 border-t border-emerald-800/80 flex items-center justify-between text-[11px] text-emerald-200/80">
-          <span>106 Authentic Cards • v1.8</span>
+          <span>106 Authentic Cards • v1.9</span>
           <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-extrabold underline underline-offset-4">🎓 Tutorial</button>
           <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-extrabold underline underline-offset-4">
             Rules &amp; Guide
@@ -1622,6 +1644,10 @@
       try { localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(lb)); } catch {}
     }
 
+    function lbDocId(name) {
+      return encodeURIComponent(String(name || 'Tycoon').trim().toLowerCase()).slice(0, 80);
+    }
+
     function recordMatchLeaderboard(winnerName, allNames) {
       const lb = getLeaderboard();
       allNames.forEach(name => {
@@ -1639,6 +1665,44 @@
         e.last = Date.now();
       });
       saveLeaderboard(lb);
+      syncMatchToCloudLeaderboard(winnerName, allNames);
+    }
+
+    function syncMatchToCloudLeaderboard(winnerName, allNames) {
+      const db = getFirestoreDB();
+      if (!db) return;
+      const now = Date.now();
+      allNames.forEach(name => {
+        const ref = db.collection('deal_a_mudi_leaderboard').doc(lbDocId(name));
+        db.runTransaction(async (tx) => {
+          const snap = await tx.get(ref);
+          const cur = snap.exists ? snap.data() : { name, wins: 0, games: 0, streak: 0, bestStreak: 0 };
+          const isWin = name === winnerName;
+          const nextStreak = isWin ? (cur.streak || 0) + 1 : 0;
+          tx.set(ref, {
+            name: cur.name || name,
+            wins: (cur.wins || 0) + (isWin ? 1 : 0),
+            games: (cur.games || 0) + 1,
+            streak: nextStreak,
+            bestStreak: Math.max(cur.bestStreak || 0, nextStreak),
+            last: now
+          }, { merge: true });
+        }).catch(() => {});
+      });
+    }
+
+    let lbCloudUnsub = null;
+    function startCloudLeaderboardSync() {
+      const db = getFirestoreDB();
+      if (!db || lbCloudUnsub) return;
+      lbCloudUnsub = db.collection('deal_a_mudi_leaderboard').onSnapshot((snap) => {
+        const remote = {};
+        snap.forEach((doc) => {
+          const d = doc.data();
+          if (d && d.name) remote[d.name] = d;
+        });
+        mergeLeaderboard(remote);
+      }, () => {});
     }
 
     function mergeLeaderboard(remoteLb) {
@@ -4603,7 +4667,7 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v1.8 →</span>
+            <span class="text-xs text-emerald-200">v1.9 →</span>
           </button>
           <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
             <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
@@ -4667,7 +4731,7 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 1.8 • 2026
+            Version 1.9 • 2026
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -4722,7 +4786,7 @@
         <div class="p-3 rounded-2xl bg-slate-950/80 border border-yellow-400/40 mb-3">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-yellow-200 mb-1.5">Your Stats • ${escapeHtml(name)}</div>
           <div class="grid grid-cols-4 gap-2 text-center">${cells}</div>
-          <div class="text-[10px] text-emerald-200/70 text-center mt-1.5">Best win streak: ${st.bestStreak || 0} • Saved on this device</div>
+          <div class="text-[10px] text-emerald-200/70 text-center mt-1.5">Best win streak: ${st.bestStreak || 0} • ☁️ Synced with Server</div>
           ${renderMyBadgesHTML()}
         </div>`;
     }
@@ -4923,6 +4987,7 @@
       try { if (!localStorage.getItem('dam_tut_seen')) setTimeout(() => openTutorial(0), 700); } catch {}
       syncSettingsUI();
       startOnlinePresence();
+      startCloudLeaderboardSync();
 
       try {
         const params = new URLSearchParams(window.location.search);
