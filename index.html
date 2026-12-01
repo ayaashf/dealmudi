@@ -933,13 +933,104 @@
 #tut-coach .tut-b button{font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px}
 #tut-next{background:#1c1002;color:#fde68a}
 #tut-skip{background:transparent;color:#1c1002;text-decoration:underline;opacity:.7}
-@media (orientation:portrait){#tut-coach.mid{top:22%}}
+@media (orientation:portrait){#tut-coach.mid{top:22%}#tut-coach.low{top:36%}}
 @media (orientation:landscape) and (max-height:520px){#tut-coach,#tut-coach.mid{left:8px;transform:none;width:min(40vw,360px);top:40px;padding:8px 12px}#tut-coach .tut-t{font-size:14px}#tut-coach .tut-x{font-size:12px}}
 .tut-hl{outline:4px solid #fde047!important;outline-offset:3px;animation:tutHl 1s ease-in-out infinite;position:relative;z-index:30}
 @keyframes tutHl{50%{outline-color:#fff;box-shadow:0 0 24px 8px rgba(253,224,71,.8)}}
 .m3d-tut{width:100%;padding:9px;border-radius:14px;font-weight:700;font-size:14px;color:#ecfdf5;background:linear-gradient(160deg,#1d6e52,#0a3527);border:2px solid rgba(250,204,21,.55);box-shadow:0 4px 0 #021510;display:flex;align-items:center;justify-content:center;gap:8px}
 .m3d-tut:active{transform:translateY(3px);box-shadow:0 1px 0 #021510}
 .m3d-tut em{font-style:normal;font-size:10px;padding:1px 7px;border-radius:999px;background:#f43f5e;color:#fff}
+
+/* ===== v1.0 final polish ===== */
+.tv-card.can{cursor:pointer;outline:none!important;animation:none!important}
+.tv-card.can:hover{transform:translateY(-5px)}
+.tv-card.sel{outline:3px solid #22d3ee!important;outline-offset:1px;transform:translateY(-9px)!important}
+.tv-stack.full{animation:none!important}
+.tv-plane{transform:rotateX(14deg)!important;gap:20px 14px!important;padding-top:16px!important}
+.tv-lab{top:-12px!important;right:auto!important;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9.5px!important}
+.tv-hint{font-size:10px;color:#a7f3d0;text-align:center;margin-top:4px}
+#t3d-props-body{padding-top:16px!important}
+.my-stack{margin-right:4px}
+.my-stack .t3d-stk-n{top:-14px!important;left:50%;right:auto!important;bottom:auto!important;transform:translateX(-50%);font-size:9px!important;padding:0 5px;white-space:nowrap;line-height:14px}
+.wild-ic{position:absolute;right:-6px;bottom:-6px;z-index:9;width:18px;height:18px;border-radius:50%;background:#0f172a;color:#fde68a;border:1.5px solid #fde68a;font-size:10px;line-height:15px;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+#t3d-target{flex-wrap:wrap;justify-content:center;white-space:normal!important;width:min(92vw,400px);border-radius:18px!important;font-size:12.5px!important;line-height:1.3;padding:10px 12px!important;text-align:center;row-gap:8px}
+#t3d-target>span{flex:1 1 100%}
+#t3d-target button{padding:6px 14px!important;font-size:12px!important}
+/* modals */
+#modal-box{background:linear-gradient(180deg,#0d5040 0%,#06281e 55%,#03150f 100%)!important;border:2px solid rgba(250,204,21,.65)!important}
+#modal-box>div:first-child{border-bottom:1px solid rgba(250,204,21,.22)!important}
+#modal-title{font-family:'Fredoka','Inter',sans-serif!important;font-weight:700!important;letter-spacing:.01em!important;color:#fde68a!important;font-size:19px!important}
+#modal-close-btn{background:rgba(0,0,0,.35)!important}
+#modal-footer button{font-family:'Fredoka','Inter',sans-serif}
+.about-hero{padding:14px;border-radius:20px;background:linear-gradient(160deg,#fde68a,#facc15 55%,#d97706);color:#2a1600;box-shadow:0 8px 0 #7c5300,0 16px 24px rgba(0,0,0,.4);text-align:center;font-family:'Fredoka',sans-serif}
+.about-kicker{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.about-title{font-size:20px;font-weight:700;line-height:1.15;margin-top:2px}
+.about-sub{font-size:12px;font-weight:500;margin-top:6px;opacity:.85}
+/* difficulty picker */
+.dp-opt{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;text-align:left;font-family:'Fredoka',sans-serif;border:2px solid rgba(255,255,255,.12);box-shadow:0 5px 0 rgba(0,0,0,.45);transition:transform .1s}
+.dp-opt:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.dp-opt b{font-size:18px;display:block;line-height:1.1}
+.dp-opt small{font-size:11px;opacity:.85}
+.dp-opt .dp-coin{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.25)}
+.dp-easy{background:linear-gradient(160deg,#34d399,#059669);color:#022c22}
+.dp-normal{background:linear-gradient(160deg,#fde047,#f59e0b);color:#2a1600}
+.dp-hard{background:linear-gradient(160deg,#fb7185,#be123c);color:#fff}
+.dp-bars{display:flex;gap:3px;align-items:flex-end;height:22px}
+.dp-bars i{width:6px;border-radius:2px;background:currentColor;opacity:.35}
+.dp-bars i.on{opacity:1}
+/* coins + shop */
+.coin{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.coin::before{content:'';width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7ae,#facc15 55%,#b45309);border:1.5px solid #7c5300;box-shadow:0 1px 0 #7c5300}
+.m3d-coins{font-size:11px;color:#fde68a}
+.m3d-shop{width:100%;padding:9px;border-radius:14px;font-weight:700;font-size:14px;color:#2a1600;background:linear-gradient(160deg,#fef3c7,#fcd34d);border:2px solid #fffbeb;box-shadow:0 4px 0 #8a5a00;display:flex;align-items:center;justify-content:center;gap:10px}
+.m3d-shop:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a00}
+.m3d-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid rgba(250,204,21,.35);margin-bottom:10px;font-family:'Fredoka',sans-serif}
+.shop-top .coin{font-size:20px;color:#fde68a}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.shop-item{position:relative;padding:10px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25));border:2px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Fredoka',sans-serif;text-align:center}
+.shop-item.eq{border-color:#facc15;box-shadow:0 0 18px rgba(250,204,21,.35)}
+.shop-av{width:68px;height:68px;border-radius:50%;overflow:hidden;border:3px solid #facc15;box-shadow:0 5px 0 rgba(0,0,0,.4)}
+.shop-item.locked .shop-av{filter:saturate(.5) brightness(.8)}
+.shop-name{font-weight:700;font-size:14px;color:#fff}
+.shop-fx{width:100%;display:flex;flex-direction:column;gap:3px}
+.shop-fx button{display:flex;align-items:center;gap:5px;justify-content:space-between;width:100%;padding:3px 8px;border-radius:9px;background:rgba(0,0,0,.3);font-size:10px;color:#d1fae5}
+.shop-fx button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shop-fx button span:last-child{color:#fde68a}
+.shop-btn{width:100%;padding:7px;border-radius:12px;font-weight:700;font-size:13px}
+.shop-btn.buy{background:linear-gradient(180deg,#fff27a,#facc15 55%,#e39a05);color:#2a1600;box-shadow:0 4px 0 #8a5a00}
+.shop-btn.buy:disabled{filter:grayscale(.8);opacity:.6}
+.shop-btn.eqb{background:#10b981;color:#022c22;box-shadow:0 4px 0 #065f46}
+.shop-btn.on{background:rgba(250,204,21,.2);color:#fde68a;border:1px solid #facc15}
+.shop-tag{position:absolute;top:8px;left:8px;font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;background:#f43f5e;color:#fff}
+/* leaderboard */
+.lb-me{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:linear-gradient(160deg,rgba(250,204,21,.22),rgba(0,0,0,.25));border:1px solid rgba(250,204,21,.5);font-family:'Fredoka',sans-serif;cursor:pointer}
+.lb-av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid #facc15;flex-shrink:0;background:#0f172a;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fde68a;font-size:18px}
+.lb-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.lb-stat{padding:6px 4px;border-radius:12px;background:rgba(0,0,0,.3);text-align:center;font-family:'Fredoka',sans-serif}
+.lb-stat b{display:block;font-size:17px;color:#fde68a;line-height:1.1}
+.lb-stat span{font-size:9.5px;color:#a7f3d0;font-weight:600}
+.lb-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:14px 0 6px}
+.lb-pc{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:'Fredoka',sans-serif}
+.lb-pc .lb-av{width:52px;height:52px}
+.lb-pc.first .lb-av{width:64px;height:64px;border-width:3px;box-shadow:0 0 20px rgba(250,204,21,.6)}
+.lb-pc .nm{font-size:12px;font-weight:700;color:#fff;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-step{width:100%;border-radius:14px 14px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;color:#1c1002;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.lb-step b{font-size:20px;line-height:1}
+.lb-step small{font-size:10px;opacity:.75}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);cursor:pointer;font-family:'Fredoka',sans-serif;transition:background .15s}
+.lb-row:hover{background:rgba(250,204,21,.12)}
+.lb-row .rk{width:26px;height:26px;border-radius:50%;background:#0f172a;color:#fde68a;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lb-row .lb-av{width:34px;height:34px;font-size:14px}
+.lb-row .nm{flex:1;min-width:0;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .w{font-weight:700;color:#fde68a;text-align:right;font-size:13px}
+.lb-row .w small{display:block;color:#a7f3d0;font-size:10px;font-weight:600}
+.pf-hero{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Fredoka',sans-serif;padding-top:4px}
+.pf-hero .lb-av{width:88px;height:88px;border-width:4px;font-size:34px;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.pf-hero h3{font-size:22px;font-weight:700;color:#fff}
+.pf-rank{padding:2px 12px;border-radius:999px;background:#facc15;color:#1c1002;font-weight:700;font-size:12px}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pf-bar{height:10px;border-radius:9px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:10px}
+.pf-bar div{height:100%;background:linear-gradient(90deg,#34d399,#fde047)}
 @media (max-width:480px){#footer-tools button:first-child{display:none}#btn-end-turn{padding-left:16px!important;padding-right:16px!important}}
 @media (orientation:landscape) and (max-height:520px){
   #game-screen{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -1087,7 +1178,7 @@
             <div class="m3d-chip-txt">
               <div class="m3d-chip-row"><span id="profile-name-display">Tycoon</span><span id="profile-level-badge" class="m3d-lv">Lv. 1</span><span id="title-timer-badge" class="hidden m3d-lv m3d-lv-red">⏱️ 15s</span></div>
               <div class="m3d-xp"><div id="profile-xp-bar" style="width:0%"></div></div>
-              <span id="profile-xp-text" class="m3d-xp-t">0/250 XP</span>
+              <span class="m3d-xp-t"><span id="profile-xp-text">0/250 XP</span> · <span class="coin m3d-coins" id="chip-coins">0</span></span>
             </div>
           </div>
           <div class="m3d-top-r">
@@ -1135,15 +1226,9 @@
                 <button onclick="selectBotCount(2)" data-bots="2" class="bot-btn bg-yellow-400/20">2 Bots</button>
                 <button onclick="selectBotCount(3)" data-bots="3" class="bot-btn">3 Bots</button>
               </div>
-              <div class="m3d-lab">Difficulty</div>
-              <div class="m3d-seg">
-                <button onclick="selectDifficulty('easy')" data-diff="easy" class="diff-btn">😊 Easy</button>
-                <button onclick="selectDifficulty('normal')" data-diff="normal" class="diff-btn">🙂 Normal</button>
-                <button onclick="selectDifficulty('hard')" data-diff="hard" class="diff-btn">😈 Hard</button>
-              </div>
               <button id="btn-resume" onclick="resumeMatch()" class="hidden w-full py-2.5 rounded-xl font-extrabold text-xs btn-emerald">▶ RESUME LAST MATCH</button>
-              <button onclick="startAIGame()" class="m3d-play"><span>DEAL CARDS</span><small>Let's play!</small></button>
-              <button onclick="startTutorial()" class="m3d-tut">🎓 Play the Tutorial <em id="tut-new-badge">NEW? START HERE</em></button>
+              <button onclick="openDifficultyPicker()" class="m3d-play"><span>DEAL CARDS</span><small>Let's play!</small></button>
+              <div class="m3d-row2"><button onclick="openShop()" class="m3d-shop">🛒 Shop <span class="coin" id="menu-coins">0</span></button><button onclick="startTutorial()" class="m3d-tut">🎓 Tutorial <em id="tut-new-badge">NEW</em></button></div>
             </div>
 
             <div id="panel-online" class="hidden space-y-2.5">
@@ -1262,6 +1347,7 @@
           <button id="btn-game-admin" onclick="openAdminGameModal()" class="hidden px-2 py-1 rounded-lg bg-rose-900/90 hover:bg-rose-800 border border-rose-300/70 text-[11px] font-black text-white shadow" title="Admin Controls">🛡️</button>
           <button onclick="openLeaderboardModal()" class="px-2 py-1 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-yellow-400/40 text-[11px] font-bold text-yellow-200">🏆</button>
           
+          <button onclick="openSoundSettings()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-yellow-400/40 text-[11px] font-bold text-yellow-200" title="Sound">⚙️</button>
           <button onclick="confirmExitGame()" class="px-2.5 py-1 rounded-lg bg-rose-700/85 hover:bg-rose-600 border border-rose-300/50 text-[11px] font-bold text-white">Exit</button>
         </div>
       </header>
@@ -1293,7 +1379,7 @@
         <div id="t3d-view" class="hidden" onclick="if(event.target===this)t3dView(null)"></div>
         <div id="t3d-tip" class="hidden"></div>
         <div id="t3d-target" class="hidden"><span id="t3d-target-text"></span><button id="t3d-target-extra" class="hidden"></button><button onclick="t3dCancelTarget()">Cancel</button></div>
-        <div id="tut-coach" class="hidden"><div class="tut-k" id="tut-k"></div><div class="tut-t" id="tut-t"></div><div class="tut-x" id="tut-x"></div><div class="tut-b"><button id="tut-skip" onclick="tutSkip()">Skip tutorial</button><button id="tut-next" onclick="tutNext()">Next ›</button></div></div>
+        <div id="tut-coach" class="hidden"><div class="tut-k" id="tut-k"></div><div class="tut-t" id="tut-t"></div><div class="tut-x" id="tut-x"></div><div class="tut-b"><button id="tut-skip" onclick="tutSkip()">End tutorial</button><span class="flex gap-1.5"><button id="tut-skipstep" onclick="tutSkipStep()" style="background:rgba(0,0,0,.12)">Skip step</button><button id="tut-next" onclick="tutNext()">Next ›</button></span></div></div>
 
 
         <!-- Animated "YOUR TURN!" Banner -->
@@ -1566,10 +1652,11 @@
     const LEADERBOARD_KEY = 'deal_a_mudi_leaderboard_v1';
     const FIREBASE_CFG_KEY = 'deal_a_mudi_firebase_cfg_v1';
 
-    let settings = { music: true, sfx: true, timer15s: false, autoPay: true, sfxVol: 0.5, musicVol: 0.7 };
+    let settings = { music: true, sfx: true, timer15s: false, autoPay: true, sfxVol: 0.5, musicVol: 0.25 };
     try {
       const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
       settings = { ...settings, ...saved };
+      if (!settings.musicVolV2) { settings.musicVol = 0.25; settings.musicVolV2 = true; }
     } catch {}
 
     // v1.2+: player profile (nickname, avatar, opponents) survives page refresh
@@ -1938,7 +2025,7 @@
 
     // ===== In-game groove: swing jazz lounge in F (electric piano, walking bass, brushes, vibraphone) =====
     let musicTrack = 'menu';
-    function musicLevel() { return 0.85 * (settings.musicVol ?? 0.7); }
+    function musicLevel() { return 0.85 * (settings.musicVol ?? 0.25); }
     function currentMusicTrack() { const gs = document.getElementById('game-screen'); return gs && !gs.classList.contains('hidden') ? 'game' : 'menu'; }
     const G_BPM = 118, G_STEP = 60 / G_BPM / 3;
     const GC = { F6: [53, 57, 60, 62], D7: [54, 57, 60, 62], Gm7: [55, 58, 62, 65], C7: [52, 55, 58, 60], Am7: [55, 57, 60, 64], Bb6: [53, 58, 62, 67], Bdim: [53, 56, 59, 62] };
@@ -6632,7 +6719,7 @@
             <div class="pt-1 flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold text-emerald-200">Avatar</span>
               <div class="flex gap-1.5">
-                ${AVATARS.map(av => `<button onclick="selectAvatar('${av.id}'); openSettingsModal();" class="w-8 h-8 rounded-full overflow-hidden border-2 ${selectedAvatarId === av.id ? 'border-yellow-300 scale-110' : 'border-emerald-800 opacity-70'} transition">${av.svg}</button>`).join('')}
+                ${ownedAvatars().map(av => `<button onclick="selectAvatar('${av.id}'); openSettingsModal();" class="w-8 h-8 rounded-full overflow-hidden border-2 ${selectedAvatarId === av.id ? 'border-yellow-300 scale-110' : 'border-emerald-800 opacity-70'} transition">${av.svg}</button>`).join('')}
               </div>
             </div>
           </div>
@@ -6641,8 +6728,8 @@
             <div class="toggle-pill ${settings.music ? 'on bg-emerald-500' : 'bg-slate-700'}"><div class="toggle-knob"></div></div>
           </div>
           <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-800">
-            <div class="flex items-center justify-between mb-1.5"><div class="text-sm font-bold text-white">🎚️ Music Volume</div><div id="music-vol-label" class="text-xs font-extrabold text-yellow-300">${Math.round((settings.musicVol ?? 0.7) * 100)}%</div></div>
-            <input type="range" min="0" max="100" value="${Math.round((settings.musicVol ?? 0.7) * 100)}" oninput="setMusicVolume(this.value)" style="width:100%;accent-color:#eab308;">
+            <div class="flex items-center justify-between mb-1.5"><div class="text-sm font-bold text-white">🎚️ Music Volume</div><div id="music-vol-label" class="text-xs font-extrabold text-yellow-300">${Math.round((settings.musicVol ?? 0.25) * 100)}%</div></div>
+            <input type="range" min="0" max="100" value="${Math.round((settings.musicVol ?? 0.25) * 100)}" oninput="setMusicVolume(this.value)" style="width:100%;accent-color:#eab308;">
           </div>
           <div onclick="toggleSFXSetting()" class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-800 flex items-center justify-between cursor-pointer">
             <div><div class="text-sm font-bold text-white">🔊 Sound Effects (SFX)</div><div class="text-[11px] text-emerald-200/75">Card flips, cash chimes &amp; NOPE!</div></div>
@@ -7086,7 +7173,12 @@
         <div class="text-center space-y-4 py-2">
           <div class="flex justify-center">${getDealAMudiLogoSVG('w-60')}</div>
           <div class="inline-block px-3 py-1 rounded-full bg-yellow-400/15 border border-yellow-400/45 text-[11px] font-extrabold text-yellow-200 tracking-widest uppercase">
-            Version 3.0 • 2026
+            Version 1.0 • 2026
+          </div>
+          <div class="about-hero">
+            <div class="about-kicker">Made with love</div>
+            <div class="about-title">A couple who loves deal games created this</div>
+            <p class="about-sub">Two players, one table, endless rent disputes — Deal a Mudi was built for every couple, family and group of friends who love a good deal.</p>
           </div>
           <div class="p-4 rounded-2xl bg-gradient-to-b from-emerald-900/65 to-slate-950/90 border border-yellow-400/40 shadow-inner space-y-2.5">
             <div class="text-2xl"><span class="heart-beat">❤️</span></div>
@@ -7509,12 +7601,12 @@ renderOpponentsZones=function(){
 let t3dSteal=null;
 window.t3dView=function(id){t3dViewId=id;renderT3dView()};
 function tvTable(p,side,pickFn,selFn){
-  const land=matchMedia('(orientation:landscape) and (max-height:520px)').matches,sc=land?.46:.56,step=land?16:20,W=Math.round(96*sc),H=Math.round(140*sc);
+  const land=matchMedia('(orientation:landscape) and (max-height:520px)').matches,sc=land?.46:.54,W=Math.round(96*sc),H=Math.round(140*sc),dx=Math.round(W*.6);
   const list=ALL_COLORS.flatMap(c=>p.properties[c].cards.length?splitColorSets(p,c).map(o=>({c,o})):[]).sort((a,b)=>b.o.complete-a.o.complete);
   if(!list.length)return `<div class="tv-felt"><div class="tv-plane"><div class="tv-empty">No properties on the table yet</div></div></div>`;
-  return `<div class="tv-felt"><div class="tv-plane">${list.map(({c,o})=>{const m=COLOR_META[c],rent=o.isOverflow?m.rent[Math.min(o.cards.length,m.size)-1]:calculateRent(p,c);
-    return `<div class="tv-stack${o.complete?' full':''}" style="width:${W}px;height:${H+(o.cards.length-1)*step}px">${o.cards.map((cd,i)=>{const can=pickFn?pickFn(c,o,cd):false,sel=selFn?selFn(c,o,cd):false;
-      return `<div class="tv-card${can?' can':''}${pickFn&&!can?' dim':''}${sel?' sel':''}" style="top:${i*step}px" ${can?`onclick="event.stopPropagation();t3dStealPick('${side}','${c}','${cd.uid}')"`:''}>${miniCard(cd,sc)}</div>`}).join('')}<span class="tv-lab" style="background:${m.hex};color:${m.text}">${o.complete?'★ ':''}${o.cards.length}/${m.size} · ${rent}M${o.hasHouse?' 🏡':''}${o.hasHotel?' 🏨':''}</span></div>`}).join('')}</div></div>`;
+  return `<div class="tv-felt"><div class="tv-plane">${list.map(({c,o})=>{const m=COLOR_META[c],n=o.cards.length,rent=o.isOverflow?m.rent[Math.min(n,m.size)-1]:calculateRent(p,c);
+    return `<div class="tv-stack${o.complete?' full':''}" style="width:${W+(n-1)*dx}px;height:${H+(n-1)*3}px">${o.cards.map((cd,i)=>{const can=pickFn?pickFn(c,o,cd):false,sel=selFn?selFn(c,o,cd):false;
+      return `<div class="tv-card${can?' can':''}${pickFn&&!can?' dim':''}${sel?' sel':''}" style="left:${i*dx}px;top:${i*3}px" ${can?`onclick="event.stopPropagation();t3dStealPick('${side}','${c}','${cd.uid}')"`:''}>${miniCard(cd,sc)}</div>`}).join('')}<span class="tv-lab" style="background:${m.hex};color:${m.text}">${o.complete?'★ ':''}${n}/${m.size} · ${rent}M${o.hasHouse?' 🏡':''}${o.hasHotel?' 🏨':''}</span></div>`}).join('')}</div></div>${pickFn?'<div class="tv-hint">Faded cards can\'t be taken (complete sets are protected)</div>':''}`;
 }
 function tvHead(p,close){
   const fan=Array.from({length:Math.min(p.hand.length,10)},()=>'<i></i>').join('');
@@ -7632,11 +7724,12 @@ function myPropsHTML(me,panelH){
   const pm=t3dTarget&&t3dTarget.mode==='mine'?t3dTarget:null;
   if(!stacks.length)return '<div class="w-full text-center text-[11px] text-emerald-200/50 italic py-3">No properties yet — play a property card to start a set</div>';
   const maxN=Math.max(...stacks.map(x=>x.o.cards.length)),step=Math.max(9,Math.min(16,panelH*.1));
-  const sc=Math.max(.32,Math.min(.62,(panelH-30-(maxN-1)*step)/140)),W=Math.round(96*sc),H=Math.round(140*sc);
+  const pw=($('t3d-props-body')||{}).clientWidth||300,k=stacks.length,scW=(pw-12-(k-1)*12)/k/96;
+  const sc=Math.max(.3,Math.min(.62,(panelH-30-(maxN-1)*step)/140,Math.max(.3,scW))),W=Math.round(96*sc),H=Math.round(140*sc);
   return stacks.map(({c,o})=>{const m=COLOR_META[c],wild=o.cards.find(x=>x.type==='wildcard'||x.type==='rainbow');
     const can=pm&&pm.valid(c,o);
     const click=pm?(can?`onclick="event.stopPropagation();t3dMinePick('${c}')"`:''):(wild?`onclick="handlePlacedWildcardClick(event,'${c}','${wild.uid}')"`:'');
-    return `<div class="my-stack ${wild?'wild':''}${o.complete?' full':''}${pm?(can?' pickable':' unpick'):''}" ${click} title="${m.name} ${o.cards.length}/${m.size}${wild?' — tap to move wild card':''}" style="width:${W}px;height:${H+(o.cards.length-1)*step}px">${o.cards.map((cd,i)=>`<div class="t3d-mc${seenCls(cd.uid)}" style="top:${i*step}px">${miniCard(cd,sc)}</div>`).join('')}<span class="t3d-stk-n" style="background:${m.hex};color:${m.text}">${o.complete?'★':''}${o.cards.length}/${m.size}${o.hasHouse?'🏡':''}${o.hasHotel?'🏨':''}${wild?' ⇄':''}</span></div>`}).join('');
+    return `<div class="my-stack ${wild?'wild':''}${o.complete?' full':''}${pm?(can?' pickable':' unpick'):''}" ${click} title="${m.name} ${o.cards.length}/${m.size}${wild?' — tap to move wild card':''}" style="width:${W}px;height:${H+(o.cards.length-1)*step}px">${o.cards.map((cd,i)=>`<div class="t3d-mc${seenCls(cd.uid)}" style="top:${i*step}px">${miniCard(cd,sc)}</div>`).join('')}<span class="t3d-stk-n" style="background:${m.hex};color:${m.text}">${o.complete?'★':''}${o.cards.length}/${m.size}${o.hasHouse?'🏡':''}${o.hasHotel?'🏨':''}</span>${wild&&!pm?'<span class="wild-ic" title="Move wild card">⇄</span>':''}</div>`}).join('');
 }
 /* ---- on-table opponent targeting (wild rent, debt collector) ---- */
 let t3dTarget=null;
@@ -7762,67 +7855,93 @@ window.discConfirm=function(){
 };
 (function(){const o=clearDiscardAutoTimer;clearDiscardAutoTimer=function(){clearInterval(discTimer);discTimer=null;return o.apply(this,arguments)}})();
 
-/* ---- Interactive tutorial ---- */
-const TUT={on:false,free:false,i:0,botPlayed:false,base:{},prevBots:null,prevDiff:null};
+/* ---- Interactive tutorial (goal-based coach that adapts to whatever the player does) ---- */
+const TUT={on:false,free:false,info:0,done:{},skip:{},ev:{},turns:0,turnKey:null,botKey:null,botActs:0,botPlayed:false,defending:false};
 function tutMe(){return G&&getPlayer(window.localPlayerId)}
 function tutBot(){return G&&G.players.find(p=>p.id!==window.localPlayerId)}
-function tutHandEl(f){const me=tutMe();if(!me)return null;const c=me.hand.find(f);if(!c)return null;return [...document.querySelectorAll('#my-hand-container .hand-card')].find(e=>(e.getAttribute('onclick')||'').includes("'"+c.uid+"'"))}
-function tutPropsCount(){const me=tutMe();return me?ALL_COLORS.reduce((s,c)=>s+me.properties[c].cards.length,0):0}
-const TUT_STEPS=[
- {t:'Welcome to the table! 👋',x:'Win by collecting <b>3 complete property sets</b> of different colours. This short game shows you every move.',next:true},
- {t:'Your hand & your plays',x:'These are your cards. On your turn you can play up to <b>3 cards</b> — the gold dots next to END TURN show how many plays are left.',next:true,hl:()=>[$('my-hand-container'),$('t3d-pips')]},
- {t:'Play a property',x:'Tap the orange <b>St. James Place</b> card and press <b>PLAY</b> — or drag it up onto Your Properties.',done:()=>tutMe().properties.orange.cards.length>=1,hl:()=>[tutHandEl(c=>c.type==='property'&&c.color==='orange')]},
- {t:'Build the set',x:'Nice! Now play your <b>other orange property</b> the same way.',done:()=>tutMe().properties.orange.cards.length>=2,hl:()=>[tutHandEl(c=>c.type==='property'&&c.color==='orange')]},
- {pos:'top',t:'Charge rent 💸',x:'Tap the <b>RENT</b> card, press <b>CHARGE RENT</b> and choose <b>Orange</b>. Every opponent has to pay you.',enter:()=>{TUT.base.bank=getBankTotal(tutMe())},done:()=>!G.pendingAction&&getBankTotal(tutMe())>TUT.base.bank,hl:()=>[tutHandEl(c=>c.type==='rent')]},
- {t:'They paid you! 💰',x:'Money paid to you goes into <b>Your Bank</b>. You used all 3 plays, so your turn ends by itself (you can also tap END TURN early). Now watch Baron…',done:()=>{const t=getCurrentPendingTarget();return !!(t&&t.awaitingResponseFrom===window.localPlayerId)}},
- {pos:'top',t:'Just Say No! 🚫',x:'Baron wants <b>5M</b> from you with a Debt Collector. You hold a <b>Just Say No</b> — tap <b>🚫 JUST SAY NO!</b> to block it.',done:()=>!G.pendingAction},
- {t:'Blocked!',x:'Just Say No cancels any action played against you. Now it\'s your turn again — you drew 2 new cards.',done:()=>isMyTurn()&&!G.pendingAction&&G.playsRemaining===3,wait:true},
- {t:'Look at their table 👀',x:'Tap <b>Baron\'s seat</b> at the top to see his cards up close. You can do this any time.',done:()=>!!t3dViewId,hl:()=>[document.querySelector('.t3d-seat')]},
- {pos:'top',t:'Steal with Sly Deal 🕵️',x:'Close the view (✕). Then tap <b>SLY DEAL</b>, press <b>PLAY ACTION</b>, tap a glowing card and <b>Steal it!</b>',enter:()=>{TUT.base.props=tutPropsCount()},done:()=>tutPropsCount()>TUT.base.props&&!G.pendingAction,hl:()=>[t3dViewId?null:tutHandEl(c=>c.action==='sly_deal')]},
- {t:'Bank some money',x:'Tap the <b>2M money card</b> and press <b>BANK</b>. Banked money pays your debts so you keep your properties.',enter:()=>{TUT.base.bankN=tutMe().bank.length},done:()=>tutMe().bank.length>TUT.base.bankN,hl:()=>[tutHandEl(c=>c.type==='cash')]},
- {t:'Finish your turn',x:'Great job! Tap <b>END TURN</b>.',done:()=>getActivePlayer()?.id!==window.localPlayerId,hl:()=>[$('btn-end-turn')]},
+function tutHand(f){const me=tutMe();return me?me.hand.find(f):null}
+function tutHandEl(f){const c=tutHand(f);if(!c)return null;return [...document.querySelectorAll('#my-hand-container .hand-card')].find(e=>(e.getAttribute('onclick')||'').includes("'"+c.uid+"'"))}
+const isPropCard=c=>['property','wildcard','rainbow'].includes(c.type);
+const TUT_INFO=[
+ ['Welcome to the table! 👋','Win by collecting <b>3 complete property sets</b> of different colours. I\'ll coach you through a real game — play however you like, I\'ll keep up.'],
+ ['Your hand & your plays','These are your cards. On your turn you can play up to <b>3 cards</b>. The gold dots next to END TURN show how many plays you have left.']
 ];
+const TUT_LESSONS=[
+ {id:'prop',t:'Play a property 🏠',can:()=>!!tutHand(isPropCard),x:()=>`Tap <b>${escapeHtml(tutHand(isPropCard).name)}</b> and press <b>PLAY</b> — or drag it up onto Your Properties.`,hl:()=>[tutHandEl(isPropCard)]},
+ {id:'rent',t:'Charge rent 💸',can:()=>{const me=tutMe();return !!tutHand(c=>c.type==='rent'&&c.colors.some(col=>me.properties[col].cards.length))},x:'Tap your <b>RENT</b> card, press <b>CHARGE RENT</b> and pick a colour you own. Opponents have to pay you.',hl:()=>[tutHandEl(c=>c.type==='rent')]},
+ {id:'bank',t:'Bank some money 💰',can:()=>!!tutHand(c=>c.type==='cash'),x:()=>`Tap the <b>${tutHand(c=>c.type==='cash').value}M</b> money card and press <b>BANK</b>. Banked money pays your debts, so you keep your properties.`,hl:()=>[tutHandEl(c=>c.type==='cash')]},
+ {id:'look',t:'Look at their table 👀',can:()=>!t3dViewId,x:()=>`Tap <b>${escapeHtml(tutBot()?.name||'the opponent')}'s seat</b> at the top to see their cards up close, then close it with ✕.`,hl:()=>[document.querySelector('.t3d-seat')],free:true},
+ {id:'steal',t:'Steal with Sly Deal 🕵️',can:()=>{const b=tutBot();return !!tutHand(c=>c.action==='sly_deal')&&b&&ALL_COLORS.some(c=>getStealableCards(b,c).length)},x:'Tap <b>SLY DEAL</b>, press <b>PLAY ACTION</b>, tap a card on their table and press <b>Steal it!</b>',hl:()=>[tutHandEl(c=>c.action==='sly_deal')]},
+];
+const TUT_REQ=['prop','rent','bank','look','steal','defend'];
+const ACT_NAME={rent:'Rent',debt_collector:'Debt Collector',birthday:"It's My Birthday",sly_deal:'Sly Deal',forced_deal:'Forced Deal',deal_breaker:'Deal Breaker'};
 function tutClearHl(){document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'))}
-function tutShow(){
-  const st=TUT_STEPS[TUT.i];if(!st)return tutFinish();
-  $('tut-coach').classList.remove('hidden');$('tut-coach').classList.toggle('mid',st.pos!=='top');
-  $('tut-k').textContent=`TUTORIAL · STEP ${TUT.i+1} OF ${TUT_STEPS.length}`;$('tut-t').innerHTML=st.t;$('tut-x').innerHTML=st.x;
-  $('tut-next').classList.toggle('hidden',!st.next);
+function tutShow(t,x,o={}){
+  const c=$('tut-coach');if(!c)return;c.classList.remove('hidden');c.classList.toggle('mid',!o.top&&!o.low);c.classList.toggle('low',!!o.low);
+  const n=TUT_REQ.filter(id=>TUT.done[id]||TUT.skip[id]).length;
+  $('tut-k').textContent=`TUTORIAL · ${n} OF ${TUT_REQ.length} LEARNED`;
+  if($('tut-t').innerHTML!==t)$('tut-t').innerHTML=t;if($('tut-x').innerHTML!==x)$('tut-x').innerHTML=x;
+  $('tut-next').classList.toggle('hidden',!o.next);$('tut-skipstep').classList.toggle('hidden',!o.skip);TUT.curSkip=o.skip||null;
+  tutClearHl();(o.hl||[]).forEach(e=>e&&e.classList.add('tut-hl'));
 }
-function tutGo(i){TUT.i=i;TUT.at=Date.now();const st=TUT_STEPS[i];if(st&&st.enter)st.enter();tutShow();tutApplyHl()}
-function tutApplyHl(){tutClearHl();const st=TUT_STEPS[TUT.i];if(!st||!st.hl)return;(st.hl()||[]).forEach(e=>e&&e.classList.add('tut-hl'))}
-window.tutNext=function(){if(!TUT.on)return;tutGo(TUT.i+1)};
+window.tutNext=function(){if(!TUT.on)return;TUT.info++;tutTick()};
+window.tutSkipStep=function(){if(TUT.curSkip){TUT.skip[TUT.curSkip]=true;tutTick()}};
 function tutTick(){
   if(!TUT.on||TUT.free)return;
   if(!G){tutEnd();return}
-  const st=TUT_STEPS[TUT.i];
-  if(st&&st.done&&Date.now()-(TUT.at||0)>1400&&st.done()){tutGo(TUT.i+1);return}
-  tutApplyHl();
+  const me=tutMe();if(!me){tutEnd();return}
+  const ev=TUT.ev;
+  if(ev.property)TUT.done.prop=true;if(ev.rent)TUT.done.rent=true;if(ev.bank)TUT.done.bank=true;if(ev.view)TUT.done.look=true;
+  if(ev.sly_deal||ev.forced_deal||ev.deal_breaker)TUT.done.steal=true;
+  if(isMyTurn()&&G.turnNumber!==TUT.turnKey){TUT.turnKey=G.turnNumber;TUT.turns++}
+  const t0=getCurrentPendingTarget();
+  if(TUT.info<TUT_INFO.length){const [t,x]=TUT_INFO[TUT.info];return tutShow(t,x,{next:true,hl:TUT.info===1?[$('my-hand-container'),$('t3d-pips')]:[]})}
+  if(G.phase==='finished'){return tutFinish()}
+  if(t0&&t0.awaitingResponseFrom===me.id){
+    TUT.defending=true;const src=getPlayer(G.pendingAction.sourcePlayerId),hasJ=me.hand.some(c=>c.action==='just_say_no'),nm=ACT_NAME[G.pendingAction.type]||'an action';
+    if(t0.status==='veto_check')return tutShow(hasJ?'Just Say No! 🚫':'Heads up!',hasJ?`${escapeHtml(src.name)} played <b>${nm}</b> against you. Tap <b>🚫 JUST SAY NO!</b> to block it — or <b>Pay instead</b>.`:`${escapeHtml(src.name)} played <b>${nm}</b> against you. Tap the button to continue.`,{top:true});
+    return tutShow('Time to pay 💸',`You owe <b>${t0.amount}M</b>. Tap cards from your bank (or properties) and press <b>PAY NOW</b>.${hasJ?' You can still play <b>Just Say No</b> from here!':''}`,{top:true});
+  }
+  if(TUT.defending&&!G.pendingAction){TUT.defending=false;TUT.done.defend=true}
+  if(G.pendingAction)return tutShow('Waiting…','The other player is responding to your move.',{});
+  if(!isMyTurn()){const a=getActivePlayer();return tutShow(`${escapeHtml(a?.name||'Opponent')}'s turn`,'Watch what they play — their cards land on their side of the table. Something may come your way!',{})}
+  if(G.mustDiscard)return tutShow('Too many cards ✋','You can keep 7 cards when your turn ends. Tap the extra cards, then press <b>CONFIRM</b>.',{top:true});
+  if(TUT_REQ.every(id=>TUT.done[id]||TUT.skip[id])||TUT.turns>=6)return tutFinish();
+  if(t3dSteal)return tutShow('Pick your card','Tap a card on their table, then press the yellow button at the bottom.',{top:true});
+  if(t3dViewId)return tutShow('Their table 👀','Glowing sets are complete — only a Deal Breaker can take those. Close this view with ✕ when you\'re done.',{top:true});
+  const L=TUT_LESSONS.find(l=>!TUT.done[l.id]&&!TUT.skip[l.id]&&(G.playsRemaining>0||l.free)&&l.can());
+  if(L)return tutShow(L.t,typeof L.x==='function'?L.x():L.x,{skip:L.id,hl:L.hl?L.hl():[],top:L.id==='steal'||L.id==='rent',low:L.id==='look'});
+  const left=TUT_LESSONS.filter(l=>!TUT.done[l.id]&&!TUT.skip[l.id]).map(l=>l.t.replace(/ [^ ]+$/,'').toLowerCase());
+  if(G.playsRemaining>0)return tutShow('Your move',`Play any card you like, or tap <b>END TURN</b> to pass.${left.length?` You'll get to <b>${left.join(', ')}</b> when you draw the right card.`:''}`,{hl:[$('btn-end-turn')]});
+  tutShow('Turn complete','All 3 plays used — your turn ends automatically.',{});
 }
-setInterval(()=>{try{tutTick()}catch(e){}},500);
-function tutEnd(){TUT.on=false;TUT.free=true;tutClearHl();$('tut-coach').classList.add('hidden')}
+setInterval(()=>{try{tutTick()}catch(e){console.error(e)}},450);
+function tutEnd(){TUT.on=false;TUT.free=true;tutClearHl();const c=$('tut-coach');if(c)c.classList.add('hidden')}
 window.tutSkip=function(){tutEnd();try{localStorage.setItem('dam_tut_done','1')}catch(e){};refreshTutBadge();if(G)scheduleAIIfNeeded()};
 function tutFinish(){
-  tutEnd();try{localStorage.setItem('dam_tut_done','1')}catch(e){};refreshTutBadge();
-  openModal('🎉 You\'re ready!',`<div class="text-center space-y-2 text-sm text-emerald-50"><div class="text-5xl">🏆</div><p>You've learned how to <b>play properties</b>, <b>charge rent</b>, <b>bank money</b>, <b>Just Say No</b>, <b>look at tables</b> and <b>steal</b>.</p><p class="text-xs text-emerald-200/80">Other actions work the same way: tap the card and follow the glowing hints.</p></div>`,
+  if(!TUT.on)return;tutEnd();let reward=0;
+  try{localStorage.setItem('dam_tut_done','1');if(!localStorage.getItem('dam_tut_reward')){localStorage.setItem('dam_tut_reward','1');reward=100;addCoins(100)}}catch(e){}
+  refreshTutBadge();
+  const items=[['prop','Playing properties'],['rent','Charging rent'],['bank','Banking money'],['defend','Defending (Just Say No / paying)'],['look','Looking at tables'],['steal','Stealing with Sly Deal']].map(([id,l])=>`<div class="flex items-center gap-2 text-left"><span>${TUT.done[id]?'✅':'⏭️'}</span><span>${l}</span></div>`).join('');
+  openModal('🎉 You\'re ready!',`<div class="text-center space-y-3 text-sm text-emerald-50"><div class="text-5xl">🏆</div>${reward?`<div class="inline-flex px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/60 text-yellow-200 font-bold">Tutorial reward: <span class="coin ml-1">+${reward}</span></div>`:''}<div class="p-3 rounded-2xl bg-slate-950/60 space-y-1.5 text-xs">${items}</div><p class="text-xs text-emerald-200/80">Every other card works the same way: tap it and follow the glowing hints.</p></div>`,
    `<button onclick="closeModal();exitToMenu()" class="px-4 py-3 rounded-xl bg-slate-900 text-slate-200 font-bold text-xs border border-slate-700">MAIN MENU</button><button onclick="closeModal();scheduleAIIfNeeded()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">KEEP PLAYING</button>`,true);
 }
 function refreshTutBadge(){let d=false;try{d=!!localStorage.getItem('dam_tut_done')}catch(e){};const b=$('tut-new-badge');if(b)b.classList.toggle('hidden',d)}
 setTimeout(refreshTutBadge,100);
-window.offerTutorial=function(first){
-  openModal('🎓 New to Deal a Mudi?',`<div class="text-center space-y-2 text-sm text-emerald-50"><div class="text-5xl">🃏</div><p>Play a short <b>guided game</b> (about 3 minutes). We'll show you every move step by step.</p><p class="text-xs text-emerald-200/80">It's optional — you can skip it and find it on the menu any time.</p></div>`,
+window.offerTutorial=function(){
+  openModal('🎓 New to Deal a Mudi?',`<div class="text-center space-y-2 text-sm text-emerald-50"><div class="text-5xl">🃏</div><p>Play a short <b>guided game</b> — a coach shows you every move as you play.</p><p class="text-xs text-emerald-200/80">Finish it to earn <span class="coin">100</span>. It's optional — find it on the menu any time.</p></div>`,
    `<button onclick="closeModal()" class="px-4 py-3 rounded-xl bg-slate-900 text-slate-200 font-bold text-xs border border-slate-700">SKIP</button><button onclick="closeModal();startTutorial()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">🎓 PLAY TUTORIAL</button>`);
 };
 window.startTutorial=function(){
   try{closeModal()}catch(e){}
-  TUT.on=true;TUT.free=false;TUT.botPlayed=false;TUT.base={};
+  Object.assign(TUT,{on:true,free:false,info:0,done:{},skip:{},ev:{},turns:0,turnKey:null,botKey:null,botActs:0,botPlayed:false,defending:false});
   const pb=selectedBotCount,pd=selectedDifficulty;selectedBotCount=1;selectedDifficulty='easy';
   startAIGame();
   selectedBotCount=pb;selectedDifficulty=pd;try{saveProfile()}catch(e){}
   const me=tutMe(),bot=tutBot();
   G.deck.push(...me.hand,...bot.hand,...me.bank,...bot.bank);me.hand=[];bot.hand=[];me.bank=[];bot.bank=[];
   const take=f=>{const i=G.deck.findIndex(f);return i<0?null:G.deck.splice(i,1)[0]};
-  me.hand=[take(c=>c.type==='property'&&c.color==='orange'),take(c=>c.type==='property'&&c.color==='orange'),take(c=>c.type==='rent'&&c.rentType==='dual'&&c.colors.includes('orange')),take(c=>c.action==='just_say_no'),take(c=>c.action==='sly_deal')].filter(Boolean);
+  me.hand=[take(c=>c.type==='property'&&c.color==='orange'),take(c=>c.type==='property'&&c.color==='orange'),take(c=>c.type==='rent'&&c.rentType==='dual'&&c.colors.includes('orange')),take(c=>c.type==='cash'&&c.value===3),take(c=>c.action==='just_say_no'),take(c=>c.action==='sly_deal')].filter(Boolean);
   bot.hand=[take(c=>c.action==='debt_collector'),take(c=>c.type==='cash'&&c.value===1),take(c=>c.type==='property'&&c.color==='lightblue')].filter(Boolean);
   bot.bank=[take(c=>c.type==='cash'&&c.value===2),take(c=>c.type==='cash'&&c.value===1)].filter(Boolean);
   const g1=take(c=>c.type==='property'&&c.color==='green'),y1=take(c=>c.type==='property'&&c.color==='yellow');
@@ -7831,22 +7950,189 @@ window.startTutorial=function(){
   G.deck.push(...[myB,myA,bB,bA].filter(Boolean));
   G.turnIndex=G.players.findIndex(p=>p.id===me.id);G.playsRemaining=3;G.pendingAction=null;G.mustDiscard=false;G.turnDeadline=null;G.isTutorial=true;
   addLog('🎓','Tutorial started — follow the yellow coach!');
-  commitState();
-  tutGo(0);
+  commitState();tutTick();
 };
 (function(){
+  const oSend=sendIntentToHost;sendIntentToHost=function(intent){if(TUT.on&&intent&&intent.kind)TUT.ev[intent.kind]=true;return oSend.apply(this,arguments)};
+  const oView=window.t3dView;window.t3dView=function(id){if(TUT.on&&id)TUT.ev.view=true;return oView.apply(this,arguments)};
   const oRun=runAITurnStep;
   runAITurnStep=function(ai){
     if(!(TUT.on&&!TUT.free&&G&&G.isTutorial))return oRun.apply(this,arguments);
     if(!G||G.phase!=='playing'||G.pendingAction||getActivePlayer()?.id!==ai.id)return;
+    if(G.mustDiscard)return oRun.apply(this,arguments);
+    if(TUT.botKey!==G.turnNumber){TUT.botKey=G.turnNumber;TUT.botActs=0}
     const me=tutMe();
-    if(!TUT.botPlayed){TUT.botPlayed=true;const dc=ai.hand.find(c=>c.action==='debt_collector');
-      if(dc&&me){startPendingAction(ai,[dc.uid],1,{type:'debt_collector',targets:[{playerId:me.id,amount:5}],summary:`${ai.name} played DEBT COLLECTOR on ${me.name} (5M)`});return}}
+    if(!TUT.botPlayed&&TUT.botActs===0){const dc=ai.hand.find(c=>c.action==='debt_collector');
+      if(dc&&me){TUT.botPlayed=true;TUT.botActs++;startPendingAction(ai,[dc.uid],1,{type:'debt_collector',targets:[{playerId:me.id,amount:5}],summary:`${ai.name} played DEBT COLLECTOR on ${me.name} (5M)`});return}}
+    if(TUT.botActs<2){const pc=ai.hand.find(c=>c.type==='property');if(pc){TUT.botActs++;playPropertyCard(ai,pc.uid,pc.color);return}}
     tryEndTurn();
   };
+  const oResp=runAIResponse;
+  runAIResponse=function(ai,target){
+    if(TUT.on&&!TUT.free&&G&&G.isTutorial){const t=getCurrentPendingTarget();if(t&&t.status==='veto_check'&&t.awaitingResponseFrom===ai.id){handleVetoResponse(ai.id,false);return}}
+    return oResp.apply(this,arguments);
+  };
   const oExit=window.exitToMenu;window.exitToMenu=function(){if(TUT.on)tutEnd();t3dSteal=null;t3dTarget=null;try{$('t3d-view').classList.add('hidden');$('t3d-target').classList.add('hidden')}catch(e){};return oExit.apply(this,arguments)};
-  const oStart=window.startAIGame;window.startAIGame=function(){if(TUT.on&&!G?.isTutorial&&!TUT.free){}return oStart.apply(this,arguments)};
 })();
+
+/* ---- Coins, shop & avatar cosmetics ---- */
+const AVX=(bg,inner)=>`<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="${bg}"/>${inner}</svg>`;
+const NEW_AVATARS=[
+ {id:'robo',label:'Robo Banker',price:300,db:'laser',jsn:'glitch',dbN:'Laser Blast',jsnN:'Glitch',svg:AVX('#334155','<rect x="16" y="18" width="32" height="30" rx="6" fill="#cbd5e1"/><rect x="22" y="26" width="8" height="6" rx="2" fill="#22d3ee"/><rect x="34" y="26" width="8" height="6" rx="2" fill="#22d3ee"/><rect x="24" y="38" width="16" height="4" rx="2" fill="#475569"/><line x1="32" y1="8" x2="32" y2="18" stroke="#cbd5e1" stroke-width="3"/><circle cx="32" cy="7" r="3.5" fill="#f43f5e"/>')},
+ {id:'chef',label:'Chef Fortune',price:300,db:'clang',jsn:'boing',dbN:'Pan Clang',jsnN:'Boing',svg:AVX('#0e7490','<circle cx="32" cy="40" r="15" fill="#fed7aa"/><path d="M18 26 Q12 14 22 12 Q26 4 34 8 Q44 4 46 14 Q54 16 46 26 Z" fill="#fff"/><rect x="19" y="23" width="26" height="6" rx="2" fill="#f1f5f9"/><circle cx="27" cy="39" r="2" fill="#0f172a"/><circle cx="37" cy="39" r="2" fill="#0f172a"/><path d="M24 46 Q28 43 32 46 Q36 43 40 46" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>')},
+ {id:'panda',label:'Lucky Panda',price:400,db:'drumroll',jsn:'squeak',dbN:'Drum Roll',jsnN:'Squeak',svg:AVX('#15803d','<circle cx="18" cy="18" r="7" fill="#111"/><circle cx="46" cy="18" r="7" fill="#111"/><circle cx="32" cy="36" r="19" fill="#fff"/><ellipse cx="25" cy="34" rx="5" ry="6" fill="#111" transform="rotate(-20 25 34)"/><ellipse cx="39" cy="34" rx="5" ry="6" fill="#111" transform="rotate(20 39 34)"/><circle cx="25" cy="34" r="1.6" fill="#fff"/><circle cx="39" cy="34" r="1.6" fill="#fff"/><ellipse cx="32" cy="43" rx="3.5" ry="2.5" fill="#111"/>')},
+ {id:'fox',label:'Sly Fox',price:400,db:'powerup',jsn:'error',dbN:'Power Up',jsnN:'Arcade Error',svg:AVX('#0f766e','<path d="M12 14 L24 26 L18 32 Z M52 14 L40 26 L46 32 Z" fill="#ea580c"/><path d="M14 26 Q32 10 50 26 L44 46 Q32 58 20 46 Z" fill="#f97316"/><path d="M20 40 Q32 60 44 40 Q32 48 20 40 Z" fill="#fff7ed"/><circle cx="26" cy="33" r="2.2" fill="#1c1917"/><circle cx="38" cy="33" r="2.2" fill="#1c1917"/><circle cx="32" cy="45" r="2.5" fill="#1c1917"/>')},
+ {id:'cowboy',label:'Dusty Cowboy',price:500,db:'gun',jsn:'whip',dbN:'Ricochet',jsnN:'Whip Crack',svg:AVX('#92400e','<circle cx="32" cy="38" r="15" fill="#fdba74"/><ellipse cx="32" cy="25" rx="26" ry="5" fill="#78350f"/><path d="M20 25 Q20 8 32 10 Q44 8 44 25 Z" fill="#a16207"/><rect x="20" y="20" width="24" height="3" fill="#451a03"/><circle cx="27" cy="37" r="2" fill="#1c1917"/><circle cx="37" cy="37" r="2" fill="#1c1917"/><path d="M25 45 Q32 43 39 45" stroke="#451a03" stroke-width="3" fill="none" stroke-linecap="round"/>')},
+ {id:'ninja',label:'Shadow Ninja',price:500,db:'gong',jsn:'whoosh',dbN:'Temple Gong',jsnN:'Whoosh',svg:AVX('#7f1d1d','<circle cx="32" cy="34" r="18" fill="#111827"/><rect x="16" y="28" width="32" height="9" rx="4" fill="#fed7aa"/><circle cx="26" cy="32.5" r="2.4" fill="#111827"/><circle cx="38" cy="32.5" r="2.4" fill="#111827"/><path d="M48 26 L58 20 L56 30 Z" fill="#dc2626"/><rect x="14" y="24" width="36" height="4" fill="#dc2626"/>')},
+ {id:'detective',label:'The Detective',price:600,db:'sting',jsn:'scratch',dbN:'Dramatic Sting',jsnN:'Record Scratch',svg:AVX('#3f6212','<circle cx="32" cy="38" r="15" fill="#fed7aa"/><path d="M15 28 Q32 6 49 28 Z" fill="#a8a29e"/><path d="M15 28 L49 28" stroke="#78716c" stroke-width="3"/><path d="M20 20 L44 24 M22 15 L42 18" stroke="#78716c" stroke-width="1.5"/><circle cx="27" cy="37" r="2" fill="#1c1917"/><circle cx="38" cy="37" r="4.5" fill="none" stroke="#facc15" stroke-width="2"/><path d="M42 40 L46 50" stroke="#facc15" stroke-width="1.2"/><path d="M26 46 Q30 44 34 46 L38 45" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>')},
+ {id:'pirate',label:'Captain Coin',price:600,db:'cannon',jsn:'bell',dbN:'Cannon',jsnN:'Ship Bell',svg:AVX('#1e293b','<circle cx="32" cy="38" r="15" fill="#fdba74"/><path d="M15 32 Q16 16 32 15 Q48 16 49 32 Z" fill="#dc2626"/><circle cx="44" cy="22" r="2" fill="#fff"/><circle cx="26" cy="37" r="2" fill="#1c1917"/><circle cx="38" cy="37" r="4.5" fill="#111"/><path d="M18 30 L46 42" stroke="#111" stroke-width="1.5"/><path d="M24 46 Q32 50 40 46" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>')},
+ {id:'dj',label:'DJ Deals',price:700,db:'airhorn',jsn:'scratch',dbN:'Air Horn',jsnN:'Record Scratch',svg:AVX('#db2777','<circle cx="32" cy="36" r="15" fill="#92400e"/><path d="M14 36 Q14 14 32 14 Q50 14 50 36" stroke="#111827" stroke-width="4" fill="none"/><rect x="10" y="32" width="8" height="12" rx="3" fill="#111827"/><rect x="46" y="32" width="8" height="12" rx="3" fill="#111827"/><rect x="22" y="31" width="20" height="6" rx="3" fill="#111827"/><path d="M25 44 Q32 49 39 44" stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round"/>')},
+ {id:'astro',label:'Astro Tycoon',price:800,db:'rocket',jsn:'beep',dbN:'Rocket Launch',jsnN:'Radio Beep',svg:AVX('#0f172a','<circle cx="12" cy="12" r="1.5" fill="#fff"/><circle cx="52" cy="18" r="1.2" fill="#fff"/><circle cx="48" cy="52" r="1.2" fill="#fff"/><circle cx="32" cy="34" r="20" fill="#e2e8f0"/><rect x="18" y="24" width="28" height="20" rx="10" fill="#1e3a8a"/><path d="M22 30 Q28 26 32 28" stroke="#93c5fd" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="28" y="52" width="8" height="6" fill="#94a3b8"/>')},
+ {id:'viking',label:'Viking Raider',price:800,db:'warhorn',jsn:'bash',dbN:'War Horn',jsnN:'Shield Bash',svg:AVX('#475569','<circle cx="32" cy="38" r="15" fill="#fecaca"/><path d="M17 30 Q32 10 47 30 Z" fill="#94a3b8"/><rect x="17" y="28" width="30" height="4" fill="#64748b"/><path d="M17 26 Q8 20 10 8 Q14 18 20 22 Z M47 26 Q56 20 54 8 Q50 18 44 22 Z" fill="#fef3c7"/><path d="M20 44 Q32 62 44 44 L44 48 Q32 60 20 48 Z" fill="#f97316"/><circle cx="27" cy="37" r="2" fill="#1e293b"/><circle cx="37" cy="37" r="2" fill="#1e293b"/>')},
+ {id:'lion',label:'King of Rent',price:900,db:'roar',jsn:'thud',dbN:'Mighty Roar',jsnN:'Paw Thud',svg:AVX('#b45309','<circle cx="32" cy="34" r="22" fill="#78350f"/><circle cx="32" cy="35" r="15" fill="#fbbf24"/><circle cx="26" cy="32" r="2" fill="#1c1917"/><circle cx="38" cy="32" r="2" fill="#1c1917"/><path d="M29 39 L35 39 L32 43 Z" fill="#7c2d12"/><path d="M32 43 Q28 47 25 45 M32 43 Q36 47 39 45" stroke="#7c2d12" stroke-width="1.8" fill="none"/>')},
+ {id:'wizard',label:'Deal Wizard',price:1000,db:'sparkle',jsn:'poof',dbN:'Magic Burst',jsnN:'Poof',svg:AVX('#312e81','<circle cx="32" cy="42" r="13" fill="#fde68a"/><path d="M14 32 L32 2 L50 32 Z" fill="#6d28d9"/><rect x="12" y="30" width="40" height="5" rx="2" fill="#7c3aed"/><path d="M28 14 l1.5 3 3 .5 -2.3 2 .6 3 -2.8-1.5 -2.8 1.5 .6-3 -2.3-2 3-.5 z" fill="#facc15"/><path d="M22 48 Q32 64 42 48 Q32 54 22 48 Z" fill="#f8fafc"/><circle cx="27" cy="41" r="1.8" fill="#1e1b4b"/><circle cx="37" cy="41" r="1.8" fill="#1e1b4b"/>')},
+ {id:'pharaoh',label:'Golden Pharaoh',price:1200,db:'gong',jsn:'swoosh',dbN:'Temple Gong',jsnN:'Sand Swoosh',svg:AVX('#1e3a8a','<path d="M14 56 L18 22 Q32 8 46 22 L50 56 Z" fill="#facc15"/><path d="M18 30 L46 30 M17 38 L47 38 M16 46 L48 46" stroke="#1d4ed8" stroke-width="3"/><circle cx="32" cy="34" r="12" fill="#d97706"/><circle cx="28" cy="33" r="1.8" fill="#111"/><circle cx="36" cy="33" r="1.8" fill="#111"/><rect x="30" y="42" width="4" height="8" fill="#1d4ed8"/><circle cx="32" cy="17" r="2.5" fill="#dc2626"/>')},
+ {id:'queen',label:'Queen of Deals',price:1300,db:'fanfare',jsn:'harp',dbN:'Royal Fanfare',jsnN:'Harp Glide',svg:AVX('#581c87','<circle cx="32" cy="38" r="15" fill="#fde68a"/><path d="M14 22 L20 10 L26 20 L32 8 L38 20 L44 10 L50 22 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><circle cx="32" cy="13" r="2.5" fill="#ec4899"/><circle cx="26.5" cy="37" r="2" fill="#1e1b4b"/><circle cx="37.5" cy="37" r="2" fill="#1e1b4b"/><path d="M27 44 Q32 48 37 44" stroke="#be185d" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M17 34 Q14 50 22 54 M47 34 Q50 50 42 54" stroke="#7c2d12" stroke-width="5" fill="none"/>')},
+ {id:'diamond',label:'Diamond Mogul',price:1500,db:'chaching',jsn:'buzzer',dbN:'Cha-Ching!',jsnN:'Big Buzzer',svg:AVX('#0c0a09','<circle cx="32" cy="34" r="16" fill="#a16207"/><path d="M20 22 Q32 12 44 22 L44 26 L20 26 Z" fill="#1c1917"/><rect x="19" y="31" width="11" height="6" rx="2" fill="#111"/><rect x="34" y="31" width="11" height="6" rx="2" fill="#111"/><rect x="29" y="33" width="6" height="2" fill="#111"/><path d="M26 43 Q32 46 38 43" stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M18 52 Q32 60 46 52" stroke="#facc15" stroke-width="3" fill="none"/><path d="M32 56 l3 3 -3 3 -3-3 z" fill="#67e8f9"/>')}
+];
+AVATARS.forEach(a=>{a.price=a.price||0;a.db=a.db||'default';a.jsn=a.jsn||'default';a.dbN=a.dbN||'Classic';a.jsnN=a.jsnN||'Classic "Nope!"'});
+NEW_AVATARS.forEach(a=>{if(!AVATARS.some(x=>x.id===a.id))AVATARS.push(a)});
+const COIN_KEY='dam_coins',OWN_KEY='dam_owned_avatars',PRIVATE_COST=50;
+function getCoins(){try{const v=localStorage.getItem(COIN_KEY);if(v===null){localStorage.setItem(COIN_KEY,'250');return 250}return Math.max(0,parseInt(v,10)||0)}catch(e){return 0}}
+function setCoins(n){try{localStorage.setItem(COIN_KEY,String(Math.max(0,Math.round(n))))}catch(e){}refreshCoinUI()}
+function addCoins(n){setCoins(getCoins()+n)}
+function getOwned(){let o=[];try{o=JSON.parse(localStorage.getItem(OWN_KEY)||'[]')}catch(e){}AVATARS.filter(a=>!a.price).forEach(a=>{if(!o.includes(a.id))o.push(a.id)});return o}
+function ownedAvatars(){const o=getOwned();return AVATARS.filter(a=>o.includes(a.id))}
+function refreshCoinUI(){const c=getCoins();['menu-coins','chip-coins','shop-coins'].forEach(id=>{const e=$(id);if(e)e.textContent=c.toLocaleString()})}
+setTimeout(refreshCoinUI,60);
+(function(){const o=renderProfileCard;renderProfileCard=function(){o.apply(this,arguments);refreshCoinUI()}})();
+function cosSFX(name){
+  if(!settings.sfx)return;const ctx=getAudioCtx();if(!ctx)return;const now=ctx.currentTime;
+  const master=ctx.createGain();master.gain.value=Math.max(0,Math.min(1,settings.sfxVol??.5))*.6;master.connect(ctx.destination);
+  const tone=(f,d,v,w='triangle',o=0,ef=null)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.type=w;osc.frequency.setValueAtTime(f,now+o);if(ef)osc.frequency.exponentialRampToValueAtTime(ef,now+o+d);g.gain.setValueAtTime(.001,now+o);g.gain.exponentialRampToValueAtTime(v,now+o+.012);g.gain.exponentialRampToValueAtTime(.0001,now+o+d);osc.connect(g);g.connect(master);osc.start(now+o);osc.stop(now+o+d+.03)};
+  const noise=(d,v,o=0,hp=800)=>{const len=Math.floor(ctx.sampleRate*d),buf=ctx.createBuffer(1,len,ctx.sampleRate),dd=buf.getChannelData(0);for(let i=0;i<len;i++)dd[i]=(Math.random()*2-1)*(1-i/len);const src=ctx.createBufferSource();src.buffer=buf;const g=ctx.createGain();g.gain.value=v;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=hp;src.connect(f);f.connect(g);g.connect(master);src.start(now+o)};
+  const S={
+   laser:()=>{tone(1800,.5,.12,'sawtooth',0,120);tone(1200,.4,.08,'square',.05,90);noise(.3,.05,.1,2000)},
+   gong:()=>{[110,165,220,331].forEach((f,i)=>tone(f,2.2,.1/(i+1),'sine',0,f*.98));noise(.15,.08,0,300)},
+   fanfare:()=>{[[523,0],[523,.12],[523,.24],[659,.36],[784,.6]].forEach(([f,o],i)=>tone(f,i===4?.8:.11,.09,'sawtooth',o));tone(262,.9,.06,'triangle',.6)},
+   gun:()=>{noise(.12,.25,0,500);tone(2400,.6,.06,'sine',.08,600)},
+   clang:()=>{[523,1312,2071,2930].forEach((f,i)=>tone(f,.9,.07/(1+i*.5),'square',0,f*.97));noise(.05,.15,0,3000)},
+   rocket:()=>{noise(1.2,.12,0,200);tone(80,1.2,.1,'sawtooth',0,600);tone(1200,.3,.06,'sine',1,2400)},
+   warhorn:()=>{tone(110,1.4,.12,'sawtooth',0,104);tone(165,1.4,.08,'sawtooth',.02,156);tone(55,1.4,.1,'square',0)},
+   sparkle:()=>{for(let i=0;i<10;i++)tone(1200+Math.random()*2400,.25,.05,'sine',i*.06);tone(880,.6,.06,'triangle',.5,1760)},
+   sting:()=>{[[196,0],[185,.35],[147,.7]].forEach(([f,o])=>{tone(f,.5,.12,'sawtooth',o);tone(f/2,.5,.1,'square',o)})},
+   airhorn:()=>{[0,.22,.44].forEach(o=>{tone(466,.18,.1,'sawtooth',o);tone(587,.18,.08,'sawtooth',o);tone(698,.18,.06,'sawtooth',o)});tone(466,.7,.1,'sawtooth',.66);tone(698,.7,.07,'sawtooth',.66)},
+   drumroll:()=>{for(let i=0;i<16;i++)noise(.05,.08+i*.006,i*.045,1500);noise(1.2,.2,.75,3000);tone(60,.5,.2,'sine',.75,40)},
+   roar:()=>{noise(1.1,.16,0,120);tone(90,1.1,.12,'sawtooth',0,60);tone(140,.9,.06,'square',.1,70)},
+   powerup:()=>{for(let i=0;i<12;i++)tone(262*Math.pow(2,i/6),.07,.08,'square',i*.045);tone(1046,.4,.08,'square',.55)},
+   cannon:()=>{tone(60,.8,.3,'sine',0,30);noise(.7,.25,0,80);noise(.4,.06,.2,2500)},
+   chaching:()=>{noise(.08,.12,0,4000);[2093,2637,3136].forEach((f,i)=>tone(f,.5,.08,'sine',.08+i*.07));tone(130,.15,.1,'square',0)},
+   glitch:()=>{for(let i=0;i<8;i++)tone(200+Math.random()*1800,.05,.08,'square',i*.05);noise(.2,.06,.4,1000)},
+   whoosh:()=>{noise(.45,.14,0,600);tone(900,.4,.04,'sine',0,200)},
+   harp:()=>{[1568,1319,1047,880,784,659,523].forEach((f,i)=>tone(f,.5,.06,'triangle',i*.05))},
+   whip:()=>{noise(.12,.2,.05,3000);tone(3000,.12,.06,'sine',0,500)},
+   boing:()=>{tone(180,.6,.18,'sine',0,520);tone(120,.4,.08,'triangle',.05,360)},
+   beep:()=>{[0,.18].forEach(o=>tone(1320,.12,.1,'square',o));tone(660,.3,.1,'square',.36)},
+   swoosh:()=>{noise(.6,.1,0,1500);tone(400,.5,.04,'sine',.1,120)},
+   bash:()=>{tone(90,.3,.25,'sine',0,50);noise(.25,.2,0,400);tone(700,.25,.05,'square',.02,300)},
+   poof:()=>{noise(.35,.15,0,900);tone(600,.3,.05,'sine',0,1400)},
+   scratch:()=>{tone(300,.12,.12,'sawtooth',0,900);tone(900,.12,.12,'sawtooth',.13,250);noise(.25,.08,0,1500)},
+   squeak:()=>{tone(1400,.08,.1,'sine',0,2200);tone(1800,.1,.1,'sine',.1,2600)},
+   thud:()=>{tone(80,.35,.3,'sine',0,40);noise(.12,.1,0,200)},
+   error:()=>{tone(220,.18,.12,'square',0);tone(175,.35,.12,'square',.2)},
+   bell:()=>{[880,1760,2640].forEach((f,i)=>tone(f,1.4,.08/(i+1),'sine',0));tone(880,1.2,.05,'sine',.5)},
+   buzzer:()=>{tone(110,.6,.14,'sawtooth',0);tone(116,.6,.12,'square',0)}
+  };
+  (S[name]||(()=>{}))();
+}
+window.previewFx=function(kind,name){if(!name||name==='default'){playSFX(kind==='db'?'legendary':'nope');return}cosSFX(name)};
+(function(){
+  const oSP=startPendingAction;startPendingAction=function(player,u,pc,cfg){try{if(cfg&&cfg.type==='deal_breaker')G.fxActor=player.id}catch(e){}return oSP.apply(this,arguments)};
+  const oHV=handleVetoResponse;handleVetoResponse=function(rid,play){try{if(play)G.fxActor=rid}catch(e){}return oHV.apply(this,arguments)};
+  const oPS=playSFX;playSFX=function(type){
+    if((type==='legendary'||type==='nope')&&G&&G.fxActor){const pl=getPlayer(G.fxActor),av=pl&&AVATARS.find(a=>a.id===pl.avatar),pr=av&&(type==='legendary'?av.db:av.jsn);if(pr&&pr!=='default'){cosSFX(pr);return}}
+    return oPS.apply(this,arguments)};
+  // coins after every finished game
+  const oXP=awardMatchXP;awardMatchXP=function(matchId,didWin,sets,moves,isBot,diff){
+    const r=oXP.apply(this,arguments);
+    try{const k='dam_coin_match';if(matchId&&localStorage.getItem(k)!==String(matchId)&&!(G&&G.isTutorial)){localStorage.setItem(k,String(matchId));
+      let c=isBot?(didWin?({easy:40,normal:70,hard:120}[diff||'normal']||70):({easy:10,normal:20,hard:30}[diff||'normal']||20)):(didWin?150:40);c+=(sets||0)*10;addCoins(c);window.__lastCoins={matchId,c}}}catch(e){}
+    return r};
+  const oOpen=openModal;openModal=function(title){const r=oOpen.apply(this,arguments);
+    try{if(String(title).includes('VICTORY')&&window.__lastCoins&&G&&window.__lastCoins.matchId===G.matchId){const b=$('modal-body');if(b&&!b.querySelector('.coin-win'))b.insertAdjacentHTML('afterbegin',`<div class="coin-win flex items-center justify-between p-3 mb-2 rounded-2xl bg-yellow-400/15 border border-yellow-400/60 font-display"><span class="text-yellow-200 font-bold">Coins earned</span><span class="coin text-xl text-yellow-300">+${window.__lastCoins.c}</span><span class="text-xs text-emerald-200">Balance <span class="coin">${getCoins()}</span></span></div>`)}}catch(e){}
+    return r};
+  // remember avatars on the leaderboard
+  const oRec=recordMatchLeaderboard;recordMatchLeaderboard=function(w,names){const r=oRec.apply(this,arguments);try{const lb=getLeaderboard();(G?G.players:[]).forEach(p=>{if(lb[p.name])lb[p.name].avatar=p.avatar});saveLeaderboard(lb)}catch(e){}return r};
+  // private rooms cost coins
+  const oCreate=window.createP2PRoom;window.createP2PRoom=async function(){
+    const priv=onlineBackend!=='cloud'||!roomIsPublic;
+    if(priv){const c=getCoins();if(c<PRIVATE_COST){openModal('🔒 Private room',`<div class="text-center space-y-2 text-sm text-emerald-50"><div class="text-4xl">🪙</div><p>Private rooms cost <span class="coin">${PRIVATE_COST}</span>. You have <span class="coin">${c}</span>.</p><p class="text-xs text-emerald-200/80">Win games against bots to earn more coins — or create a free Public room.</p></div>`,`<button onclick="closeModal()" class="w-full py-3 rounded-xl btn-gold font-bold text-sm">OK</button>`);return}
+      addCoins(-PRIVATE_COST);showToast(`🔒 Private room created (−${PRIVATE_COST} coins)`)}
+    return oCreate.apply(this,arguments)};
+  const fixBtn=()=>{const b=$('btn-create-p2p');if(b&&(onlineBackend!=='cloud'||!roomIsPublic)&&!b.textContent.includes('🪙'))b.textContent+=` · 🪙 ${PRIVATE_COST}`};
+  ['setRoomVisibility','setOnlineBackend'].forEach(n=>{const f=window[n];if(f)window[n]=function(){const r=f.apply(this,arguments);fixBtn();return r}});
+  // avatar picker: owned avatars only
+  window.openAvatarPickerModal=function(){
+    openModal('Choose Avatar',`<div class="grid grid-cols-3 gap-3 py-1">${ownedAvatars().map(av=>`<button onclick="selectAvatar('${av.id}', true)" class="p-2 rounded-2xl border-2 flex flex-col items-center gap-1.5 ${selectedAvatarId===av.id?'border-yellow-400 bg-yellow-400/20':'border-emerald-800 bg-slate-950/60'}"><div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white/40">${av.svg}</div><span class="text-[11px] font-bold text-white">${av.label}</span></button>`).join('')}</div>`,
+     `<button onclick="openShop()" class="w-full py-3 rounded-xl btn-gold font-display font-bold text-sm">🛒 GET MORE IN THE SHOP</button>`)};
+  const oSel=window.selectAvatar;window.selectAvatar=function(id){if(!getOwned().includes(id)){openShop();return}return oSel.apply(this,arguments)};
+})();
+window.openShop=function(){
+  const own=getOwned(),coins=getCoins();
+  const items=[...AVATARS].sort((a,b)=>(a.price||0)-(b.price||0)).map(a=>{const has=own.includes(a.id),eq=selectedAvatarId===a.id;
+    return `<div class="shop-item ${eq?'eq':''} ${has?'':'locked'}">${a.price&&!has&&a.price<=coins?'<span class="shop-tag">CAN BUY</span>':''}<div class="shop-av">${a.svg}</div><div class="shop-name">${a.label}</div>
+      <div class="shop-fx"><button onclick="previewFx('db','${a.db}')" title="Deal Breaker sound"><span>💥 ${a.dbN}</span><span>▶</span></button><button onclick="previewFx('jsn','${a.jsn}')" title="Just Say No sound"><span>🚫 ${a.jsnN}</span><span>▶</span></button></div>
+      ${eq?'<button class="shop-btn on" disabled>EQUIPPED</button>':has?`<button class="shop-btn eqb" onclick="shopEquip('${a.id}')">EQUIP</button>`:`<button class="shop-btn buy" ${a.price>coins?'disabled':''} onclick="shopBuy('${a.id}')"><span class="coin">${a.price.toLocaleString()}</span></button>`}</div>`}).join('');
+  openModal('🛒 Avatar Shop',`<div class="shop-top"><div><div class="text-[11px] text-emerald-200">Your coins</div><span class="coin" id="shop-coins">${coins.toLocaleString()}</span></div><div class="text-right text-[11px] text-emerald-100/80 max-w-[60%]">Every avatar has its own 💥 <b>Deal Breaker</b> and 🚫 <b>Just Say No</b> sound. Tap one to hear it.</div></div><div class="shop-grid">${items}</div><p class="text-[11px] text-emerald-200/70 text-center mt-3">Earn coins: win vs bots (40–120), online games (40–150), +10 per completed set, tutorial +100.</p>`,
+   `<button onclick="closeModal()" class="w-full py-3 rounded-xl btn-gold font-display font-bold text-sm">DONE</button>`);
+};
+window.shopBuy=function(id){const a=AVATARS.find(x=>x.id===id);if(!a)return;const c=getCoins();if(c<a.price){showToast('Not enough coins yet!');return}
+  setCoins(c-a.price);const o=getOwned();if(!o.includes(id))o.push(id);try{localStorage.setItem(OWN_KEY,JSON.stringify(o))}catch(e){}
+  selectedAvatarId=id;saveProfile();try{cosSFX('chaching')}catch(e){}showToast(`🎉 Unlocked ${a.label}!`);openShop()};
+window.shopEquip=function(id){selectedAvatarId=id;saveProfile();playSFX('card');openShop()};
+
+/* ---- Difficulty picker (Player vs AI) ---- */
+window.openDifficultyPicker=function(){
+  const opt=(d,cls,name,desc,bars,coins)=>`<button class="dp-opt ${cls}" onclick="closeModal();selectDifficulty('${d}');startAIGame()"><div class="dp-bars">${[1,2,3].map(i=>`<i class="${i<=bars?'on':''}" style="height:${6+i*5}px"></i>`).join('')}</div><div><b>${name}</b><small>${desc}</small></div><span class="dp-coin"><span class="coin">${coins}</span></span></button>`;
+  openModal('Choose difficulty',`<div class="space-y-2.5">${opt('easy','dp-easy','Easy','Relaxed bots — perfect for learning',1,40)}${opt('normal','dp-normal','Medium','Balanced bots that fight back',2,70)}${opt('hard','dp-hard','Hard','Ruthless bots that rarely miss',3,120)}</div><p class="text-[11px] text-emerald-200/70 text-center mt-3">Coins shown are for a win. ${selectedBotCount} bot${selectedBotCount>1?'s':''} selected.</p>`,'');
+};
+
+/* ---- In-game sound settings ---- */
+window.openSoundSettings=function(){
+  const row=(on,fn,t,d)=>`<div onclick="${fn}" class="p-3 rounded-2xl bg-slate-950/70 border border-emerald-800 flex items-center justify-between cursor-pointer"><div><div class="text-sm font-bold text-white">${t}</div><div class="text-[11px] text-emerald-200/75">${d}</div></div><div class="toggle-pill ${on?'on bg-emerald-500':'bg-slate-700'}"><div class="toggle-knob"></div></div></div>`;
+  const sl=(id,v,fn,t)=>`<div class="p-3 rounded-2xl bg-slate-950/70 border border-emerald-800"><div class="flex items-center justify-between mb-1.5"><div class="text-sm font-bold text-white">${t}</div><div id="${id}" class="text-xs font-extrabold text-yellow-300">${Math.round(v*100)}%</div></div><input type="range" min="0" max="100" value="${Math.round(v*100)}" oninput="${fn}(this.value)" style="width:100%;accent-color:#eab308;"></div>`;
+  openModal('⚙️ Sound & Play',`<div class="space-y-2.5">${row(settings.music,"toggleMusicSetting();openSoundSettings()",'🎵 Music','Menu theme & in-game groove')}${sl('music-vol-label',settings.musicVol??.25,'setMusicVolume','🎚️ Music volume')}${row(settings.sfx,"toggleSFXSetting();openSoundSettings()",'🔊 Sound effects','Cards, cash, Deal Breaker & Just Say No')}${sl('sfx-vol-label',settings.sfxVol??.5,'setSfxVolumeUI','🔉 Effects volume')}${row(settings.autoPay,"settings.autoPay=!settings.autoPay;saveSettings();openSoundSettings()",'💰 Auto-select payment','Pre-selects the best cards when you owe money')}</div>`,
+   `<button onclick="closeModal()" class="w-full py-3 rounded-xl btn-gold font-display font-bold text-sm">DONE</button>`);
+};
+window.setSfxVolumeUI=function(v){setSfxVolume(v);const l=$('sfx-vol-label');if(l)l.textContent=Math.round(v)+'%'};
+(function(){
+  // toggleMusicSetting/toggleSFXSetting reopen the full settings modal; keep players on the sound sheet when in-game
+  ['toggleMusicSetting','toggleSFXSetting'].forEach(n=>{const f=window[n];if(!f)return;window[n]=function(){const inGame=!!G&&!document.getElementById('game-screen').classList.contains('hidden');if(!inGame)return f.apply(this,arguments);
+    const oo=window.openSettingsModal;window.openSettingsModal=function(){};try{f.apply(this,arguments)}finally{window.openSettingsModal=oo}}});
+})();
+
+/* ---- Leaderboard & player profiles ---- */
+function lbAvatar(entry,name){const me=name===(savedPlayerName||'').trim();const id=me?selectedAvatarId:entry&&entry.avatar;const av=id&&AVATARS.find(a=>a.id===id);return av?av.svg:escapeHtml((name||'?').trim().charAt(0).toUpperCase())}
+function lbSorted(){return Object.entries(getLeaderboard()).map(([name,s])=>({name,...s})).sort((a,b)=>b.wins-a.wins||a.games-b.games)}
+window.openLeaderboardModal=function(){
+  const rows=lbSorted(),meName=(savedPlayerName||'Tycoon').trim(),me=rows.find(r=>r.name===meName)||{name:meName,wins:0,games:0,bestStreak:0},rank=rows.findIndex(r=>r.name===meName)+1,lv=getDeviceLevel();
+  const rate=x=>x.games?Math.round(x.wins/x.games*100):0;
+  const top=[rows[1],rows[0],rows[2]],cols=['linear-gradient(180deg,#e2e8f0,#94a3b8)','linear-gradient(180deg,#fef08a,#f59e0b)','linear-gradient(180deg,#fdba74,#b45309)'],hs=[70,96,58],md=['🥈','🥇','🥉'];
+  const pod=rows.length?`<div class="lb-pod">${top.map((r,i)=>r?`<div class="lb-pc ${i===1?'first':''}" onclick="openPlayerProfile('${encodeURIComponent(r.name)}')"><div>${md[i]}</div><div class="lb-av">${lbAvatar(r,r.name)}</div><div class="nm">${escapeHtml(r.name)}</div><div class="lb-step" style="height:${hs[i]}px;background:${cols[i]}"><b>${r.wins}</b><small>wins</small></div></div>`:'<div></div>').join('')}</div>`:'<p class="text-xs text-emerald-200/70 italic text-center py-6">No champions yet — finish a match to claim #1!</p>';
+  const list=rows.slice(3,10).map((r,i)=>`<div class="lb-row" onclick="openPlayerProfile('${encodeURIComponent(r.name)}')"><span class="rk">${i+4}</span><div class="lb-av">${lbAvatar(r,r.name)}</div><span class="nm">${escapeHtml(r.name)}</span><span class="w">${r.wins} W<small>${rate(r)}% · ${r.games} games</small></span></div>`).join('');
+  openModal('🏆 Leaderboard',`<div class="lb-me" onclick="openPlayerProfile('${encodeURIComponent(meName)}')"><div class="lb-av">${lbAvatar(me,meName)}</div><div class="flex-1 min-w-0"><div class="font-bold text-white text-base truncate">${escapeHtml(meName)} <span class="text-xs text-yellow-300">Lv.${lv.level}</span></div><div class="text-xs text-emerald-200">${rank?`Rank #${rank}`:'Unranked'} · <span class="coin">${getCoins()}</span></div></div><span class="text-yellow-300 text-lg">›</span></div>
+    <div class="lb-stats">${[['Wins',me.wins],['Played',me.games],['Win %',rate(me)+'%'],['Best streak',me.bestStreak||0]].map(([l,v])=>`<div class="lb-stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>${pod}<div class="space-y-1.5">${list}</div><p class="text-[10px] text-emerald-200/60 text-center mt-3">Tap any player to see their profile</p>`,
+   `<button onclick="closeModal()" class="w-full py-3 rounded-xl btn-gold font-display font-bold text-sm">CLOSE</button>`);
+};
+window.openPlayerProfile=function(enc){
+  const name=decodeURIComponent(enc),rows=lbSorted(),r=rows.find(x=>x.name===name)||{name,wins:0,games:0},rank=rows.findIndex(x=>x.name===name)+1,isMe=name===(savedPlayerName||'').trim();
+  const losses=Math.max(0,r.games-r.wins),rate=r.games?Math.round(r.wins/r.games*100):0,last=r.last?new Date(r.last).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';
+  const cells=[['Wins',r.wins],['Losses',losses],['Played',r.games],['Win rate',rate+'%'],['Current streak',r.streak||0],['Best streak',r.bestStreak||0]];
+  openModal('Player profile',`<div class="pf-hero"><div class="lb-av">${lbAvatar(r,name)}</div><h3>${escapeHtml(name)}</h3><span class="pf-rank">${rank?`Rank #${rank} of ${rows.length}`:'Unranked'}</span>${isMe?`<span class="text-xs text-emerald-200">Level ${getDeviceLevel().level} · <span class="coin">${getCoins()}</span></span>`:''}</div>
+    <div class="pf-bar"><div style="width:${rate}%"></div></div><div class="text-[10px] text-emerald-200/70 text-center mt-1">Win rate</div>
+    <div class="pf-grid">${cells.map(([l,v])=>`<div class="lb-stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div><p class="text-[11px] text-emerald-200/70 text-center mt-3">Last played: ${last}</p>`,
+   `<button onclick="openLeaderboardModal()" class="px-4 py-3 rounded-xl bg-slate-900 text-slate-200 font-bold text-xs border border-slate-700">‹ BACK</button><button onclick="closeModal()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">CLOSE</button>`);
+};
 function renderTable3D(){
   if(!G||!getPlayer(window.localPlayerId))return;
   const me=getPlayer(window.localPlayerId),top=G.discard[G.discard.length-1],mine=isMyTurn(),act=getActivePlayer();
