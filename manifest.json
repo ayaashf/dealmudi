@@ -10,14 +10,14 @@
   "theme_color": "#041f18",
   "icons": [
     {
-      "src": "https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg",
-      "sizes": "192x192",
+      "src": "https://i.ibb.co/bMzqjW9f/IMG-5826.jpg",
+      "sizes": "1254x1254",
       "type": "image/jpeg",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg",
-      "sizes": "512x512",
+      "src": "https://i.ibb.co/bMzqjW9f/IMG-5826.jpg",
+      "sizes": "1254x1254",
       "type": "image/jpeg",
       "purpose": "any maskable"
     }

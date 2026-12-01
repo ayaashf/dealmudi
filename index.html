@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Deal a Mudi — Luxury Tabletop Card Game</title>
-  <link rel="apple-touch-icon" href="https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg" />
-  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg" />
-  <meta property="og:image" content="https://i.ibb.co/hJ3WL6zf/logo-reduced.jpg" />
+  <title>Deal a Mudi — v1.0</title>
+  <link rel="apple-touch-icon" href="https://i.ibb.co/bMzqjW9f/IMG-5826.jpg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/bMzqjW9f/IMG-5826.jpg" />
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/bMzqjW9f/IMG-5826.jpg" />
+  <meta property="og:image" content="https://i.ibb.co/bMzqjW9f/IMG-5826.jpg" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Deal a Mudi" />
@@ -755,7 +755,310 @@
     }
 
 
-  </style>
+  
+/* ===== v4.0 ALPHA — TABLE UI ===== */
+#tabletop-main{padding:0!important}
+#tabletop-main>.luxury-arena{display:none!important}
+#t3d{position:absolute;inset:0;background:#06241a url(table.jpg) center/cover no-repeat;overflow:hidden;touch-action:manipulation}
+#t3d::before{content:'';position:absolute;inset:0;background:#02120e;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+#t3d.dz-on::before{opacity:0}
+.t3d-seat{position:absolute;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;cursor:pointer;max-width:48%;transition:opacity .2s}
+.t3d-plate{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:14px;background:linear-gradient(180deg,rgba(6,40,30,.95),rgba(2,18,14,.95));border:2px solid #facc15;box-shadow:0 8px 14px rgba(0,0,0,.6);transform:perspective(420px) rotateX(14deg)}
+.t3d-av{width:36px;height:36px;border-radius:50%;border:2px solid #facc15;overflow:hidden;flex-shrink:0;background:#0f172a}
+.t3d-nm{font-size:11px;font-weight:800;color:#fff;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t3d-sub{font-size:9px;font-weight:800;color:#fde68a}
+.t3d-cnt{min-width:24px;height:24px;border-radius:7px;background:#fff;color:#111;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #facc15}
+.t3d-fan{position:relative;height:34px;width:100px;margin-top:2px}
+.t3d-back{position:absolute;left:50%;bottom:0;width:22px;height:32px;border-radius:5px;background:linear-gradient(135deg,#065f46,#022c22);border:1.5px solid #facc15;box-shadow:0 2px 5px rgba(0,0,0,.6);transform-origin:50% 150%}
+.t3d-chips{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:3px;max-width:150px}
+.t3d-chip{font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px;border:1px solid rgba(255,255,255,.75)}
+.t3d-seat.turn .t3d-plate{box-shadow:0 0 0 2px #fde047,0 0 20px 5px rgba(250,204,21,.85)}
+#t3d-center{position:absolute;left:50%;top:50%;width:44%;height:36%;transform:translate(-50%,-50%);border-radius:50%;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.t3d-piles{display:flex;align-items:center;gap:14px}
+#t3d-center>*{flex-shrink:0}
+.t3d-deck{width:62px;height:90px;border-radius:9px;background:linear-gradient(135deg,#065f46,#022c22);border:2px solid #facc15;box-shadow:3px 3px 0 #b8860b,6px 6px 14px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fde047;font-size:7px;font-weight:900;text-align:center}
+.t3d-deck b{font-size:15px;color:#fff}
+.t3d-disc{width:62px;height:90px;overflow:hidden;align-items:flex-start!important;justify-content:flex-start!important;border-radius:9px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(250,204,21,.6);color:#fde68a;font-size:9px;font-weight:800;cursor:pointer}
+.t3d-turn{padding:2px 12px;border-radius:999px;background:linear-gradient(90deg,#d97706,#fde047,#d97706);color:#111;font-weight:900;font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t3d-panel{position:absolute;z-index:4;border-radius:14px;background:rgba(2,18,14,.82);border:2px solid rgba(250,204,21,.55);padding:4px 6px;display:flex;flex-direction:column;min-height:0;overflow:hidden;backdrop-filter:blur(4px)}
+.t3d-ptitle{font-size:9px;font-weight:900;color:#fde68a;display:flex;justify-content:space-between;gap:6px;flex-shrink:0}
+#t3d-props{left:2%;bottom:6px;width:66%;height:27%}
+#t3d-bank{right:2%;bottom:6px;width:28%;height:27%}
+#t3d-props-body{flex:1;overflow:auto;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+#t3d-bank-body{flex:1;overflow:auto;display:flex;align-items:center;gap:3px}
+.dz-lab{display:none;position:absolute;left:50%;top:-1px;transform:translateX(-50%);z-index:6;padding:3px 10px;border-radius:0 0 10px 10px;background:#fde047;color:#111;font-weight:900;font-size:11px;white-space:nowrap;gap:5px;align-items:center}
+.dz-ok .dz-lab{display:flex}
+#t3d-center .dz-lab{top:3%;bottom:auto;border-radius:999px}
+.dz-on .t3d-dz:not(.dz-ok){opacity:.75}
+.dz-ok{z-index:7!important;box-shadow:0 0 0 3px #fde047,0 0 26px 8px rgba(253,224,71,.65);animation:activePulse 1.2s ease-in-out infinite}
+.dz-ok.dz-hover{background:rgba(253,224,71,.28)}
+#t3d-tools{position:absolute;left:6px;top:6px;z-index:6;display:none;gap:4px}
+#t3d-tools button{padding:3px 8px;border-radius:9px;background:rgba(2,18,14,.85);border:1px solid rgba(250,204,21,.6);color:#fde68a;font-size:10px;font-weight:800}
+.hand-card{position:relative;touch-action:pan-x}
+.hand-card.selected{z-index:12}
+#my-hand-container{justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#my-hand-container>.hand-card:first-child{margin-left:auto}
+#my-hand-container>.hand-card:last-child{margin-right:auto}
+.t3d-q{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fde047;color:#111;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:5;border:1.5px solid #111}
+#t3d-tip{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:60;max-width:min(88vw,360px);padding:8px 12px;border-radius:12px;background:#fde047;color:#111;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#t3d-view{position:fixed;inset:0;z-index:45;background:rgba(2,12,10,.78);display:flex;align-items:center;justify-content:center;padding:10px}
+#t3d-view.hidden,#t3d-tip.hidden{display:none!important}
+#t3d-view .sheet{width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border-radius:22px;background:linear-gradient(180deg,#0b3d2e,#031a13);border:2px solid #facc15;padding:12px;box-shadow:0 20px 60px #000}
+.t3d-pips{display:flex;align-items:center;gap:6px}
+.t3d-pip{width:20px;height:20px;border-radius:50%;background:#334155;border:2px solid #64748b}
+.t3d-pip.on{background:radial-gradient(circle at 35% 30%,#fff7ae,#facc15 60%,#b45309);border-color:#fff;box-shadow:0 0 12px 3px rgba(253,224,71,.9)}
+.t3d-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%) rotate(-5deg) scale(1.08);filter:drop-shadow(0 12px 14px rgba(0,0,0,.7))}
+#card-helper-panel{bottom:calc(27% + 12px)!important;top:auto!important;right:2%!important;left:2%!important;width:auto!important}
+#chat-wrap{left:6px!important;bottom:calc(27% + 10px)!important}
+.t3d-spread{display:flex;flex-wrap:nowrap;gap:5px;justify-content:center;margin-top:5px;max-width:100%;min-height:24px}
+.t3d-stack{position:relative;flex-shrink:0}
+.t3d-sub{white-space:nowrap}
+.t3d-mc{position:absolute;left:0;border-radius:4px;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.7)}
+.t3d-stk-n{position:absolute;right:-4px;bottom:-5px;z-index:9;min-width:20px;padding:0 3px;border-radius:7px;font-size:9px;font-weight:900;text-align:center;border:1px solid #fff;box-shadow:0 1px 4px #000}
+.t3d-bk{position:relative;width:26px;height:36px;margin-left:4px;flex-shrink:0}
+.t3d-bk i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(135deg,#065f46,#022c22);border:1.5px solid #facc15;box-shadow:0 2px 4px #000}
+.t3d-bk b{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900}
+.t3d-none{font-size:9px;font-weight:700;color:rgba(255,255,255,.45);font-style:italic;padding:6px 0}
+
+#t3d.picking::before{opacity:.5!important}
+.t3d-seat.pick{z-index:8;animation:seatPick 1s ease-in-out infinite}
+.t3d-seat.pick .t3d-plate{box-shadow:0 0 0 3px #fde047,0 0 24px 8px rgba(253,224,71,.8)!important}
+.t3d-seat.pick::after{content:'TAP';position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:1px 8px;border-radius:999px;background:#fde047;color:#111;font-size:10px;font-weight:900}
+@keyframes seatPick{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+#t3d-target{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;background:linear-gradient(180deg,#fff3a3,#facc15);color:#111;font-weight:900;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.18);max-width:calc(100vw - 20px);white-space:nowrap}
+#t3d-target.hidden{display:none}
+#t3d-target button{padding:5px 12px;border-radius:999px;background:#111;color:#fde68a;font-size:11px;font-weight:900}
+.pay-who{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(225,29,72,.15);border:1px solid rgba(251,113,133,.5);font-size:12px;color:#fff}
+.btn-jsn{background:linear-gradient(180deg,#fb7185,#be123c);color:#fff;border:2px solid #fecdd3;box-shadow:0 5px 0 #7f1d1d,0 10px 18px rgba(0,0,0,.45);font-weight:900}
+.btn-jsn:active{transform:translateY(3px);box-shadow:0 2px 0 #7f1d1d}
+
+/* ===== v4 GAME 3D POLISH ===== */
+#game-screen{font-family:'Fredoka','Inter',sans-serif}
+#game-screen>header{background:linear-gradient(180deg,rgba(2,16,12,.96),rgba(2,16,12,.78))!important;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#game-screen>footer{background:linear-gradient(180deg,rgba(3,22,17,.9),rgba(1,10,8,.98))!important}
+#btn-end-turn{border-radius:18px!important;box-shadow:0 6px 0 #8a5a00,0 12px 22px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.75)!important;transition:transform .08s,box-shadow .08s,filter .2s}
+#btn-end-turn:active:not(:disabled){transform:translateY(5px)!important;box-shadow:0 1px 0 #8a5a00,0 4px 10px rgba(0,0,0,.5)!important}
+#btn-end-turn:not(:disabled){animation:endPulse 2.4s ease-in-out infinite}
+@keyframes endPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+#footer-tools button,#t3d-tools button{box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.t3d-panel{background:linear-gradient(180deg,rgba(4,30,23,.88),rgba(1,12,9,.9));border:2px solid rgba(250,204,21,.5);box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -10px 20px rgba(0,0,0,.35)}
+.t3d-spread{transform:perspective(520px) rotateX(26deg);transform-origin:50% 0}
+.t3d-mc{transition:transform .2s}
+.t3d-deck{box-shadow:1px 1px 0 #caa024,2px 2px 0 #7a5806,3px 3px 0 #caa024,4px 4px 0 #7a5806,5px 5px 0 #caa024,6px 6px 0 #7a5806,10px 12px 18px rgba(0,0,0,.65)!important;transform:perspective(500px) rotateX(16deg)}
+.t3d-disc{transform:perspective(500px) rotateX(16deg);border-radius:10px}
+.t3d-disc:has(.card-stock){transform:perspective(500px) rotateX(16deg) rotate(4deg)}
+.t3d-piles{gap:18px}
+.t3d-disc:has(.card-stock){border-color:transparent;box-shadow:0 10px 16px rgba(0,0,0,.6)}
+.t3d-hint{font-size:10px;font-weight:600;color:#fef3c7;text-shadow:0 1px 3px #000;background:rgba(0,0,0,.35);padding:1px 9px;border-radius:999px;white-space:nowrap}
+.hand-card{box-shadow:0 6px 0 rgba(0,0,0,.28),0 12px 18px rgba(0,0,0,.45)}
+.hand-card.selected{transform:translateY(-22px) scale(1.08) rotateX(6deg)!important}
+.t3d-plate{transition:box-shadow .3s}
+.just-in{animation:justIn .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes justIn{0%{transform:translateY(-40px) scale(1.5) rotate(-12deg);opacity:0;filter:brightness(2)}60%{opacity:1}100%{transform:none;opacity:1;filter:none}}
+.bump{animation:bump .5s ease}
+@keyframes bump{30%{transform:scale(1.35)}}
+#t3d-view .sheet{animation:popIn .22s cubic-bezier(.22,1,.36,1)}
+#t3d-props-body{align-items:flex-start;padding-top:6px;transform:perspective(700px) rotateX(8deg);transform-origin:50% 0}
+.my-stack{position:relative;flex-shrink:0;cursor:default}
+.my-stack.wild{cursor:pointer}
+.my-stack .t3d-stk-n{font-size:10px;right:-5px;bottom:auto;top:-6px}
+#modal-box{border-radius:26px!important;box-shadow:0 30px 70px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12)!important}
+#modal-box .btn-gold{box-shadow:0 5px 0 #8a5a00,0 10px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.7)}
+#modal-box .btn-gold:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #8a5a00}
+
+/* ===== v1.0 ===== */
+.dam-logo-wrap{display:inline-flex}
+.dam-logo{width:140px;height:auto;border-radius:22%;box-shadow:0 14px 0 rgba(0,0,0,.3),0 22px 30px rgba(0,0,0,.55);user-select:none}
+#splash-logo-slot .dam-logo{width:min(190px,48vw)}
+.m3d-logo .dam-logo{width:min(200px,50vw)}
+@media (min-width:1000px) and (min-height:600px){.m3d-logo .dam-logo{width:250px}}
+@media (orientation:landscape) and (max-height:520px){.m3d-logo .dam-logo{width:min(150px,22vw)}}
+@media (max-height:700px) and (orientation:portrait){.m3d-logo .dam-logo{width:min(160px,42vw)}}
+.t3d-row{display:flex;align-items:center;gap:6px}
+.t3d-seat .t3d-row{max-width:100%}.t3d-plate{min-width:0}.t3d-plate>div:nth-child(2){min-width:0}
+@media (max-width:480px){.t3d-seat .t3d-av{width:30px;height:30px}.t3d-nm{max-width:58px}.t3d-plate{gap:4px;padding:3px 6px 3px 3px}.t3d-cnt{width:22px;height:30px;font-size:12px}.t3d-bk2{width:30px;height:36px}.t3d-bk2 i{width:26px;height:18px}.t3d-sub{font-size:8.5px}.t3d-row{gap:3px}}
+.t3d-cnt{position:relative;width:26px;height:34px;min-width:0;border-radius:6px;background:linear-gradient(135deg,#065f46,#022c22);color:#fff;border:2px solid #facc15;font-size:13px;box-shadow:3px -3px 0 -1px #0b3d2e,3px -3px 0 1px #facc15}
+.t3d-bk2{position:relative;width:34px;height:40px;flex-shrink:0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55))}
+.t3d-bk2 i{position:absolute;left:0;top:6px;width:30px;height:20px;border-radius:4px;background:linear-gradient(135deg,#bbf7d0,#4ade80 60%,#15803d);border:1.5px solid #f0fdf4;display:flex;align-items:center;justify-content:center}
+.t3d-bk2 i::after{content:'M';font:900 11px/1 'Fredoka',sans-serif;color:#14532d;text-decoration:line-through double}
+.t3d-bk2 i:nth-child(2){transform:translate(2px,-4px) rotate(-6deg)}
+.t3d-bk2 i:nth-child(3){transform:translate(4px,-8px) rotate(5deg)}
+.t3d-bk2 b{position:absolute;right:-4px;bottom:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#facc15;color:#1c1002;font:800 11px/18px 'Fredoka',sans-serif;text-align:center;border:1.5px solid #1c1002}
+.t3d-bk2.empty i{opacity:.25;filter:grayscale(1)}
+.t3d-spread{flex-wrap:wrap!important;align-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:8px 6px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;row-gap:6px}
+.t3d-stack.full,.my-stack.full,.tv-stack.full{animation:fullGlow 1.8s ease-in-out infinite;border-radius:6px}
+@keyframes fullGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(253,224,71,.7))}50%{filter:drop-shadow(0 0 10px rgba(253,224,71,1)) drop-shadow(0 0 3px #fff7a8)}}
+.t3d-seat.nopick{opacity:.4}
+#t3d-sets{display:flex;gap:3px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.set-chip{padding:0 5px;border-radius:5px;font-size:8.5px;font-weight:900;border:1px solid #fff;box-shadow:0 0 6px rgba(253,224,71,.8)}
+.t3d-handcnt{position:absolute;left:8px;top:-2px;z-index:25;padding:2px 9px;border-radius:999px;background:rgba(2,18,14,.9);border:1.5px solid rgba(250,204,21,.7);color:#fde68a;font:700 11px 'Fredoka',sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+#t3d.picking-mine::before{opacity:.5!important}
+#t3d.picking-mine #t3d-props{z-index:8}
+.my-stack.pickable{cursor:pointer;animation:pickPulse 1s ease-in-out infinite;outline:3px solid #fde047;outline-offset:3px;border-radius:6px}
+.my-stack.unpick{opacity:.35}
+@keyframes pickPulse{50%{outline-color:#fff7a8;transform:translateY(-3px)}}
+#t3d-target-extra{background:#065f46!important;color:#fff!important}
+#t3d-target-extra.hidden{display:none}
+/* 3D table viewer */
+#t3d-view .sheet{max-width:620px;padding:12px}
+.tv-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tv-felt{position:relative;border-radius:22px;padding:10px 8px 18px;background:radial-gradient(ellipse at 50% 30%,#17734f,#0a3f2c 70%,#06281c);border:4px solid #7a4a12;box-shadow:inset 0 0 0 2px #facc15,inset 0 10px 30px rgba(0,0,0,.5),0 14px 26px rgba(0,0,0,.6);perspective:800px;overflow:hidden}
+.tv-plane{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;transform:rotateX(24deg);transform-origin:50% 0;min-height:90px;padding-top:10px}
+.tv-stack{position:relative;flex-shrink:0}
+.tv-card{position:absolute;left:0;border-radius:6px;box-shadow:0 6px 10px rgba(0,0,0,.55);transition:transform .15s}
+.tv-card.can{cursor:pointer;outline:3px solid #fde047;outline-offset:1px;animation:pickPulse 1.1s ease-in-out infinite}
+.tv-card.dim{filter:grayscale(.6) brightness(.6)}
+.tv-card.sel{outline:4px solid #22d3ee!important;animation:none;transform:translateY(-10px) scale(1.06);z-index:20}
+.tv-lab{position:absolute;right:-6px;top:-8px;z-index:30;padding:0 5px;border-radius:7px;font-size:10px;font-weight:900;border:1px solid #fff}
+.tv-empty{color:rgba(255,255,255,.6);font-style:italic;font-size:12px;padding:24px 0}
+.tv-sub{font-size:11px;font-weight:700;color:#fde68a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tv-fan{display:inline-flex}
+.tv-fan i{width:12px;height:17px;border-radius:2px;background:linear-gradient(135deg,#065f46,#022c22);border:1px solid #facc15;margin-left:-5px}
+.tv-fan i:first-child{margin-left:0}
+.tv-sec{font-size:11px;font-weight:800;color:#a7f3d0;margin:10px 2px 4px}
+.tv-bar{position:sticky;bottom:-12px;margin:10px -12px -12px;padding:10px 12px;background:linear-gradient(180deg,rgba(3,22,17,.9),#021510);border-top:1px solid rgba(250,204,21,.4);display:flex;align-items:center;gap:8px;border-radius:0 0 20px 20px}
+.tv-bar p{flex:1;font-size:12px;font-weight:600;color:#ecfdf5}
+.tv-bar button{padding:9px 16px;border-radius:14px;font-weight:800;font-size:13px}
+/* discard picker */
+.dp-card{position:relative;cursor:pointer;transition:transform .12s}
+.dp-card.sel{transform:translateY(-6px)}
+.dp-card.sel::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#fff;background:rgba(190,18,60,.55);border-radius:10px;border:3px solid #fb7185;text-shadow:0 2px 6px #000}
+/* tutorial */
+#tut-coach{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:95;width:min(92vw,430px);padding:12px 14px;border-radius:20px;background:linear-gradient(180deg,#fff7c2,#fde047);color:#1c1002;box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 -3px 0 rgba(0,0,0,.15);font-family:'Fredoka',sans-serif}
+#tut-coach.hidden{display:none}
+#tut-coach .tut-k{font-size:10px;font-weight:700;opacity:.7}
+#tut-coach .tut-t{font-size:16px;font-weight:700;line-height:1.15}
+#tut-coach .tut-x{font-size:13px;font-weight:500;line-height:1.3;margin-top:3px}
+#tut-coach .tut-b{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+#tut-coach .tut-b button{font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px}
+#tut-next{background:#1c1002;color:#fde68a}
+#tut-skip{background:transparent;color:#1c1002;text-decoration:underline;opacity:.7}
+@media (orientation:portrait){#tut-coach.mid{top:22%}}
+@media (orientation:landscape) and (max-height:520px){#tut-coach,#tut-coach.mid{left:8px;transform:none;width:min(40vw,360px);top:40px;padding:8px 12px}#tut-coach .tut-t{font-size:14px}#tut-coach .tut-x{font-size:12px}}
+.tut-hl{outline:4px solid #fde047!important;outline-offset:3px;animation:tutHl 1s ease-in-out infinite;position:relative;z-index:30}
+@keyframes tutHl{50%{outline-color:#fff;box-shadow:0 0 24px 8px rgba(253,224,71,.8)}}
+.m3d-tut{width:100%;padding:9px;border-radius:14px;font-weight:700;font-size:14px;color:#ecfdf5;background:linear-gradient(160deg,#1d6e52,#0a3527);border:2px solid rgba(250,204,21,.55);box-shadow:0 4px 0 #021510;display:flex;align-items:center;justify-content:center;gap:8px}
+.m3d-tut:active{transform:translateY(3px);box-shadow:0 1px 0 #021510}
+.m3d-tut em{font-style:normal;font-size:10px;padding:1px 7px;border-radius:999px;background:#f43f5e;color:#fff}
+@media (max-width:480px){#footer-tools button:first-child{display:none}#btn-end-turn{padding-left:16px!important;padding-right:16px!important}}
+@media (orientation:landscape) and (max-height:520px){
+  #game-screen{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  #game-screen>div.md\:hidden{display:none!important}
+  #game-screen>header{padding-top:2px;padding-bottom:2px}
+  #hand-section{margin-right:150px;padding:0!important}
+  #my-hand-container{min-height:0!important;padding:14px 8px 2px!important}
+  .hand-card{width:60px!important;height:88px!important}
+  #game-screen>footer{position:absolute;right:calc(6px + env(safe-area-inset-right));bottom:4px;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto}
+  #game-screen>footer>div{flex-direction:column;align-items:flex-end;gap:4px}
+  #footer-tools,#game-screen>footer .md\:block{display:none!important}
+  #btn-end-turn{padding:8px 16px!important}
+  .t3d-pip{width:16px;height:16px}
+  #t3d-tools{display:flex}
+  #t3d-center{top:68%;height:34%}
+  .t3d-deck,.t3d-disc{width:46px;height:68px}
+  .t3d-deck b{font-size:12px}
+  .t3d-disc>div{transform:scale(.48)!important}
+  #t3d-props{left:1%;bottom:4px;width:34%;height:44%}
+  #t3d-bank{right:1%;bottom:4px;width:21%;height:44%}
+  #card-helper-panel{top:auto!important;bottom:6px!important;left:38%!important;right:24%!important;width:auto!important}
+  #chat-wrap{left:6px!important;bottom:48%!important}
+}
+@media (orientation:landscape) and (max-height:380px){
+  .t3d-deck,.t3d-disc{width:40px;height:58px}
+  .t3d-disc>div{transform:scale(.41)!important}
+  .t3d-turn{font-size:9px;padding:1px 8px}
+  #t3d-center{top:70%;gap:2px}
+  .hand-card{width:52px!important;height:76px!important}
+  .t3d-av{width:28px;height:28px}
+  .t3d-plate{padding:2px 6px 2px 2px}
+  .t3d-hint{display:none}
+}
+
+/* ===== v4 MAIN MENU ===== */
+.m3d{position:relative;font-family:'Fredoka','Inter',sans-serif;background:#020c09;color:#ecfdf5}
+.m3d-bg{position:fixed;inset:0;z-index:0;overflow:hidden;perspective:900px;background:radial-gradient(ellipse at 50% 28%,#13704f 0%,#073a2b 40%,#020c09 100%)}
+.m3d-bg::before{content:'';position:absolute;inset:-6%;background:url(table.jpg) center/cover;opacity:.28;filter:blur(5px) saturate(1.3)}
+.m3d-rays{position:absolute;left:50%;top:26%;width:240vmax;height:240vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(253,224,71,.11) 0deg 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 42%);mask-image:radial-gradient(circle,#000 0%,transparent 42%);animation:m3dSpin 80s linear infinite}
+@keyframes m3dSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.m3d-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.m3d-fc{position:absolute;width:96px;height:140px;transform-style:preserve-3d;animation:m3dFloat var(--d,9s) ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 22px 18px rgba(0,0,0,.55))}
+.m3d-fc>div{pointer-events:none}
+@keyframes m3dFloat{0%,100%{transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(var(--s,1))}50%{transform:translateY(-22px) rotateX(calc(var(--rx) + 10deg)) rotateY(calc(var(--ry) - 18deg)) rotateZ(var(--rz)) scale(var(--s,1))}}
+.m3d-shell{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;gap:10px;max-width:1080px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.m3d-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m3d-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:linear-gradient(180deg,rgba(4,30,23,.92),rgba(1,12,9,.92));border:2px solid rgba(250,204,21,.55);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);min-width:0}
+.m3d-av{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid #facc15;flex-shrink:0;background:#0f172a;box-shadow:0 3px 0 #7c5300}
+.m3d-chip-txt{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.m3d-xp{max-width:100%}
+.m3d-chip-row{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;white-space:nowrap}
+#profile-name-display{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.m3d-lv{padding:0 6px;border-radius:6px;background:#facc15;color:#1c1002;font-size:10px;font-weight:700}
+.m3d-chip{position:relative}
+#profile-level-badge{position:absolute;left:3px;bottom:-5px;font-size:9px;padding:0 5px;border:1.5px solid #1c1002;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.m3d-chip .m3d-chip-row{min-width:0}
+.m3d-lv-red{background:#7f1d1d;color:#fde68a}
+.m3d-xp{width:110px;height:6px;border-radius:9px;background:#0b1f19;overflow:hidden;border:1px solid rgba(250,204,21,.3)}
+.m3d-xp>div{height:100%;background:linear-gradient(90deg,#34d399,#fde047);border-radius:9px;transition:width .4s}
+.m3d-xp-t{font-size:9px;color:rgba(167,243,208,.8);font-weight:600}
+.m3d-top-r{display:flex;align-items:center;gap:6px}
+.m3d-top-r #online-count-badge{height:36px;border-radius:999px!important;white-space:nowrap}
+@media (max-width:430px){.m3d-ib{width:36px;height:36px;font-size:15px}.m3d-xp{width:78px}#profile-name-display{max-width:84px}.m3d-top-r{gap:4px}.m3d-top-r #online-count-badge{padding:0 8px!important;height:32px}.m3d-chip{padding-right:8px}}
+.m3d-ib{position:relative;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:linear-gradient(180deg,#1b6a50,#0a3527);border:2px solid rgba(250,204,21,.6);box-shadow:0 4px 0 #021510,0 8px 14px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.18);transition:transform .1s}
+.m3d-ib:active{transform:translateY(3px);box-shadow:0 1px 0 #021510}
+.m3d-dot{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#f43f5e;border:2px solid #fff}
+.m3d-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.m3d-hero{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:440px}
+.m3d-logo{animation:m3dLogo 5s ease-in-out infinite;transform-style:preserve-3d}
+.m3d-logo svg{width:min(330px,82vw)!important;max-width:none!important;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35)) drop-shadow(0 24px 26px rgba(0,0,0,.6))}
+@keyframes m3dLogo{0%,100%{transform:perspective(700px) rotateX(8deg) translateY(0)}50%{transform:perspective(700px) rotateX(2deg) translateY(-8px)}}
+.m3d-tag{font-size:13px;font-weight:500;color:rgba(209,250,229,.95);text-align:center;text-shadow:0 2px 6px #000,0 0 12px #000;position:relative;z-index:2}
+.m3d-tag b{color:#fda4af}
+.m3d-panel{width:100%;max-width:440px;padding:12px;border-radius:26px;background:linear-gradient(180deg,rgba(8,54,41,.9),rgba(2,18,13,.94));border:2px solid rgba(250,204,21,.5);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:10px}
+.m3d-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tab-ai,#tab-online{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px 11px;border-radius:18px;background:linear-gradient(160deg,#11543f,#062a20);border:2px solid rgba(255,255,255,.08);box-shadow:0 6px 0 #021510,0 12px 18px rgba(0,0,0,.4);color:#a7f3d0;transition:transform .15s,box-shadow .15s,background .2s}
+#tab-ai b,#tab-online b{font-size:16px;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+#tab-ai small,#tab-online small{font-size:10px;font-weight:500;opacity:.8}
+.m3d-ti{position:absolute;right:8px;top:6px;font-size:26px;opacity:.85;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+#tab-ai[class*="bg-yellow-400/20"],#tab-online[class*="bg-yellow-400/20"]{background:linear-gradient(160deg,#fff27a,#facc15 55%,#d98b06);color:#3b2400;border-color:#fff7c2;box-shadow:0 6px 0 #8a5a00,0 14px 22px rgba(0,0,0,.45);transform:translateY(-2px)}
+#tab-ai[class*="bg-yellow-400/20"] b,#tab-online[class*="bg-yellow-400/20"] b{color:#2a1600}
+.m3d-cnt{padding:0 6px;border-radius:9px;background:#10b981;color:#022c22;font-size:10px}
+.m3d-ai{display:flex;flex-direction:column;gap:7px}
+.m3d-ai.hidden,#panel-online.hidden{display:none}
+.m3d-lab{font-size:11px;font-weight:600;color:#fde68a;padding-left:2px}
+.m3d-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bot-btn,.diff-btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 4px;border-radius:13px;font-size:13px;font-weight:600;color:#cbd5e1;background:rgba(2,16,12,.8);border:2px solid rgba(16,185,129,.35);box-shadow:0 3px 0 rgba(0,0,0,.45);transition:transform .1s,background .15s}
+.bot-btn:active,.diff-btn:active{transform:translateY(2px)}
+.bot-btn[class*="bg-yellow-400/20"],.diff-btn[class*="bg-yellow-400/20"]{background:rgba(250,204,21,.18);border-color:#facc15;color:#fef08a;box-shadow:0 3px 0 #7c5300,0 0 14px rgba(250,204,21,.35)}
+.m3d-play{position:relative;overflow:hidden;margin-top:4px;width:100%;padding:13px 10px 11px;border-radius:20px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#fff58c,#facc15 52%,#e39a05);color:#2a1600;border:2px solid #fffbd1;box-shadow:0 7px 0 #8a5a00,0 18px 28px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.8);transition:transform .1s,box-shadow .1s}
+.m3d-play span{font-size:24px;font-weight:700;letter-spacing:.06em;line-height:1}
+.m3d-play small{font-size:11px;font-weight:600;opacity:.75}
+.m3d-play::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:m3dShine 3.2s ease-in-out infinite}
+@keyframes m3dShine{0%,55%{left:-60%}100%{left:130%}}
+.m3d-play:active{transform:translateY(6px);box-shadow:0 1px 0 #8a5a00,0 6px 12px rgba(0,0,0,.5)}
+.m3d #panel-online .btn-gold,.m3d #panel-online .btn-emerald{box-shadow:0 5px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.5)}
+.m3d-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(167,243,208,.7);padding:0 4px}
+.m3d-foot div{display:flex;gap:14px}
+.m3d-foot button{font-weight:600;color:#fde68a}
+@media (min-width:760px) and (orientation:landscape){.m3d-main{flex-direction:row;gap:36px}.m3d-hero{max-width:460px}}
+@media (min-width:1000px) and (min-height:600px){.m3d-logo svg{width:440px!important}.m3d-tag{font-size:15px}.m3d-panel{max-width:470px}}
+@media (orientation:landscape) and (max-height:520px){
+  .m3d-shell{gap:4px}
+  .m3d-main{flex-direction:row;align-items:center;gap:18px}
+  .m3d-hero{max-width:44%}
+  .m3d-logo svg{width:min(260px,40vw)!important}
+  .m3d-tag{font-size:11px}
+  .m3d-panel{max-width:400px;padding:9px;gap:7px}
+  .m3d-play{padding:9px}.m3d-play span{font-size:19px}
+  .bot-btn,.diff-btn{padding:6px 4px}
+  #tab-ai,#tab-online{padding:7px 10px 8px}
+  .m3d-foot{display:none}
+  .m3d-lab{display:none}
+  #tab-ai small,#tab-online small{display:none}
+  .m3d-tut{padding:6px;font-size:12px}
+  .m3d-shell{padding-top:6px}
+}
+@media (max-height:700px) and (orientation:portrait){.m3d-logo svg{width:min(260px,72vw)!important}.m3d-hero{gap:2px}}
+</style>
 </head>
 <body class="w-full flex flex-col overflow-hidden deco-bg">
 
@@ -767,7 +1070,7 @@
         <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-500 splash-bar-fill"></div>
       </div>
       <div class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-yellow-200/90">Shuffling 106 Cards...</div>
-      <div class="text-[10px] font-bold text-emerald-300/75">Version 3.0</div>
+      <div class="text-[10px] font-bold text-emerald-300/75">Version 1.0</div>
     </div>
   </div>
 
@@ -775,15 +1078,19 @@
   <div id="app" class="z-10 w-full flex flex-col overflow-hidden">
 
     <!-- ==================== TITLE / LOBBY SCREEN ==================== -->
-    <div id="menu-screen" class="flex-1 min-h-0 flex flex-col items-center p-3 sm:p-5 overflow-y-auto">
-      <div class="w-full max-w-md my-auto shrink-0 bg-emerald-950/90 backdrop-blur-xl border-2 border-yellow-400/50 rounded-3xl p-4 sm:p-5 shadow-[0_24px_65px_rgba(0,0,0,0.82)] animate-pop relative space-y-3.5">
-
-        <!-- Clean Top Bar -->
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <button onclick="openLeaderboardModal()" class="px-2.5 py-1.5 rounded-xl bg-amber-950/75 hover:bg-amber-900/80 border border-yellow-400/40 text-[11px] font-bold text-yellow-200 flex items-center gap-1 transition">
-              <span>🏆</span><span>Top</span>
-            </button>
+    <div id="menu-screen" class="m3d flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+      <div class="m3d-bg" aria-hidden="true"><div class="m3d-rays"></div><div id="m3d-cards"></div><div class="m3d-vig"></div></div>
+      <div class="m3d-shell">
+        <header class="m3d-top">
+          <div class="m3d-chip">
+            <button onclick="openAvatarPickerModal()" id="profile-card-avatar" class="m3d-av" title="Change avatar"></button>
+            <div class="m3d-chip-txt">
+              <div class="m3d-chip-row"><span id="profile-name-display">Tycoon</span><span id="profile-level-badge" class="m3d-lv">Lv. 1</span><span id="title-timer-badge" class="hidden m3d-lv m3d-lv-red">⏱️ 15s</span></div>
+              <div class="m3d-xp"><div id="profile-xp-bar" style="width:0%"></div></div>
+              <span id="profile-xp-text" class="m3d-xp-t">0/250 XP</span>
+            </div>
+          </div>
+          <div class="m3d-top-r">
             <div id="online-count-badge" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 flex items-center gap-1.5" title="Players currently online">
               <span class="relative flex h-2 w-2">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -791,23 +1098,17 @@
               </span>
               <span id="online-count-text">1 Online</span>
             </div>
+            <button onclick="openLeaderboardModal()" class="m3d-ib" title="Leaderboard">🏆</button>
+            <button onclick="openWhatsNewModal()" class="m3d-ib" title="What's New">🔔<span id="whats-new-dot" class="hidden m3d-dot"></span></button>
+            <button onclick="openSettingsModal()" class="m3d-ib" title="Settings">⚙️</button>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="openWhatsNewModal()" class="relative px-2.5 py-1.5 rounded-xl bg-amber-950/75 hover:bg-amber-900 border border-yellow-400/45 text-xs font-bold text-yellow-200 transition" title="What's New">
-              🔔
-              <span id="whats-new-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"></span>
-            </button>
-            <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-yellow-400/40 text-xs font-bold text-yellow-200 transition" title="Settings &amp; Profile">
-              ⚙️
-            </button>
-          </div>
-        </div>
+        </header>
 
-        <!-- Bespoke SVG Logo -->
-        <div id="title-logo-slot" class="flex justify-center pt-0.5"></div>
-
-        <!-- Reconnect Banner (shown if disconnected from an ongoing online match within 2 mins) -->
-        <div id="reconnect-banner" class="hidden p-3 rounded-2xl bg-amber-500/15 border-2 border-yellow-400/80 space-y-2 animate-pop">
+        <main class="m3d-main">
+          <section class="m3d-hero">
+            <div id="title-logo-slot" class="m3d-logo"></div>
+            <p class="m3d-tag">Collect 3 full sets. Charge rent. Steal deals. <b>Just Say No!</b></p>
+            <div id="reconnect-banner" class="hidden p-3 rounded-2xl bg-amber-500/15 border-2 border-yellow-400/80 space-y-2 animate-pop">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-extrabold text-yellow-200">⚡ Ongoing Match Found!</span>
             <span id="reconnect-countdown" class="px-2 py-0.5 rounded-full bg-rose-950 text-yellow-200 border border-yellow-400/60 text-[10px] font-black">2:00</span>
@@ -819,58 +1120,33 @@
             <button onclick="dismissReconnectSession()" class="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700" title="Dismiss">✕</button>
           </div>
         </div>
+          </section>
 
-        <!-- Compact Profile Card (Tap Avatar or Settings to Customize) -->
-        <div class="p-3 rounded-2xl bg-slate-950/75 border border-yellow-400/35 flex items-center gap-3">
-          <button onclick="openAvatarPickerModal()" id="profile-card-avatar" class="w-11 h-11 rounded-full border-2 border-yellow-300 overflow-hidden shrink-0 bg-slate-900 hover:scale-105 transition" title="Tap to change avatar"></button>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span id="profile-name-display" class="text-sm font-extrabold text-white truncate">Tycoon</span>
-                <span id="profile-level-badge" class="px-1.5 py-0.5 rounded-md bg-yellow-400 text-slate-950 text-[10px] font-black shrink-0">Lv. 1</span>
-              </div>
-              <span id="title-timer-badge" class="hidden px-1.5 py-0.5 rounded-md bg-rose-950/90 border border-yellow-400/40 text-[9px] font-black text-yellow-200 shrink-0">⏱️ 15s</span>
+          <section class="m3d-panel">
+            <div class="m3d-tabs">
+              <button id="tab-ai" onclick="switchMenuTab('ai')" class="bg-yellow-400/20"><span class="m3d-ti">🃏</span><b>Play vs Bots</b><small>Quick match, offline</small></button>
+              <button id="tab-online" onclick="switchMenuTab('online')"><span class="m3d-ti">🌐</span><b>Online <span id="tab-public-count" class="hidden m3d-cnt">0</span></b><small>Rooms with friends</small></button>
             </div>
-            <div class="mt-1.5 flex items-center gap-2">
-              <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden border border-emerald-800/70">
-                <div id="profile-xp-bar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-amber-400 transition-all duration-300" style="width:0%"></div>
+
+            <div id="panel-ai" class="m3d-ai">
+              <div class="m3d-lab">Opponents</div>
+              <div class="m3d-seg">
+                <button onclick="selectBotCount(1)" data-bots="1" class="bot-btn">1 Bot</button>
+                <button onclick="selectBotCount(2)" data-bots="2" class="bot-btn bg-yellow-400/20">2 Bots</button>
+                <button onclick="selectBotCount(3)" data-bots="3" class="bot-btn">3 Bots</button>
               </div>
-              <span id="profile-xp-text" class="text-[9px] font-bold text-emerald-200/80 shrink-0">0/250 XP</span>
+              <div class="m3d-lab">Difficulty</div>
+              <div class="m3d-seg">
+                <button onclick="selectDifficulty('easy')" data-diff="easy" class="diff-btn">😊 Easy</button>
+                <button onclick="selectDifficulty('normal')" data-diff="normal" class="diff-btn">🙂 Normal</button>
+                <button onclick="selectDifficulty('hard')" data-diff="hard" class="diff-btn">😈 Hard</button>
+              </div>
+              <button id="btn-resume" onclick="resumeMatch()" class="hidden w-full py-2.5 rounded-xl font-extrabold text-xs btn-emerald">▶ RESUME LAST MATCH</button>
+              <button onclick="startAIGame()" class="m3d-play"><span>DEAL CARDS</span><small>Let's play!</small></button>
+              <button onclick="startTutorial()" class="m3d-tut">🎓 Play the Tutorial <em id="tut-new-badge">NEW? START HERE</em></button>
             </div>
-          </div>
-        </div>
 
-        <!-- Mode Tabs -->
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-emerald-700/60">
-          <button id="tab-ai" onclick="switchMenuTab('ai')" class="py-2 rounded-lg text-xs font-extrabold transition bg-yellow-400/20 text-yellow-200 border border-yellow-400/60">
-            Play vs AI
-          </button>
-          <button id="tab-online" onclick="switchMenuTab('online')" class="py-2 rounded-lg text-xs font-extrabold transition text-slate-400 hover:text-white border border-transparent flex items-center justify-center gap-1.5">
-            <span>Online</span>
-            <span id="tab-public-count" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[9px] font-black">0</span>
-          </button>
-        </div>
-
-        <!-- AI Mode Panel -->
-        <div id="panel-ai" class="space-y-3">
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="selectBotCount(1)" data-bots="1" class="bot-btn py-2 rounded-xl border border-emerald-700 bg-slate-950/70 text-xs font-bold text-slate-300">1 Bot</button>
-            <button onclick="selectBotCount(2)" data-bots="2" class="bot-btn py-2 rounded-xl border-2 border-yellow-400 bg-yellow-400/20 text-xs font-extrabold text-yellow-200">2 Bots</button>
-            <button onclick="selectBotCount(3)" data-bots="3" class="bot-btn py-2 rounded-xl border border-emerald-700 bg-slate-950/70 text-xs font-bold text-slate-300">3 Bots</button>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="selectDifficulty('easy')" data-diff="easy" class="diff-btn py-2 rounded-xl text-xs">😊 Easy</button>
-            <button onclick="selectDifficulty('normal')" data-diff="normal" class="diff-btn py-2 rounded-xl text-xs">🙂 Normal</button>
-            <button onclick="selectDifficulty('hard')" data-diff="hard" class="diff-btn py-2 rounded-xl text-xs">😈 Hard</button>
-          </div>
-          <button id="btn-resume" onclick="resumeMatch()" class="hidden w-full py-2.5 rounded-xl font-extrabold text-xs btn-emerald">▶ RESUME LAST MATCH</button>
-          <button onclick="startAIGame()" class="w-full py-3.5 rounded-2xl font-display font-bold text-base tracking-wide btn-gold">
-            DEAL CARDS — PLAY
-          </button>
-        </div>
-
-        <!-- Online Multiplayer Panel (Cloud Server Default + Optional P2P + Public Rooms) -->
-        <div id="panel-online" class="hidden space-y-2.5">
+            <div id="panel-online" class="hidden space-y-2.5">
           <div id="p2p-entry-controls" class="space-y-2.5">
             <!-- Connection Mode Switch: Cloud Server (Default) vs Direct P2P (Option) -->
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-emerald-800/80">
@@ -959,15 +1235,13 @@
             </div>
           </div>
         </div>
+          </section>
+        </main>
 
-        <!-- Minimalist Footer -->
-        <div class="pt-2.5 border-t border-emerald-800/75 flex items-center justify-between text-[11px] text-emerald-200/75">
-          <span>v3.0</span>
-          <div class="flex items-center gap-3">
-            <button onclick="openTutorial(0)" class="text-emerald-200 hover:text-white font-bold">🎓 Tutorial</button>
-            <button onclick="openRulesModal()" class="text-yellow-300 hover:text-yellow-200 font-bold">Rules</button>
-          </div>
-        </div>
+        <footer class="m3d-foot">
+          <span>v1.0</span>
+          <div><button onclick="startTutorial()">🎓 Tutorial</button><button onclick="openRulesModal()">📖 Rules</button></div>
+        </footer>
       </div>
     </div>
 
@@ -987,7 +1261,7 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="btn-game-admin" onclick="openAdminGameModal()" class="hidden px-2 py-1 rounded-lg bg-rose-900/90 hover:bg-rose-800 border border-rose-300/70 text-[11px] font-black text-white shadow" title="Admin Controls">🛡️</button>
           <button onclick="openLeaderboardModal()" class="px-2 py-1 rounded-lg bg-amber-950/80 hover:bg-amber-900 border border-yellow-400/40 text-[11px] font-bold text-yellow-200">🏆</button>
-          <button onclick="openSettingsModal()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-yellow-400/40 text-[11px] font-bold text-yellow-200" title="Settings">⚙️</button>
+          
           <button onclick="confirmExitGame()" class="px-2.5 py-1 rounded-lg bg-rose-700/85 hover:bg-rose-600 border border-rose-300/50 text-[11px] font-bold text-white">Exit</button>
         </div>
       </header>
@@ -1008,6 +1282,19 @@
 
       <!-- ==================== LUXURY CIRCULAR TABLETOP ARENA ==================== -->
       <main id="tabletop-main" class="flex-1 min-h-0 flex flex-col items-center justify-between p-1.5 sm:p-2.5 overflow-hidden relative">
+        <div id="t3d">
+          <div id="t3d-opps"></div>
+          <div id="t3d-center" class="t3d-dz" data-dz="action" onclick="t3dZone('action')"></div>
+          <div id="t3d-props" class="t3d-dz t3d-panel" data-dz="prop" onclick="t3dZone('prop')"><div class="t3d-ptitle"><span>YOUR PROPERTIES</span><span id="t3d-sets"></span></div><div id="t3d-props-body"></div><div class="dz-lab"></div></div>
+          <div id="t3d-bank" class="t3d-dz t3d-panel" data-dz="bank" onclick="t3dZone('bank')"><div class="t3d-ptitle"><span>YOUR BANK</span><b id="t3d-banktot"></b></div><div id="t3d-bank-body"></div><div class="dz-lab"></div></div>
+          <div id="chat-slot-me" class="pointer-events-none absolute left-10 bottom-24 z-40"></div>
+          <div id="t3d-tools"><button onclick="openRulesModal()">? Rules</button><button onclick="openLogModal()">Log</button></div>
+        </div>
+        <div id="t3d-view" class="hidden" onclick="if(event.target===this)t3dView(null)"></div>
+        <div id="t3d-tip" class="hidden"></div>
+        <div id="t3d-target" class="hidden"><span id="t3d-target-text"></span><button id="t3d-target-extra" class="hidden"></button><button onclick="t3dCancelTarget()">Cancel</button></div>
+        <div id="tut-coach" class="hidden"><div class="tut-k" id="tut-k"></div><div class="tut-t" id="tut-t"></div><div class="tut-x" id="tut-x"></div><div class="tut-b"><button id="tut-skip" onclick="tutSkip()">Skip tutorial</button><button id="tut-next" onclick="tutNext()">Next ›</button></div></div>
+
 
         <!-- Animated "YOUR TURN!" Banner -->
         <div id="your-turn-banner" class="hidden fixed top-20 sm:top-24 left-1/2 z-50 pointer-events-none px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 border-2 border-white shadow-[0_10px_35px_rgba(250,204,21,0.75)] font-deco font-black text-base sm:text-xl tracking-widest">
@@ -1055,7 +1342,7 @@
           <!-- 3. MY ZONE (VISIBLE PROPERTIES + MY VISIBLE BANK TRAY + MY CHAT BUBBLE ANCHOR) -->
           <section id="my-zone-container" class="shrink-0 flex-1 min-h-0 max-h-[45%] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-800/50 via-emerald-950/75 to-slate-950/85 border-2 border-yellow-400/55 p-2 flex flex-col gap-1.5 overflow-visible relative z-10">
             <!-- Chat Bubble Slot for Local Player -->
-            <div id="chat-slot-me" class="pointer-events-none absolute -top-9 left-10 z-40"></div>
+            <div id="chat-slot-me-old" class="pointer-events-none absolute -top-9 left-10 z-40"></div>
 
             <!-- My Zone Header -->
             <div class="flex items-center justify-between gap-2 shrink-0">
@@ -1106,7 +1393,7 @@
         </div>
 
         <!-- FLOATING IN-GAME CHAT BUTTON & DRAWER (Bottom-Left Corner) -->
-        <div class="absolute left-2.5 bottom-2 z-40 flex flex-col items-start gap-2">
+        <div id="chat-wrap" class="absolute left-2.5 bottom-2 z-40 flex flex-col items-start gap-2">
           <!-- Chat Drawer -->
           <div id="chat-drawer" class="hidden w-72 sm:w-80 bg-slate-950/95 backdrop-blur-xl border-2 border-yellow-400/60 rounded-2xl p-2.5 shadow-2xl animate-pop">
             <div class="flex items-center justify-between pb-1.5 mb-1.5 border-b border-emerald-800">
@@ -1159,7 +1446,7 @@
       <!-- ==================== BOTTOM CONTROL BAR (OVERSIZED END TURN) ==================== -->
       <footer class="bg-slate-950/95 border-t-2 border-yellow-400/50 px-2.5 sm:px-4 py-2 shrink-0 z-30 shadow-[0_-6px_20px_rgba(0,0,0,0.7)]">
         <div class="w-full max-w-5xl mx-auto flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
+          <div id="footer-tools" class="flex items-center gap-1.5">
             <button onclick="toggleOverviewZoom()" class="px-2.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-100 border border-emerald-600/60 text-xs font-bold flex items-center gap-1">
               <span id="zoom-icon">🔭</span>
               <span id="zoom-label" class="hidden sm:inline">Overview</span>
@@ -1173,6 +1460,7 @@
           </div>
 
           <!-- Oversized Easy-to-Tap END TURN Button -->
+          <div id="t3d-pips" class="t3d-pips"></div>
           <button id="btn-end-turn" onclick="handleEndTurnClick()" class="px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl font-display font-bold text-sm sm:text-base tracking-wide btn-gold shrink-0">
             END TURN ⏭
           </button>
@@ -1201,7 +1489,11 @@
     // =========================================================================
     // 1. BESPOKE SVG LOGO & AVATARS
     // =========================================================================
+    const DAM_LOGO_URL = 'https://i.ibb.co/bMzqjW9f/IMG-5826.jpg';
     function getDealAMudiLogoSVG(widthClass = 'w-64') {
+      return getDealAMudiLogoSVGOld(widthClass);
+    }
+    function getDealAMudiLogoSVGOld(widthClass = 'w-64') {
       return `
         <svg viewBox="0 0 360 112" class="${widthClass} h-auto drop-shadow-[0_6px_16px_rgba(0,0,0,0.75)]" aria-label="Deal a Mudi Logo">
           <defs>
@@ -1274,7 +1566,7 @@
     const LEADERBOARD_KEY = 'deal_a_mudi_leaderboard_v1';
     const FIREBASE_CFG_KEY = 'deal_a_mudi_firebase_cfg_v1';
 
-    let settings = { music: true, sfx: true, timer15s: false, autoPay: true, sfxVol: 0.5 };
+    let settings = { music: true, sfx: true, timer15s: false, autoPay: true, sfxVol: 0.5, musicVol: 0.7 };
     try {
       const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
       settings = { ...settings, ...saved };
@@ -1577,67 +1869,192 @@
       return audioCtx;
     }
 
-    // Cozy looping Rhodes/Marimba chord progression + gentle bass + sparkle
-    const CHORDS = [
-      [261.63, 329.63, 392.00, 493.88], // Cmaj7
-      [220.00, 261.63, 329.63, 392.00], // Am7
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [196.00, 246.94, 293.66, 349.23]  // G7
+    // ===== Upbeat party-card-game loop (C - Am - F - G, 124 BPM, ska stabs + bouncy lead) =====
+    let musicBus = null, noiseBuf = null, musicNext = 0;
+    const M_BPM = 124, M_STEP = 60 / M_BPM / 4;
+    const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+    const M_CHORDS = [[60, 64, 67], [57, 60, 64], [57, 60, 65], [55, 59, 62]];
+    const M_BASS = [36, 33, 29, 31];
+    const _ = null;
+    const M_LEAD_A = [
+      [72,_,76,_,79,_,76,77, 79,_,_,_,76,_,72,_],
+      [72,_,76,_,81,_,79,76, _,_,72,_,74,_,76,_],
+      [77,_,76,_,74,_,72,_, 74,_,77,_,81,_,79,_],
+      [79,_,_,77,_,76,_,74, 79,_,_,_,74,_,71,_]
     ];
-    const SPARKLE_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25];
+    const M_LEAD_B = [
+      [84,_,_,_,79,_,_,_, 76,_,79,_,84,_,_,_],
+      [81,_,_,_,76,_,_,_, 72,_,76,_,81,_,79,_],
+      [77,_,81,_,84,_,81,_, 77,_,76,_,74,_,72,_],
+      [74,_,76,_,77,_,79,_, 74,_,71,_,67,_,_,_]
+    ];
+    function ensureMusicBus(ctx) {
+      if (musicBus) return musicBus;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -18; comp.ratio.value = 4;
+      const master = ctx.createGain(); master.gain.value = musicLevel();
+      master.connect(comp); comp.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      musicBus = master;
+      return master;
+    }
+    function mVoice(ctx, t, freq, dur, vol, type, cutoff) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      f.type = 'lowpass'; f.frequency.value = cutoff || 3000;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); f.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.02);
+    }
+    function mKick(ctx, t) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 0.25);
+    }
+    function mNoise(ctx, t, dur, vol, hp) {
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(musicBus); src.start(t); src.stop(t + dur + 0.02);
+    }
+    function scheduleMusicStep(ctx, step, t) {
+      const bar = Math.floor(step / 16) % 8, s16 = step % 16, ci = bar % 4, ch = M_CHORDS[ci];
+      // drums
+      if (s16 === 0 || s16 === 8 || (s16 === 10 && bar % 2 === 1)) mKick(ctx, t);
+      if (s16 === 4 || s16 === 12) { mNoise(ctx, t, 0.16, 0.22, 1200); mVoice(ctx, t, 190, 0.08, 0.08, 'triangle', 1200); }
+      if (s16 % 2 === 0) mNoise(ctx, t, s16 === 14 && bar % 2 ? 0.18 : 0.04, s16 % 4 === 2 ? 0.09 : 0.05, 7000);
+      // bouncy bass
+      const bp = { 0: 0, 3: 12, 6: 0, 8: 0, 10: 7, 12: 12, 14: 7 };
+      if (bp[s16] !== undefined) mVoice(ctx, t, mf(M_BASS[ci] + bp[s16]), 0.16, 0.16, 'square', 520);
+      // offbeat ska chord stabs
+      if (s16 % 4 === 2) ch.forEach(n => mVoice(ctx, t, mf(n), 0.11, 0.035, 'square', 1800));
+      // lead (A section twice, then B)
+      const lead = (bar < 4 ? M_LEAD_A : M_LEAD_B)[ci][s16];
+      if (lead) { mVoice(ctx, t, mf(lead), 0.2, 0.055, 'square', 2600); mVoice(ctx, t, mf(lead + 12), 0.12, 0.012, 'triangle', 5000); }
+      // sparkle on bar start
+      if (s16 === 0 && bar % 4 === 0) [84, 88, 91].forEach((n, i) => mVoice(ctx, t + i * 0.05, mf(n), 0.3, 0.015, 'sine', 8000));
+    }
 
+    // ===== In-game groove: swing jazz lounge in F (electric piano, walking bass, brushes, vibraphone) =====
+    let musicTrack = 'menu';
+    function musicLevel() { return 0.85 * (settings.musicVol ?? 0.7); }
+    function currentMusicTrack() { const gs = document.getElementById('game-screen'); return gs && !gs.classList.contains('hidden') ? 'game' : 'menu'; }
+    const G_BPM = 118, G_STEP = 60 / G_BPM / 3;
+    const GC = { F6: [53, 57, 60, 62], D7: [54, 57, 60, 62], Gm7: [55, 58, 62, 65], C7: [52, 55, 58, 60], Am7: [55, 57, 60, 64], Bb6: [53, 58, 62, 67], Bdim: [53, 56, 59, 62] };
+    const GR = { F6: 41, D7: 38, Gm7: 43, C7: 36, Am7: 45, Bb6: 46, Bdim: 47 };
+    const G_BARS = [['F6','F6'],['D7','D7'],['Gm7','Gm7'],['C7','C7'],['Am7','D7'],['Gm7','C7'],['F6','D7'],['Gm7','C7'],
+                    ['F6','F6'],['F6','F6'],['Bb6','Bb6'],['Bdim','Bdim'],['F6','D7'],['Gm7','C7'],['F6','D7'],['Gm7','C7']];
+    const G_MEL = [
+      [_,72,74,72,69,_,65,_],[66,_,69,_,72,_,74,_],[74,_,70,_,67,_,65,67],[70,_,_,69,67,_,64,_],
+      [72,_,71,72,_,74,_,72],[70,_,69,_,67,_,64,_],[65,69,72,77,_,74,_,72],[70,_,67,_,64,_,_,_],
+      [_,_,_,_,_,_,_,_],[77,_,76,77,_,74,_,72],[74,_,_,_,70,_,74,77],[_,_,74,_,71,_,68,_],
+      [69,_,72,_,_,74,_,72],[70,_,74,_,72,_,70,_],[69,_,65,_,_,66,_,67],[_,_,_,_,_,_,_,_]];
+    function gEP(ctx, t, m, dur, vol) {
+      const f = mf(m), car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      car.type = 'sine'; mod.type = 'sine'; car.frequency.value = f; mod.frequency.value = f;
+      mg.gain.setValueAtTime(f * 1.6, t); mg.gain.exponentialRampToValueAtTime(f * 0.15, t + 0.35);
+      mod.connect(mg); mg.connect(car.frequency);
+      lp.type = 'lowpass'; lp.frequency.value = 2600;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      car.connect(lp); lp.connect(g); g.connect(musicBus);
+      car.start(t); mod.start(t); car.stop(t + dur + 0.05); mod.stop(t + dur + 0.05);
+    }
+    function gVibe(ctx, t, m, vol) {
+      const f = mf(m), car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain(), trem = ctx.createOscillator(), tg = ctx.createGain();
+      car.frequency.value = f; mod.frequency.value = f * 4;
+      mg.gain.setValueAtTime(f * 2.2, t); mg.gain.exponentialRampToValueAtTime(f * 0.01, t + 0.12);
+      mod.connect(mg); mg.connect(car.frequency);
+      trem.frequency.value = 5.2; tg.gain.value = vol * 0.25; trem.connect(tg); tg.connect(g.gain);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      car.connect(g); g.connect(musicBus);
+      [car, mod, trem].forEach(o => { o.start(t); o.stop(t + 1.15); });
+    }
+    function gBass(ctx, t, m) {
+      const f = mf(m), o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f;
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(1100, t); lp.frequency.exponentialRampToValueAtTime(380, t + 0.25);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(musicBus);
+      o.start(t); o2.start(t); o.stop(t + 0.5); o2.stop(t + 0.5);
+    }
+    function gRide(ctx, t, vol) {
+      const hp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type = 'highpass'; hp.frequency.value = 6500;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      hp.connect(g); g.connect(musicBus);
+      [263, 400, 421, 474, 587, 845].forEach(fr => { const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = fr * 2.4; o.connect(hp); o.start(t); o.stop(t + 0.46); });
+    }
+    function gBrush(ctx, t, vol, dur) {
+      const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noiseBuf; bp.type = 'bandpass'; bp.frequency.value = 2800; bp.Q.value = 0.6;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(musicBus); src.start(t); src.stop(t + dur + 0.02);
+    }
+    function scheduleGameStep(ctx, step, t) {
+      const bar = Math.floor(step / 12) % 16, s = step % 12, beat = Math.floor(s / 3), sub = s % 3;
+      const [cA, cB] = G_BARS[bar], ch = beat < 2 ? cA : cB, nextCh = G_BARS[(bar + 1) % 16][0];
+      // drums: ride "ding, ding-a ding-a", brushes on 2 & 4, feathered kick
+      if (sub === 0) gRide(ctx, t, beat % 2 ? 0.05 : 0.035);
+      if (sub === 2 && beat % 2 === 1) gRide(ctx, t, 0.03);
+      if (sub === 0 && beat % 2 === 1) gBrush(ctx, t, 0.08, 0.22);
+      if (sub === 0 && beat % 2 === 0) { gBrush(ctx, t, 0.03, 0.35); mKick(ctx, t); }
+      // walking bass
+      if (sub === 0) {
+        const r = GR[ch], nr = GR[nextCh];
+        let n = r;
+        if (cA === cB) n = [r, r + 4, r + 7, (nr > r ? nr - 1 : nr + 1)][beat];
+        else n = beat % 2 === 0 ? r : r + 7;
+        gBass(ctx, t, n);
+      }
+      // electric piano comping (Charleston)
+      if (s === 0) GC[cA].forEach((m, i) => gEP(ctx, t + i * 0.012, m + 12, 0.55, 0.05));
+      if (s === 5) GC[cA].forEach(m => gEP(ctx, t, m + 12, 0.22, 0.04));
+      if (s === 6 && cB !== cA) GC[cB].forEach((m, i) => gEP(ctx, t + i * 0.012, m + 12, 0.5, 0.05));
+      if (s === 11 && bar % 2) GC[cB].forEach(m => gEP(ctx, t, m + 12, 0.18, 0.035));
+      // vibraphone melody (swung eighths)
+      if (sub !== 1) { const k = beat * 2 + (sub === 2 ? 1 : 0), n = G_MEL[bar][k]; if (n) gVibe(ctx, t, n + 12, 0.075); }
+    }
     function playMusicTone(freq, duration, vol, type = 'sine', delay = 0) {
       const ctx = getAudioCtx();
       if (!ctx || !settings.music) return;
-      const now = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.05);
+      ensureMusicBus(ctx);
+      mVoice(ctx, ctx.currentTime + delay, freq, duration, vol, type, 6000);
     }
-
     function startBackgroundMusic() {
       if (!settings.music || musicInterval) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
-
-      const tick = () => {
-        if (!settings.music) return;
-        const chordIdx = Math.floor(musicStep / 4) % CHORDS.length;
-        const beat = musicStep % 4;
-        const chord = CHORDS[chordIdx];
-
-        if (beat === 0) {
-          // Warm Rhodes pad chord
-          chord.forEach((f, i) => playMusicTone(f, 1.85, 0.024, 'sine', i * 0.03));
-          // Soft bass root
-          playMusicTone(chord[0] / 2, 1.5, 0.032, 'triangle', 0);
+      ensureMusicBus(ctx);
+      musicBus.gain.cancelScheduledValues(ctx.currentTime);
+      musicBus.gain.setValueAtTime(0.0001, ctx.currentTime);
+      musicBus.gain.exponentialRampToValueAtTime(Math.max(0.0002, musicLevel()), ctx.currentTime + 1.2);
+      musicNext = ctx.currentTime + 0.08;
+      musicInterval = setInterval(() => {
+        if (!settings.music) { stopBackgroundMusic(); return; }
+        const want = currentMusicTrack();
+        if (want !== musicTrack) { musicTrack = want; musicStep = 0; musicNext = Math.max(musicNext, ctx.currentTime + 0.3); }
+        while (musicNext < ctx.currentTime + 0.15) {
+          if (musicTrack === 'game') {
+            scheduleGameStep(ctx, musicStep, musicNext);
+            musicNext += G_STEP;
+            musicStep = (musicStep + 1) % (12 * 16);
+          } else {
+            scheduleMusicStep(ctx, musicStep, musicNext);
+            musicNext += M_STEP;
+            musicStep = (musicStep + 1) % (16 * 8);
+          }
         }
-        // Gentle marimba sparkle arpeggio
-        if (beat === 1 || beat === 3) {
-          const note = SPARKLE_NOTES[musicStep % SPARKLE_NOTES.length];
-          playMusicTone(note, 0.55, 0.018, 'sine', 0);
-        } else if (beat === 2) {
-          playMusicTone(chord[2], 0.45, 0.014, 'triangle', 0);
-        }
-        musicStep++;
-      };
-
-      tick();
-      musicInterval = setInterval(tick, 540);
+      }, 30);
     }
 
     function stopBackgroundMusic() {
       if (musicInterval) {
         clearInterval(musicInterval);
         musicInterval = null;
+      }
+      if (musicBus && audioCtx) {
+        musicBus.gain.cancelScheduledValues(audioCtx.currentTime);
+        musicBus.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.05);
       }
     }
 
@@ -2142,6 +2559,16 @@
       if (G.history.length > 30) G.history.pop();
     }
 
+    // Pull the real building card back out of the discard/deck so no duplicate card is created
+    function reclaimBuildingCard(action) {
+      for (const pile of [G.discard, G.deck]) {
+        for (let i = pile.length - 1; i >= 0; i--) {
+          if (pile[i].action === action) return pile.splice(i, 1)[0];
+        }
+      }
+      return null;
+    }
+
     function sanitizeBuildings(player, color) {
       const grp = player.properties[color];
       if (!isSetComplete(player, color)) {
@@ -2152,7 +2579,7 @@
             player.properties[dest].hasHotel = true;
             addLog('🏨', `${player.name}'s Hotel moved to ${COLOR_META[dest].name}!`);
           } else {
-            player.bank.push({ uid: 'bh_' + Date.now() + Math.random(), type: 'action', action: 'hotel', name: 'HOTEL', value: 4, desc: 'Orphaned Hotel banked.' });
+            player.bank.push(reclaimBuildingCard('hotel') || { uid: 'bh_' + Date.now() + Math.random(), type: 'action', action: 'hotel', name: 'HOTEL', value: 4, desc: 'Orphaned Hotel banked.' });
           }
         }
         if (grp.hasHouse) {
@@ -2162,7 +2589,7 @@
             player.properties[dest].hasHouse = true;
             addLog('🏡', `${player.name}'s House moved to ${COLOR_META[dest].name}!`);
           } else {
-            player.bank.push({ uid: 'bhs_' + Date.now() + Math.random(), type: 'action', action: 'house', name: 'HOUSE', value: 3, desc: 'Orphaned House banked.' });
+            player.bank.push(reclaimBuildingCard('house') || { uid: 'bhs_' + Date.now() + Math.random(), type: 'action', action: 'house', name: 'HOUSE', value: 3, desc: 'Orphaned House banked.' });
           }
         }
       }
@@ -3433,6 +3860,15 @@
       }
       if (intent.kind === 'submit_payment') {
         submitPayment(playerId, intent.items);
+        return;
+      }
+      if (intent.kind === 'late_veto') {
+        const lt = getCurrentPendingTarget();
+        if (!lt || lt.status !== 'payment' || lt.playerId !== playerId) return;
+        if (!player.hand.some(c => c.action === 'just_say_no')) return;
+        lt.status = 'veto_check';
+        lt.awaitingResponseFrom = playerId;
+        handleVetoResponse(playerId, true);
         return;
       }
       if (intent.kind === 'cheat_give_card') {
@@ -5296,19 +5732,10 @@
           sendIntentToHost({ kind: 'end_turn' });
           return;
         }
-        const key = `discard_${G.turnNumber}_${me.hand.length}`;
+        const key = `discard_${G.turnNumber}`;
         if (activeModalKey !== key) {
           activeModalKey = key;
-          const excess = me.hand.length - 7;
-          openModal('Discard Excess Cards', `
-            <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-950/85 border border-yellow-400/40 mb-2 text-xs">
-              <span class="text-emerald-100">Tap <strong>${excess}</strong> card${excess > 1 ? 's' : ''} to discard (limit 7)</span>
-              <span id="discard-auto-cd" class="px-2 py-0.5 rounded-full bg-rose-950 text-yellow-200 border border-yellow-400/60 text-[10px] font-black shrink-0">Auto in 5s</span>
-            </div>
-            <div class="flex flex-wrap justify-center gap-2">
-              ${me.hand.map(c => renderVisualCardHTML(c, 'w-[86px] h-[124px]', 'cursor-pointer hover:scale-105', `onclick="discardFromHandUI('${c.uid}')"` )).join('')}
-            </div>`, '', true);
-          startDiscardAutoTimer();
+          openDiscardPicker();
         }
         return;
       } else {
@@ -6148,7 +6575,7 @@
       }, 120);
     };
 
-    const WHATS_NEW_VERSION = '3.0';
+    const WHATS_NEW_VERSION = '1.0';
     const WHATS_NEW_KEY = 'deal_a_mudi_seen_whats_new_v';
 
     function hasSeenWhatsNew() {
@@ -6166,41 +6593,15 @@
 
     window.openWhatsNewModal = function () {
       markWhatsNewSeen();
-      openModal('🔔 What\'s New in v3.0', `
+      openModal('🔔 What\'s New in v1.0', `
         <div class="space-y-2.5 text-xs text-emerald-50">
-          <div class="p-2.5 rounded-2xl bg-yellow-400/15 border border-yellow-400/45 text-center">
-            <span class="font-display font-bold text-sm text-yellow-300">Cinematic Victory &amp; Polish</span>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🏆 Victory Celebration &amp; Fanfare</div>
-            <p class="text-[11px] text-emerald-100/85">When a player wins, an animated Victory showcase displays their name and all 3 winning property sets with triumphant victory music before opening Play Again.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🃏 Real Card Preview on Discard Pile</div>
-            <p class="text-[11px] text-emerald-100/85">The center discard pile now displays the actual miniature card played (tap it anytime to inspect recent played cards).</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🔥 Centered Deal Breaker Animation</div>
-            <p class="text-[11px] text-emerald-100/85">Fixed the Deal Breaker banner alignment so it stays perfectly centered on every screen size.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🃏 5s Auto-Discard Safety Fix</div>
-            <p class="text-[11px] text-emerald-100/85">Fixed a bug where the excess-cards discard screen could stall, and added a 5-second auto-discard timer so turns keep moving smoothly.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">⏱️ 5-Minute Server Inactivity Timeout</div>
-            <p class="text-[11px] text-emerald-100/85">Abandoned online rooms now automatically time out and close after 5 minutes without moves so stale games disappear cleanly.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🔄 Instant Reconnect Prompt</div>
-            <p class="text-[11px] text-emerald-100/85">Reopening the app within 2 minutes of disconnecting now verifies your match is still active and prompts you right away to jump back in.</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1">
-            <div class="font-extrabold text-yellow-200">🏆 Real-Player Top 10 Leaderboard</div>
-            <p class="text-[11px] text-emerald-100/85">The leaderboard now showcases only the Top 10 real human players — no AI bots!</p>
-          </div>
-        </div>
-      `, `<button onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-gold font-display font-bold text-sm">AWESOME!</button>`);
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1"><div class="font-extrabold text-yellow-200">🎉 Welcome to Deal a Mudi 1.0</div><p class="text-[11px] text-emerald-100/85">The full release — a brand-new 3D table, menu and soundtrack.</p></div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1"><div class="font-extrabold text-yellow-200">🎓 Interactive tutorial</div><p class="text-[11px] text-emerald-100/85">Learn by playing a short guided game. Find it on the main menu any time.</p></div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1"><div class="font-extrabold text-yellow-200">👀 See every table</div><p class="text-[11px] text-emerald-100/85">Opponents’ properties, hand size and bank cards sit in front of them. Tap a seat for a 3D close-up.</p></div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1"><div class="font-extrabold text-yellow-200">🎯 Play on the table</div><p class="text-[11px] text-emerald-100/85">Rent, Debt Collector, Sly Deal, Forced Deal and Deal Breaker: tap the player on the table, then tap the cards you want.</p></div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1"><div class="font-extrabold text-yellow-200">🚫 Just Say No while paying</div><p class="text-[11px] text-emerald-100/85">Changed your mind? Block the charge right from the payment window.</p></div>
+          <div class="p-2.5 rounded-xl bg-slate-950/80 border border-emerald-800 space-y-1"><div class="font-extrabold text-yellow-200">🎵 Two soundtracks</div><p class="text-[11px] text-emerald-100/85">Upbeat menu theme and a jazzy in-game groove, each with a volume slider.</p></div>
+        </div>`, `<button onclick="closeModal()" class="w-full py-2.5 rounded-xl btn-gold font-display font-bold text-sm">AWESOME!</button>`);
     };
 
     window.submitFirstTimeName = function () {
@@ -6210,7 +6611,8 @@
       savedPlayerName = val;
       saveProfile();
       closeModal();
-      setTimeout(() => openWhatsNewModal(), 280);
+      markWhatsNewSeen();
+      setTimeout(() => (window.offerTutorial ? offerTutorial(true) : openWhatsNewModal()), 280);
     };
 
     window.openSettingsModal = function () {
@@ -6235,8 +6637,12 @@
             </div>
           </div>
           <div onclick="toggleMusicSetting()" class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-800 flex items-center justify-between cursor-pointer">
-            <div><div class="text-sm font-bold text-white">🎵 Background Music</div><div class="text-[11px] text-emerald-200/75">Cozy looping tabletop melody</div></div>
+            <div><div class="text-sm font-bold text-white">🎵 Background Music</div><div class="text-[11px] text-emerald-200/75">Menu theme &amp; in-game groove</div></div>
             <div class="toggle-pill ${settings.music ? 'on bg-emerald-500' : 'bg-slate-700'}"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-800">
+            <div class="flex items-center justify-between mb-1.5"><div class="text-sm font-bold text-white">🎚️ Music Volume</div><div id="music-vol-label" class="text-xs font-extrabold text-yellow-300">${Math.round((settings.musicVol ?? 0.7) * 100)}%</div></div>
+            <input type="range" min="0" max="100" value="${Math.round((settings.musicVol ?? 0.7) * 100)}" oninput="setMusicVolume(this.value)" style="width:100%;accent-color:#eab308;">
           </div>
           <div onclick="toggleSFXSetting()" class="p-3 rounded-2xl bg-slate-950/80 border border-emerald-800 flex items-center justify-between cursor-pointer">
             <div><div class="text-sm font-bold text-white">🔊 Sound Effects (SFX)</div><div class="text-[11px] text-emerald-200/75">Card flips, cash chimes &amp; NOPE!</div></div>
@@ -6256,14 +6662,8 @@
           </div>
           <button onclick="openAboutModal()" class="w-full p-3 rounded-2xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-yellow-400/40 text-left flex items-center justify-between">
             <span class="text-sm font-bold text-yellow-200">❤️ About Deal a Mudi</span>
-            <span class="text-xs text-emerald-200">v3.0 →</span>
+            <span class="text-xs text-emerald-200">v1.0 →</span>
           </button>
-          <details class="p-3 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs">
-            <summary class="font-bold text-slate-300 cursor-pointer">☁️ Optional Firebase Cloud Config</summary>
-            <p class="text-[11px] text-slate-400 mt-2 mb-2">Direct P2P multiplayer already works out of the box with zero setup. If you want to store a custom Firebase JSON config for future extensions, paste it here:</p>
-            <textarea id="firebase-cfg-input" rows="3" placeholder='{"apiKey":"..."}' class="w-full p-2 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-mono text-emerald-200">${escapeHtml(localStorage.getItem(FIREBASE_CFG_KEY) || '')}</textarea>
-            <button onclick="saveCustomFirebaseConfig()" class="mt-2 px-3 py-1.5 rounded-lg btn-emerald text-[11px] font-bold">Save Config</button>
-          </details>
           ${isAdminLoggedIn() ? `
             <div class="p-3 rounded-2xl bg-rose-950/60 border border-rose-400/50 space-y-2">
               <div class="flex items-center justify-between">
@@ -6638,6 +7038,12 @@
       openSettingsModal();
     };
 
+    window.setMusicVolume = function (v) {
+      settings.musicVol = Math.max(0, Math.min(1, Number(v) / 100));
+      saveSettings();
+      const l = document.getElementById('music-vol-label'); if (l) l.textContent = Math.round(settings.musicVol * 100) + '%';
+      if (musicBus && audioCtx && musicInterval) { musicBus.gain.cancelScheduledValues(audioCtx.currentTime); musicBus.gain.setTargetAtTime(Math.max(0.0001, musicLevel()), audioCtx.currentTime, 0.05); }
+    };
     window.setSfxVolume = function (v) {
       settings.sfxVol = Math.max(0, Math.min(1, Number(v) / 100));
       saveSettings();
@@ -7066,5 +7472,424 @@
       });
     }
   </script>
+
+<script>
+/* ===== v4.0 ALPHA — TABLE UI LAYER (rendering/input only; game engine untouched) ===== */
+let t3dViewId=null,t3dTipT=null;
+const $=id=>document.getElementById(id);
+const SEATS={1:[[50,13]],2:[[25,17],[75,17]],3:[[14,36],[50,12],[86,36]],4:[[12,42],[33,13],[67,13],[88,42]],5:[[10,46],[25,16],[50,9],[75,16],[90,46]]};
+function chipsHTML(p){return ALL_COLORS.filter(c=>p.properties[c].cards.length).map(c=>{const m=COLOR_META[c],n=p.properties[c].cards.length,full=n>=m.size;return `<span class="t3d-chip" style="background:${m.hex};color:${m.text}">${full?'★':''}${n}/${m.size}</span>`}).join('')}
+function miniCard(c,sc){return `<div style="width:${Math.round(96*sc)}px;height:${Math.round(140*sc)}px;overflow:hidden"><div style="width:96px;height:140px;transform:scale(${sc});transform-origin:top left;pointer-events:none">${renderVisualCardHTMLBase(c,'w-[96px] h-[140px]','')}</div></div>`}
+function bankStackHTML(p){const n=p.bank.length;return `<div class="t3d-bk2 ${n?'':'empty'}" title="${n} card${n===1?'':'s'} in bank"><i></i><i></i><i></i><b>${n}</b></div>`}
+function spreadHTML(p){
+  const list=ALL_COLORS.flatMap(c=>p.properties[c].cards.length?splitColorSets(p,c).map(o=>({c,o})):[]).sort((a,b)=>b.o.complete-a.o.complete),k=Math.max(1,list.length),perRow=Math.min(k,5);
+  const sc=Math.max(.24,Math.min(t3dSpread.sc,(t3dSpread.seatW-(perRow-1)*6-14)/perRow/96)),step=t3dSpread.step,H=Math.round(140*sc);
+  const stacks=list.map(({c,o})=>{
+    const m=COLOR_META[c],n=o.cards.length,h=H+(n-1)*step;
+    return `<div class="t3d-stack${o.complete?' full':''}" style="height:${h}px;width:${Math.round(96*sc)}px">${o.cards.map((cd,i)=>`<div class="t3d-mc${seenCls(cd.uid)}" style="top:${i*step}px">${miniCard(cd,sc)}</div>`).join('')}<span class="t3d-stk-n" style="background:${m.hex};color:${m.text}">${o.complete?'★':''}${n}/${m.size}${o.hasHouse?'🏡':''}${o.hasHotel?'🏨':''}</span></div>`}).join('');
+  return `<div class="t3d-spread" style="max-height:${Math.max(48,t3dSpread.maxH|0)}px">${stacks||'<span class="t3d-none">no properties yet</span>'}</div>`;
+}
+let t3dSpread={sc:.4,step:12,maxH:200,seatW:150};
+renderOpponentsZones=function(){
+  const opps=G.players.filter(p=>p.id!==window.localPlayerId),act=getActivePlayer()?.id,n=opps.length;
+  try{const T=$('t3d'),th=T.clientHeight,land=matchMedia('(orientation:landscape) and (max-height:520px)').matches;
+    const panelTop=th-$('t3d-props').offsetHeight-6,seatTop=th*(n>3?.24:.02),plateH=land?44:50;
+    const step=land?(th<240?7:9):12,avail=panelTop-seatTop-plateH-10;
+    const maxN=Math.max(1,...opps.flatMap(o=>ALL_COLORS.flatMap(c=>o.properties[c].cards.length?splitColorSets(o,c).map(x=>x.cards.length):[])));
+    t3dSpread={sc:Math.max(.24,Math.min(.4,(avail-(Math.min(maxN,4)-1)*step-10)/140)),step,maxH:avail,seatW:T.clientWidth*(Math.floor(92/n)+(n>3?10:0))/100};}catch(e){}
+  const tg=t3dTarget&&t3dTarget.mode!=='mine'?t3dTarget:null;
+  $('t3d-opps').innerHTML=opps.map((o,i)=>{
+    const x=(i+.5)/n*100,y=n>3?(i%2?24:2):2,ok=tg&&(!tg.valid||tg.valid(o.id));
+    return `<div class="t3d-seat ${o.id===act?'turn':''} ${ok?'pick':''} ${tg&&!ok?'nopick':''}" style="left:${x}%;top:${y}%;width:${Math.floor(92/n)+(n>3?10:0)}%" onclick="t3dSeat('${o.id}')">
+      <div id="chat-slot-${o.id}" class="pointer-events-none absolute -top-6 left-2 z-40"></div>
+      <div class="t3d-row"><div class="t3d-plate"><div class="t3d-av">${getAvatarSvg(o.avatar)}</div><div><div class="t3d-nm">${escapeHtml(o.name)}</div><div class="t3d-sub">★ ${getCompletedColors(o).length}/3 sets</div></div><div class="t3d-cnt" title="${o.hand.length} cards in hand">${o.hand.length}</div></div>${bankStackHTML(o)}</div>
+      ${spreadHTML(o)}</div>`}).join('');
+};
+/* ---- 3D table viewer (look at a player, or pick cards for Sly Deal / Forced Deal / Deal Breaker) ---- */
+let t3dSteal=null;
+window.t3dView=function(id){t3dViewId=id;renderT3dView()};
+function tvTable(p,side,pickFn,selFn){
+  const land=matchMedia('(orientation:landscape) and (max-height:520px)').matches,sc=land?.46:.56,step=land?16:20,W=Math.round(96*sc),H=Math.round(140*sc);
+  const list=ALL_COLORS.flatMap(c=>p.properties[c].cards.length?splitColorSets(p,c).map(o=>({c,o})):[]).sort((a,b)=>b.o.complete-a.o.complete);
+  if(!list.length)return `<div class="tv-felt"><div class="tv-plane"><div class="tv-empty">No properties on the table yet</div></div></div>`;
+  return `<div class="tv-felt"><div class="tv-plane">${list.map(({c,o})=>{const m=COLOR_META[c],rent=o.isOverflow?m.rent[Math.min(o.cards.length,m.size)-1]:calculateRent(p,c);
+    return `<div class="tv-stack${o.complete?' full':''}" style="width:${W}px;height:${H+(o.cards.length-1)*step}px">${o.cards.map((cd,i)=>{const can=pickFn?pickFn(c,o,cd):false,sel=selFn?selFn(c,o,cd):false;
+      return `<div class="tv-card${can?' can':''}${pickFn&&!can?' dim':''}${sel?' sel':''}" style="top:${i*step}px" ${can?`onclick="event.stopPropagation();t3dStealPick('${side}','${c}','${cd.uid}')"`:''}>${miniCard(cd,sc)}</div>`}).join('')}<span class="tv-lab" style="background:${m.hex};color:${m.text}">${o.complete?'★ ':''}${o.cards.length}/${m.size} · ${rent}M${o.hasHouse?' 🏡':''}${o.hasHotel?' 🏨':''}</span></div>`}).join('')}</div></div>`;
+}
+function tvHead(p,close){
+  const fan=Array.from({length:Math.min(p.hand.length,10)},()=>'<i></i>').join('');
+  return `<div class="tv-head"><div class="t3d-av">${getAvatarSvg(p.avatar)}</div><div class="flex-1 min-w-0"><div class="font-extrabold text-white truncate">${escapeHtml(p.name)}${p.id===window.localPlayerId?' (you)':''}</div><div class="tv-sub"><span>★ ${getCompletedColors(p).length}/3 sets</span><span class="tv-fan">${fan}</span><span>${p.hand.length} in hand</span>${p.id===window.localPlayerId?`<span>💰 ${getBankTotal(p)}M</span>`:`<span>${bankStackHTML(p)}</span><span>${p.bank.length} in bank</span>`}</div></div>${close?`<button onclick="${close}" class="w-8 h-8 rounded-full bg-slate-900 text-yellow-200 font-bold border border-yellow-400/50">✕</button>`:''}</div>`;
+}
+function renderT3dView(){
+  const el=$('t3d-view');
+  if(t3dSteal){
+    if(!G||G.phase!=='playing'||!isMyTurn()||G.pendingAction){t3dSteal=null;el.classList.add('hidden');return}
+    return renderStealView();
+  }
+  const p=t3dViewId&&getPlayer(t3dViewId);
+  if(!p||!G||G.phase!=='playing'){el.classList.add('hidden');t3dViewId=null;return}
+  el.innerHTML=`<div class="sheet">${tvHead(p,'t3dView(null)')}${tvTable(p,'view',null,null)}<div class="text-[10px] text-emerald-200/70 mt-2 text-center">Glowing sets are complete — only a Deal Breaker can take them.</div></div>`;
+  el.classList.remove('hidden');
+}
+const STEAL_TXT={sly:['🕵️ Sly Deal','Tap the card you want to steal','Steal it!'],forced:['🤝 Forced Deal','Tap one of their cards and one of yours','Swap!'],breaker:['🔥 Deal Breaker','Tap a glowing complete set to take it','Take the set!']};
+function stealLists(){const me=getPlayer(window.localPlayerId),opp=getPlayer(t3dSteal.oppId);return {me,opp,
+  oppOk:(c,o,cd)=>t3dSteal.kind==='breaker'?o.complete:getStealableCards(opp,c).some(x=>x.uid===cd.uid),
+  meOk:(c,o,cd)=>getStealableCards(me,c).some(x=>x.uid===cd.uid)}}
+function renderStealView(){
+  const el=$('t3d-view'),{me,opp,oppOk,meOk}=stealLists(),[title,how,btn]=STEAL_TXT[t3dSteal.kind],st=t3dSteal;
+  const oppSel=(c,o,cd)=>st.opp&&(st.kind==='breaker'?st.opp.color===c&&o.complete:st.opp.uid===cd.uid);
+  const meSel=(c,o,cd)=>st.my&&st.my.uid===cd.uid;
+  const nm=(pl,col,uid)=>{const cd=pl.properties[col].cards.find(x=>x.uid===uid);return cd?escapeHtml(cd.name):''};
+  let msg=how,ready=false;
+  if(st.kind==='sly'&&st.opp){msg=`Steal <b>${nm(opp,st.opp.color,st.opp.uid)}</b> from ${escapeHtml(opp.name)}?`;ready=true}
+  if(st.kind==='breaker'&&st.opp){msg=`Take ${escapeHtml(opp.name)}'s full <b>${COLOR_META[st.opp.color].name}</b> set?`;ready=true}
+  if(st.kind==='forced'){if(st.opp&&st.my){msg=`Swap your <b>${nm(me,st.my.color,st.my.uid)}</b> for their <b>${nm(opp,st.opp.color,st.opp.uid)}</b>?`;ready=true}else if(st.opp)msg='Now tap one of <b>your</b> cards to give away';else if(st.my)msg='Now tap one of <b>their</b> cards';}
+  const back=st.multi?`<button onclick="t3dStealBack()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-yellow-200 text-xs font-bold border border-yellow-400/40">← Players</button>`:'';
+  el.innerHTML=`<div class="sheet"><div class="flex items-center justify-between mb-2"><div class="font-display font-bold text-yellow-300 text-lg">${title}</div><div class="flex gap-1.5">${back}<button onclick="t3dStealCancel()" class="w-8 h-8 rounded-full bg-slate-900 text-yellow-200 font-bold border border-yellow-400/50">✕</button></div></div>
+    ${tvHead(opp,'')}${tvTable(opp,'opp',oppOk,oppSel)}
+    ${st.kind==='forced'?`<div class="tv-sec">Your table — pick one to give</div>${tvTable(me,'me',meOk,meSel)}`:''}
+    <div class="tv-bar"><p>${msg}</p><button ${ready?'':'disabled'} onclick="t3dStealConfirm()" class="btn-gold ${ready?'':'opacity-40'}">${btn}</button></div></div>`;
+  el.classList.remove('hidden');
+}
+window.t3dStealPick=function(side,color,uid){
+  if(!t3dSteal)return;playSFX('card');
+  if(side==='opp')t3dSteal.opp={color,uid};else if(side==='me')t3dSteal.my={color,uid};
+  renderStealView();
+};
+window.t3dStealCancel=function(){t3dSteal=null;$('t3d-view').classList.add('hidden');};
+window.t3dStealBack=function(){const s=t3dSteal;t3dSteal=null;$('t3d-view').classList.add('hidden');startSteal(s.kind,s.uid)};
+window.t3dStealConfirm=function(){
+  const s=t3dSteal;if(!s||!s.opp)return;t3dSteal=null;$('t3d-view').classList.add('hidden');
+  if(s.kind==='sly')return confirmSlyDealUI(s.uid,s.oppId,s.opp.color,s.opp.uid);
+  if(s.kind==='breaker')return confirmDealBreakerUI(s.uid,s.oppId,s.opp.color);
+  if(s.kind==='forced'&&s.my){forcedDealMyPick={color:s.my.color,uid:s.my.uid};forcedDealOppPick={oppId:s.oppId,color:s.opp.color,uid:s.opp.uid};return confirmForcedDealUI(s.uid)}
+};
+function startSteal(kind,uid){
+  const me=getPlayer(window.localPlayerId),opps=G.players.filter(p=>p.id!==me.id);
+  const has=o=>kind==='breaker'?getCompletedColors(o).length>0:ALL_COLORS.some(c=>getStealableCards(o,c).length>0);
+  const valid=opps.filter(has);
+  if(kind==='forced'&&!ALL_COLORS.some(c=>getStealableCards(me,c).length)){showToast('You need a property that is not in a complete set to swap!');return}
+  if(!valid.length){showToast(kind==='breaker'?'No opponent has a complete set to steal!':'No opponent has a property you can take!');return}
+  closeModal();clearSelectedCard();
+  const open=id=>{t3dSteal={kind,uid,oppId:id,opp:null,my:null,multi:valid.length>1};renderT3dView()};
+  if(valid.length===1){open(valid[0].id);return}
+  t3dTarget={mode:'seat',text:kind==='breaker'?'Tap the player whose set you want':kind==='forced'?'Tap the player to swap with':'Tap the player to steal from',valid:id=>valid.some(v=>v.id===id),pick:open};t3dTargetUI();
+}
+function dzInfo(uid){
+  const id=uid||selectedHandUid,me=G&&getPlayer(window.localPlayerId);if(!me||!id)return null;
+  const c=me.hand.find(x=>x.uid===id);if(!c)return null;
+  if(!(isMyTurn()&&!G.pendingAction&&!G.mustDiscard&&G.playsRemaining>0))return null;
+  const t=c.type,a=c.action,z={};
+  if(t==='cash')z.bank='BANK IT';
+  else if(t==='property')z.prop='BUILD SET';
+  else if(t==='wildcard'||t==='rainbow')z.prop='BUILD SET';
+  else if(t==='rent'){z.action='CHARGE RENT';z.bank='BANK IT'}
+  else if(t==='action'){ if(a==='just_say_no')z.bank='BANK IT'; else if(a==='house'||a==='hotel'){z.prop='BUILD';z.bank='BANK IT'} else {z.action=a==='double_rent'?'PAIR WITH RENT (2×)':'PLAY ACTION';z.bank='BANK IT'}}
+  return {c,z};
+}
+function updateDZ(uid){
+  const d=dzInfo(uid),st=$('t3d');if(!st)return;
+  st.classList.toggle('dz-on',!!d);
+  st.querySelectorAll('.t3d-dz').forEach(el=>{const k=el.dataset.dz,ok=!!(d&&d.z[k]);el.classList.toggle('dz-ok',ok);el.classList.remove('dz-hover');
+    const lab=el.querySelector('.dz-lab');if(!lab)return;
+    if(ok&&k==='prop'&&d.c.type==='wildcard')lab.innerHTML='Pick: '+d.c.colors.map(c=>`<button onclick="event.stopPropagation();humanPlaceProp('${d.c.uid}','${c}')" style="background:${COLOR_META[c].hex};color:${COLOR_META[c].text};padding:1px 7px;border-radius:7px;border:1.5px solid #111">${COLOR_META[c].name}</button>`).join('');
+    else lab.textContent=ok?d.z[k]:'';});
+}
+window.t3dZone=function(k){
+  const d=dzInfo();
+  if(!d||!d.z[k]){if(k==='bank')openPlayerInspector(window.localPlayerId);return}
+};
+function dzDrop(k){
+  const d=dzInfo();if(!d||!d.z[k])return;const c=d.c,me=getPlayer(window.localPlayerId);
+  if(k==='bank')return humanBank(c.uid);
+  if(k==='prop'){ if(c.type==='property')return humanPlaceProp(c.uid,c.color); if(c.type==='rainbow')return openRainbowPlaceModal(c.uid); if(c.type==='wildcard')return showToast('Tap one of the colours shown'); return humanPlayAction(c.uid)}
+  if(k==='action'){ if(c.type==='rent')return openRentModal(c.uid,0);
+    if(c.action==='double_rent'){const r=me.hand.find(x=>x.type==='rent');if(r&&G.playsRemaining>=2)return openRentModal(r.uid,true);return showToast('Needs a Rent card and 2 plays')}
+    return humanPlayAction(c.uid)}
+}
+function fanHand(){}
+
+
+/* floating 3D cards on the menu */
+(function(){
+  function mk(){
+    const host=document.getElementById('m3d-cards');if(!host||host.childElementCount)return;
+    let deck=[];try{deck=buildFullDeck()}catch(e){return}
+    const pick=f=>deck.find(f);
+    const cards=[pick(c=>c.action==='deal_breaker'),pick(c=>c.action==='just_say_no'),pick(c=>c.type==='cash'&&c.value===10)||pick(c=>c.type==='cash'),pick(c=>c.type==='property'&&c.color==='darkblue')||pick(c=>c.type==='property'),pick(c=>c.type==='rainbow')||pick(c=>c.type==='wildcard'),pick(c=>c.type==='rent')].filter(Boolean);
+    const pos=[[4,10,-18,25,-14,1.05],[78,6,10,-30,12,1],[-2,62,20,35,8,.95],[82,58,-12,-25,-10,1.1],[40,84,25,10,4,.85],[86,32,-30,40,18,.7]];
+    host.innerHTML=cards.map((c,i)=>{const [x,y,rx,ry,rz,sc]=pos[i];return `<div class="m3d-fc" style="left:${x}%;top:${y}%;--rx:${rx}deg;--ry:${ry}deg;--rz:${rz}deg;--s:${sc};--d:${8+i*1.3}s;--dl:${-i*1.7}s">${renderVisualCardHTMLBase(c,'w-[96px] h-[140px]','')}</div>`}).join('');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mk,50));else setTimeout(mk,50);
+})();
+
+/* ---- my property panel with real stacked cards + new-card animations ---- */
+let t3dSeen=new Set(),t3dSeenMatch=null,t3dBankN=-1;
+function seenCls(uid){if(t3dSeen.has(uid))return '';t3dSeen.add(uid);return t3dFirst?'':' just-in'}
+let t3dFirst=true;
+function myPropsHTML(me,panelH){
+  const stacks=ALL_COLORS.flatMap(c=>me.properties[c].cards.length?splitColorSets(me,c).map(o=>({c,o})):[]).sort((a,b)=>b.o.complete-a.o.complete);
+  const pm=t3dTarget&&t3dTarget.mode==='mine'?t3dTarget:null;
+  if(!stacks.length)return '<div class="w-full text-center text-[11px] text-emerald-200/50 italic py-3">No properties yet — play a property card to start a set</div>';
+  const maxN=Math.max(...stacks.map(x=>x.o.cards.length)),step=Math.max(9,Math.min(16,panelH*.1));
+  const sc=Math.max(.32,Math.min(.62,(panelH-30-(maxN-1)*step)/140)),W=Math.round(96*sc),H=Math.round(140*sc);
+  return stacks.map(({c,o})=>{const m=COLOR_META[c],wild=o.cards.find(x=>x.type==='wildcard'||x.type==='rainbow');
+    const can=pm&&pm.valid(c,o);
+    const click=pm?(can?`onclick="event.stopPropagation();t3dMinePick('${c}')"`:''):(wild?`onclick="handlePlacedWildcardClick(event,'${c}','${wild.uid}')"`:'');
+    return `<div class="my-stack ${wild?'wild':''}${o.complete?' full':''}${pm?(can?' pickable':' unpick'):''}" ${click} title="${m.name} ${o.cards.length}/${m.size}${wild?' — tap to move wild card':''}" style="width:${W}px;height:${H+(o.cards.length-1)*step}px">${o.cards.map((cd,i)=>`<div class="t3d-mc${seenCls(cd.uid)}" style="top:${i*step}px">${miniCard(cd,sc)}</div>`).join('')}<span class="t3d-stk-n" style="background:${m.hex};color:${m.text}">${o.complete?'★':''}${o.cards.length}/${m.size}${o.hasHouse?'🏡':''}${o.hasHotel?'🏨':''}${wild?' ⇄':''}</span></div>`}).join('');
+}
+/* ---- on-table opponent targeting (wild rent, debt collector) ---- */
+let t3dTarget=null;
+window.t3dSeat=function(id){
+  if(t3dTarget&&t3dTarget.mode!=='mine'){const t=t3dTarget;if(t.valid&&!t.valid(id)){showToast('Nothing you can take from '+(getPlayer(id)?.name||'them'));return}t3dTarget=null;t3dTargetUI();playSFX('card');t.pick(id);return}
+  t3dView(id);
+};
+function t3dTargetUI(){
+  const b=$('t3d-target');if(!b)return;
+  b.classList.toggle('hidden',!t3dTarget);
+  const ex=$('t3d-target-extra');
+  if(t3dTarget){$('t3d-target-text').innerHTML='🎯 '+t3dTarget.text;ex.classList.toggle('hidden',!t3dTarget.extra);if(t3dTarget.extra){ex.textContent=t3dTarget.extra.label;ex.onclick=()=>{const f=t3dTarget.extra.fn;t3dTarget=null;t3dTargetUI();f()}}}
+  $('t3d').classList.toggle('picking',!!t3dTarget&&t3dTarget.mode!=='mine');
+  $('t3d').classList.toggle('picking-mine',!!t3dTarget&&t3dTarget.mode==='mine');
+  if(t3dTarget)$('card-helper-panel').classList.add('hidden');
+  if(G){renderOpponentsZones();const me=getPlayer(window.localPlayerId);if(me)$('t3d-props-body').innerHTML=myPropsHTML(me,$('t3d-props').clientHeight-18)}
+}
+window.t3dCancelTarget=function(){t3dTarget=null;t3dTargetUI();if(G)renderGame()};
+function t3dStartTarget(text,pick){
+  closeModal();
+  const opps=G.players.filter(p=>p.id!==window.localPlayerId);
+  if(opps.length===1){pick(opps[0].id);return}
+  t3dTarget={mode:'seat',text,pick};t3dTargetUI();
+}
+window.t3dRentColor=function(uid,color,dc){
+  const me=getPlayer(window.localPlayerId),amt=calculateRent(me,color,dc?2:1);
+  t3dStartTarget(`Tap a player to charge ${amt}M ${COLOR_META[color].name} rent`,id=>confirmRentUI(uid,color,id,dc));
+};
+(function(){
+  const oRent=window.openRentModal;
+  window.openRentModal=function(rentUid,doubleCount=0){
+    const me=getPlayer(window.localPlayerId),card=me&&me.hand.find(c=>c.uid===rentUid);
+    if(!card||card.rentType==='dual')return oRent(rentUid,doubleCount);
+    const dc=(doubleCount===true||Number(doubleCount)>=1)?1:0,mult=dc?2:1;
+    const valid=card.colors.filter(c=>me.properties[c].cards.length>0);
+    if(!valid.length){showToast("You don't own any properties to charge rent on!");return}
+    const go=c=>`t3dRentColor('${rentUid}','${c}',${dc})`;
+    if(valid.length===1){clearSelectedCard();eval(go(valid[0]));return}
+    openModal(mult>1?'WILD 2× RENT — Step 1':'WILD RENT — Step 1',
+      `<p class="text-xs text-emerald-100 mb-2">Which of your property colours do you want to charge rent for? Next you'll tap the player on the table.</p><div class="grid grid-cols-2 gap-2">`+
+      valid.map(c=>`<button onclick="${go(c)}" class="px-3 py-3 rounded-xl font-black text-sm flex justify-between items-center border-2 border-white/40 shadow-[0_4px_0_rgba(0,0,0,.35)] active:translate-y-0.5" style="background:${COLOR_META[c].hex};color:${COLOR_META[c].text}"><span>${COLOR_META[c].name}</span><span>${mCurrHTML(calculateRent(me,c,mult))}</span></button>`).join('')+`</div>`,'');
+  };
+  const oAct=window.humanPlayAction;
+  window.humanPlayAction=function(uid){
+    const me=getPlayer(window.localPlayerId),card=me&&me.hand.find(c=>c.uid===uid);
+    if(card&&card.action==='debt_collector'){clearSelectedCard();t3dStartTarget('Tap a player — they pay you 5M',id=>confirmDebtCollector(uid,id));return}
+    if(card&&({sly_deal:'sly',forced_deal:'forced',deal_breaker:'breaker'})[card.action]){startSteal(({sly_deal:'sly',forced_deal:'forced',deal_breaker:'breaker'})[card.action],uid);return}
+    return oAct(uid);
+  };
+  const oOpen=openModal;openModal=function(){const f=document.getElementById('modal-footer');if(f)f.classList.remove('flex-col');return oOpen.apply(this,arguments)};
+  // payment window: who is charging + late Just Say No
+  const oPay=renderPaymentModal;
+  renderPaymentModal=function(t){
+    oPay(t);
+    try{
+      const act=G.pendingAction,src=act&&getPlayer(act.sourcePlayerId),me=getPlayer(window.localPlayerId);
+      const what=act.type==='rent'?'is charging you rent':act.type==='birthday'?'says it\'s their birthday':'is collecting a debt';
+      const body=$('modal-body');
+      if(body&&src)body.insertAdjacentHTML('afterbegin',`<div class="pay-who"><div class="t3d-av">${getAvatarSvg(src.avatar)}</div><div><b>${escapeHtml(src.name)}</b> ${what}.<br><span class="text-yellow-300 font-black">You owe ${mCurrHTML(t.amount)}</span></div></div>`);
+      if(me.hand.some(c=>c.action==='just_say_no')){
+        const f=$('modal-footer');
+        if(f){f.classList.add('flex-col');f.insertAdjacentHTML('afterbegin',`<button onclick="closeModal();sendIntentToHost({kind:'late_veto'})" class="w-full py-3 rounded-xl btn-jsn font-display text-sm">🚫 PLAY JUST SAY NO — don't pay</button>`)}
+      }
+    }catch(e){console.error(e)}
+  };
+  // clearer wording on the first "Just Say No?" prompt for payments
+  const oAff=renderAffectedActionModal;
+  renderAffectedActionModal=function(t){
+    oAff(t);
+    try{
+      const act=G.pendingAction;
+      if(['rent','birthday','debt_collector'].includes(act.type)&&t.playerId===window.localPlayerId&&t.vetoChain.length===0){
+        const b=[...document.querySelectorAll('#modal-footer button')].find(x=>x.getAttribute('onclick')==='respondVetoUI(false)');
+        if(b)b.textContent='Pay instead';
+      }
+    }catch(e){}
+  };
+})();
+
+/* ---- Property Wild Card (rainbow): tap one of your own sets on the table ---- */
+window.t3dMinePick=function(c){if(!t3dTarget||t3dTarget.mode!=='mine')return;const t=t3dTarget;t3dTarget=null;t3dTargetUI();playSFX('card');t.pick(c)};
+(function(){
+  const oRb=window.openRainbowPlaceModal;
+  window.openRainbowPlaceModal=function(uid){
+    const me=getPlayer(window.localPlayerId);if(!me)return;
+    const cands=ALL_COLORS.filter(c=>me.properties[c].cards.length&&splitColorSets(me,c).some(o=>!o.complete));
+    if(!cands.length)return oRb(uid);
+    closeModal();clearSelectedCard();
+    t3dTarget={mode:'mine',text:'Tap one of your unfinished sets to add the Property Wild Card',valid:(c,o)=>cands.includes(c)&&!o.complete,pick:c=>humanPlaceProp(uid,c),extra:{label:'New colour…',fn:()=>oRb(uid)}};
+    t3dTargetUI();
+  };
+})();
+/* ---- Discard down to 7: choose cards, then Confirm ---- */
+let discSel=[],discTimer=null,discSecs=20;
+function discNeed(){const me=getPlayer(window.localPlayerId);return me?Math.max(0,me.hand.length-7):0}
+function discBody(){
+  const me=getPlayer(window.localPlayerId),need=discNeed();
+  return `<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-950/85 border border-yellow-400/40 mb-2 text-xs">
+      <span class="text-emerald-100">You have <b>${me.hand.length}</b> cards — choose <b>${need}</b> to discard (max 7). <b class="text-yellow-300">${discSel.length}/${need} selected</b></span>
+      <span id="discard-auto-cd" class="px-2 py-0.5 rounded-full bg-rose-950 text-yellow-200 border border-yellow-400/60 text-[10px] font-black shrink-0">Auto in ${discSecs}s</span></div>
+    <div class="flex flex-wrap justify-center gap-2">${me.hand.map(c=>`<div class="dp-card ${discSel.includes(c.uid)?'sel':''}" onclick="discToggle('${c.uid}')">${renderVisualCardHTML(c,'w-[86px] h-[124px]','')}</div>`).join('')}</div>`;
+}
+function discFooter(){const need=discNeed(),ok=discSel.length===need&&need>0;return `<button id="disc-confirm" onclick="discConfirm()" ${ok?'':'disabled'} class="w-full py-3 rounded-xl btn-gold font-display font-bold text-sm">${ok?`CONFIRM — DISCARD ${need}`:`SELECT ${need-discSel.length} MORE`}</button>`}
+function discRedraw(){const b=$('modal-body'),f=$('modal-footer');if(b)b.innerHTML=discBody();if(f)f.innerHTML=discFooter()}
+window.openDiscardPicker=function(){
+  discSel=[];discSecs=20;clearInterval(discTimer);
+  openModal('Discard Excess Cards',discBody(),discFooter(),true);
+  discTimer=setInterval(()=>{
+    if(!G||G.phase!=='playing'||!G.mustDiscard||getActivePlayer()?.id!==window.localPlayerId){clearInterval(discTimer);discTimer=null;return}
+    discSecs--;const cd=$('discard-auto-cd');if(cd)cd.textContent=`Auto in ${discSecs}s`;
+    if(discSecs<=0){const me=getPlayer(window.localPlayerId),need=discNeed();
+      while(discSel.length<need){const rest=me.hand.filter(c=>!discSel.includes(c.uid)),pk=pickAutoDiscardCard(rest);if(!pk)break;discSel.push(pk.uid)}
+      showToast('⏱️ Time up — auto-discarded');discConfirm()}
+  },1000);
+};
+window.discToggle=function(uid){const need=discNeed(),i=discSel.indexOf(uid);if(i>=0)discSel.splice(i,1);else{if(discSel.length>=need)discSel.shift();discSel.push(uid)}playSFX('card');discRedraw()};
+window.discConfirm=function(){
+  clearInterval(discTimer);discTimer=null;
+  const ids=discSel.slice(0,discNeed());discSel=[];
+  fadeCloseModal();
+  ids.forEach(uid=>sendIntentToHost({kind:'discard_excess',uid}));
+  setTimeout(()=>{if(G&&G.mustDiscard&&getActivePlayer()?.id===window.localPlayerId&&discNeed()>0){activeModalKey=null;checkPromptModals()}},1600);
+};
+(function(){const o=clearDiscardAutoTimer;clearDiscardAutoTimer=function(){clearInterval(discTimer);discTimer=null;return o.apply(this,arguments)}})();
+
+/* ---- Interactive tutorial ---- */
+const TUT={on:false,free:false,i:0,botPlayed:false,base:{},prevBots:null,prevDiff:null};
+function tutMe(){return G&&getPlayer(window.localPlayerId)}
+function tutBot(){return G&&G.players.find(p=>p.id!==window.localPlayerId)}
+function tutHandEl(f){const me=tutMe();if(!me)return null;const c=me.hand.find(f);if(!c)return null;return [...document.querySelectorAll('#my-hand-container .hand-card')].find(e=>(e.getAttribute('onclick')||'').includes("'"+c.uid+"'"))}
+function tutPropsCount(){const me=tutMe();return me?ALL_COLORS.reduce((s,c)=>s+me.properties[c].cards.length,0):0}
+const TUT_STEPS=[
+ {t:'Welcome to the table! 👋',x:'Win by collecting <b>3 complete property sets</b> of different colours. This short game shows you every move.',next:true},
+ {t:'Your hand & your plays',x:'These are your cards. On your turn you can play up to <b>3 cards</b> — the gold dots next to END TURN show how many plays are left.',next:true,hl:()=>[$('my-hand-container'),$('t3d-pips')]},
+ {t:'Play a property',x:'Tap the orange <b>St. James Place</b> card and press <b>PLAY</b> — or drag it up onto Your Properties.',done:()=>tutMe().properties.orange.cards.length>=1,hl:()=>[tutHandEl(c=>c.type==='property'&&c.color==='orange')]},
+ {t:'Build the set',x:'Nice! Now play your <b>other orange property</b> the same way.',done:()=>tutMe().properties.orange.cards.length>=2,hl:()=>[tutHandEl(c=>c.type==='property'&&c.color==='orange')]},
+ {pos:'top',t:'Charge rent 💸',x:'Tap the <b>RENT</b> card, press <b>CHARGE RENT</b> and choose <b>Orange</b>. Every opponent has to pay you.',enter:()=>{TUT.base.bank=getBankTotal(tutMe())},done:()=>!G.pendingAction&&getBankTotal(tutMe())>TUT.base.bank,hl:()=>[tutHandEl(c=>c.type==='rent')]},
+ {t:'They paid you! 💰',x:'Money paid to you goes into <b>Your Bank</b>. You used all 3 plays, so your turn ends by itself (you can also tap END TURN early). Now watch Baron…',done:()=>{const t=getCurrentPendingTarget();return !!(t&&t.awaitingResponseFrom===window.localPlayerId)}},
+ {pos:'top',t:'Just Say No! 🚫',x:'Baron wants <b>5M</b> from you with a Debt Collector. You hold a <b>Just Say No</b> — tap <b>🚫 JUST SAY NO!</b> to block it.',done:()=>!G.pendingAction},
+ {t:'Blocked!',x:'Just Say No cancels any action played against you. Now it\'s your turn again — you drew 2 new cards.',done:()=>isMyTurn()&&!G.pendingAction&&G.playsRemaining===3,wait:true},
+ {t:'Look at their table 👀',x:'Tap <b>Baron\'s seat</b> at the top to see his cards up close. You can do this any time.',done:()=>!!t3dViewId,hl:()=>[document.querySelector('.t3d-seat')]},
+ {pos:'top',t:'Steal with Sly Deal 🕵️',x:'Close the view (✕). Then tap <b>SLY DEAL</b>, press <b>PLAY ACTION</b>, tap a glowing card and <b>Steal it!</b>',enter:()=>{TUT.base.props=tutPropsCount()},done:()=>tutPropsCount()>TUT.base.props&&!G.pendingAction,hl:()=>[t3dViewId?null:tutHandEl(c=>c.action==='sly_deal')]},
+ {t:'Bank some money',x:'Tap the <b>2M money card</b> and press <b>BANK</b>. Banked money pays your debts so you keep your properties.',enter:()=>{TUT.base.bankN=tutMe().bank.length},done:()=>tutMe().bank.length>TUT.base.bankN,hl:()=>[tutHandEl(c=>c.type==='cash')]},
+ {t:'Finish your turn',x:'Great job! Tap <b>END TURN</b>.',done:()=>getActivePlayer()?.id!==window.localPlayerId,hl:()=>[$('btn-end-turn')]},
+];
+function tutClearHl(){document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'))}
+function tutShow(){
+  const st=TUT_STEPS[TUT.i];if(!st)return tutFinish();
+  $('tut-coach').classList.remove('hidden');$('tut-coach').classList.toggle('mid',st.pos!=='top');
+  $('tut-k').textContent=`TUTORIAL · STEP ${TUT.i+1} OF ${TUT_STEPS.length}`;$('tut-t').innerHTML=st.t;$('tut-x').innerHTML=st.x;
+  $('tut-next').classList.toggle('hidden',!st.next);
+}
+function tutGo(i){TUT.i=i;TUT.at=Date.now();const st=TUT_STEPS[i];if(st&&st.enter)st.enter();tutShow();tutApplyHl()}
+function tutApplyHl(){tutClearHl();const st=TUT_STEPS[TUT.i];if(!st||!st.hl)return;(st.hl()||[]).forEach(e=>e&&e.classList.add('tut-hl'))}
+window.tutNext=function(){if(!TUT.on)return;tutGo(TUT.i+1)};
+function tutTick(){
+  if(!TUT.on||TUT.free)return;
+  if(!G){tutEnd();return}
+  const st=TUT_STEPS[TUT.i];
+  if(st&&st.done&&Date.now()-(TUT.at||0)>1400&&st.done()){tutGo(TUT.i+1);return}
+  tutApplyHl();
+}
+setInterval(()=>{try{tutTick()}catch(e){}},500);
+function tutEnd(){TUT.on=false;TUT.free=true;tutClearHl();$('tut-coach').classList.add('hidden')}
+window.tutSkip=function(){tutEnd();try{localStorage.setItem('dam_tut_done','1')}catch(e){};refreshTutBadge();if(G)scheduleAIIfNeeded()};
+function tutFinish(){
+  tutEnd();try{localStorage.setItem('dam_tut_done','1')}catch(e){};refreshTutBadge();
+  openModal('🎉 You\'re ready!',`<div class="text-center space-y-2 text-sm text-emerald-50"><div class="text-5xl">🏆</div><p>You've learned how to <b>play properties</b>, <b>charge rent</b>, <b>bank money</b>, <b>Just Say No</b>, <b>look at tables</b> and <b>steal</b>.</p><p class="text-xs text-emerald-200/80">Other actions work the same way: tap the card and follow the glowing hints.</p></div>`,
+   `<button onclick="closeModal();exitToMenu()" class="px-4 py-3 rounded-xl bg-slate-900 text-slate-200 font-bold text-xs border border-slate-700">MAIN MENU</button><button onclick="closeModal();scheduleAIIfNeeded()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">KEEP PLAYING</button>`,true);
+}
+function refreshTutBadge(){let d=false;try{d=!!localStorage.getItem('dam_tut_done')}catch(e){};const b=$('tut-new-badge');if(b)b.classList.toggle('hidden',d)}
+setTimeout(refreshTutBadge,100);
+window.offerTutorial=function(first){
+  openModal('🎓 New to Deal a Mudi?',`<div class="text-center space-y-2 text-sm text-emerald-50"><div class="text-5xl">🃏</div><p>Play a short <b>guided game</b> (about 3 minutes). We'll show you every move step by step.</p><p class="text-xs text-emerald-200/80">It's optional — you can skip it and find it on the menu any time.</p></div>`,
+   `<button onclick="closeModal()" class="px-4 py-3 rounded-xl bg-slate-900 text-slate-200 font-bold text-xs border border-slate-700">SKIP</button><button onclick="closeModal();startTutorial()" class="flex-1 py-3 rounded-xl btn-gold font-display font-bold text-sm">🎓 PLAY TUTORIAL</button>`);
+};
+window.startTutorial=function(){
+  try{closeModal()}catch(e){}
+  TUT.on=true;TUT.free=false;TUT.botPlayed=false;TUT.base={};
+  const pb=selectedBotCount,pd=selectedDifficulty;selectedBotCount=1;selectedDifficulty='easy';
+  startAIGame();
+  selectedBotCount=pb;selectedDifficulty=pd;try{saveProfile()}catch(e){}
+  const me=tutMe(),bot=tutBot();
+  G.deck.push(...me.hand,...bot.hand,...me.bank,...bot.bank);me.hand=[];bot.hand=[];me.bank=[];bot.bank=[];
+  const take=f=>{const i=G.deck.findIndex(f);return i<0?null:G.deck.splice(i,1)[0]};
+  me.hand=[take(c=>c.type==='property'&&c.color==='orange'),take(c=>c.type==='property'&&c.color==='orange'),take(c=>c.type==='rent'&&c.rentType==='dual'&&c.colors.includes('orange')),take(c=>c.action==='just_say_no'),take(c=>c.action==='sly_deal')].filter(Boolean);
+  bot.hand=[take(c=>c.action==='debt_collector'),take(c=>c.type==='cash'&&c.value===1),take(c=>c.type==='property'&&c.color==='lightblue')].filter(Boolean);
+  bot.bank=[take(c=>c.type==='cash'&&c.value===2),take(c=>c.type==='cash'&&c.value===1)].filter(Boolean);
+  const g1=take(c=>c.type==='property'&&c.color==='green'),y1=take(c=>c.type==='property'&&c.color==='yellow');
+  if(g1)bot.properties.green.cards.push(g1);if(y1)bot.properties.yellow.cards.push(y1);
+  const myA=take(c=>c.type==='cash'&&c.value===2),myB=take(c=>c.action==='pass_go'),bA=take(c=>c.type==='cash'&&c.value===1),bB=take(c=>c.type==='property'&&c.color==='brown');
+  G.deck.push(...[myB,myA,bB,bA].filter(Boolean));
+  G.turnIndex=G.players.findIndex(p=>p.id===me.id);G.playsRemaining=3;G.pendingAction=null;G.mustDiscard=false;G.turnDeadline=null;G.isTutorial=true;
+  addLog('🎓','Tutorial started — follow the yellow coach!');
+  commitState();
+  tutGo(0);
+};
+(function(){
+  const oRun=runAITurnStep;
+  runAITurnStep=function(ai){
+    if(!(TUT.on&&!TUT.free&&G&&G.isTutorial))return oRun.apply(this,arguments);
+    if(!G||G.phase!=='playing'||G.pendingAction||getActivePlayer()?.id!==ai.id)return;
+    const me=tutMe();
+    if(!TUT.botPlayed){TUT.botPlayed=true;const dc=ai.hand.find(c=>c.action==='debt_collector');
+      if(dc&&me){startPendingAction(ai,[dc.uid],1,{type:'debt_collector',targets:[{playerId:me.id,amount:5}],summary:`${ai.name} played DEBT COLLECTOR on ${me.name} (5M)`});return}}
+    tryEndTurn();
+  };
+  const oExit=window.exitToMenu;window.exitToMenu=function(){if(TUT.on)tutEnd();t3dSteal=null;t3dTarget=null;try{$('t3d-view').classList.add('hidden');$('t3d-target').classList.add('hidden')}catch(e){};return oExit.apply(this,arguments)};
+  const oStart=window.startAIGame;window.startAIGame=function(){if(TUT.on&&!G?.isTutorial&&!TUT.free){}return oStart.apply(this,arguments)};
+})();
+function renderTable3D(){
+  if(!G||!getPlayer(window.localPlayerId))return;
+  const me=getPlayer(window.localPlayerId),top=G.discard[G.discard.length-1],mine=isMyTurn(),act=getActivePlayer();
+  if(t3dSeenMatch!==G.matchId){t3dSeenMatch=G.matchId;t3dSeen=new Set();t3dFirst=true;t3dBankN=-1}
+  const hint=G.pendingAction?'Waiting for players to respond…':mine?(G.playsRemaining>0?`Tap or drag a card · ${G.playsRemaining} play${G.playsRemaining>1?'s':''} left`:'No plays left — tap END TURN'):`Waiting for ${escapeHtml(act?.name||'')}…`;
+  $('t3d-center').innerHTML=`<div class="t3d-piles"><div class="t3d-deck">DEAL A<br>MUDI<b>${G.deck.length}</b></div><div class="t3d-disc" onclick="event.stopPropagation();openDiscardPreviewModal()">${top?`<div style="width:96px;height:140px;transform:scale(.64);transform-origin:top left">${renderVisualCardHTMLBase(top,'w-[96px] h-[140px]','')}</div>`:'Discard'}</div></div><div class="t3d-turn">${mine?'YOUR TURN':escapeHtml(act?.name||'')+"'s turn"}</div><div class="t3d-hint">${hint}</div><div class="dz-lab"></div>`;
+  $('t3d-props-body').innerHTML=myPropsHTML(me,$('t3d-props').clientHeight-18);
+  const bt=$('t3d-banktot');if(t3dBankN>=0&&me.bank.length!==t3dBankN){bt.classList.remove('bump');void bt.offsetWidth;bt.classList.add('bump')}t3dBankN=me.bank.length;
+  const done=getCompletedColors(me);$('t3d-sets').innerHTML=done.length?done.map(c=>`<span class="set-chip" style="background:${COLOR_META[c].hex};color:${COLOR_META[c].text}">★ ${COLOR_META[c].name}</span>`).join('')+`<span>${done.length}/3</span>`:'★ 0/3';
+  let hc=$('t3d-handcnt');if(!hc){$('hand-section').insertAdjacentHTML('afterbegin','<div id="t3d-handcnt" class="t3d-handcnt"></div>');hc=$('t3d-handcnt')}hc.textContent=`🃏 ${me.hand.length} card${me.hand.length===1?'':'s'} in hand`;
+  $('t3d-bank-body').innerHTML=renderMyBankBillsHTML(me.bank);
+  $('t3d-banktot').innerHTML=mCurrHTML(getBankTotal(me));
+  $('t3d-pips').innerHTML='<span class="text-[9px] font-black text-yellow-200 mr-0.5">PLAYS</span>'+[0,1,2].map(i=>`<span class="t3d-pip ${mine&&i<G.playsRemaining?'on':''}"></span>`).join('');
+  if(t3dTarget&&!(isMyTurn()&&!G.pendingAction&&G.playsRemaining>0)){t3dTarget=null;t3dTargetUI()}
+  fanHand();updateDZ();renderT3dView();
+  t3dFirst=false;
+  try{tutTick()}catch(e){console.error(e)}
+}
+(function(){
+  const rg=renderGame;renderGame=function(){rg();try{renderTable3D()}catch(e){console.error('t3d',e)}};
+  ['selectHandCard','clearSelectedCard'].forEach(n=>{const f=window[n];window[n]=function(){f.apply(this,arguments);updateDZ();fanHand()}});
+  let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{try{if(G)renderGame()}catch(e){}},150)});
+  let drag=null,ghost=null,sup=false;
+  const uidOf=c=>((c.getAttribute('onclick')||'').match(/'([^']+)'/)||[])[1];
+  const clearHover=()=>document.querySelectorAll('.dz-hover').forEach(x=>x.classList.remove('dz-hover'));
+  const zoneAt=(x,y)=>{const z=document.elementFromPoint(x,y)?.closest('.t3d-dz');return z&&z.classList.contains('dz-ok')?z:null};
+  document.addEventListener('pointerdown',e=>{drag=null;const c=e.target.closest('#my-hand-container .hand-card');if(!c)return;const uid=uidOf(c);if(!uid||!dzInfo(uid))return;
+    drag={uid,x:e.clientX,y:e.clientY,on:false,el:c,id:e.pointerId,touch:e.pointerType!=='mouse'}});
+  document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.on){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      const go=drag.touch?(dy<-14&&Math.abs(dy)>Math.abs(dx)*1.3):(Math.hypot(dx,dy)>10);if(!go)return;
+      drag.on=true;ghost=drag.el.cloneNode(true);ghost.classList.add('t3d-ghost');ghost.classList.remove('selected');ghost.style.margin='0';document.body.appendChild(ghost);drag.el.style.opacity='.35';updateDZ(drag.uid)}
+    ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';clearHover();const z=zoneAt(e.clientX,e.clientY);if(z)z.classList.add('dz-hover')});
+  const end=(e,cancel)=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;
+    ghost&&ghost.remove();ghost=null;d.el.style.opacity='';clearHover();sup=true;setTimeout(()=>sup=false,80);
+    const z=cancel?null:zoneAt(e.clientX,e.clientY);
+    if(!z){updateDZ();return}
+    const me=getPlayer(window.localPlayerId),c=me&&me.hand.find(x=>x.uid===d.uid);
+    if(c&&c.type==='wildcard'){selectHandCard(d.uid);return}
+    selectedHandUid=d.uid;dzDrop(z.dataset.dz)};
+  document.addEventListener('pointerup',e=>end(e,false));document.addEventListener('pointercancel',e=>end(e,true));
+  document.addEventListener('click',e=>{if(sup){e.stopPropagation();e.preventDefault()}},true);
+})();
+</script>
 </body>
 </html>
